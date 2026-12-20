@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Host Toolkit — Demo — Atelier Orvella</title>
+<style>
+:root{--navy:#14213d;--purple:#7c1fd6;--purple2:#9b4dff;--lav:#efe9fb;--ink:#232946;--muted:#5b6285;--line:#e2dcf5;--green:#1d9e57;--blue:#1f7ae0;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:linear-gradient(160deg,#f3ecfd,#e9e2fb 55%,#f7eefb);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--purple2);border-color:var(--purple2)}
+label{font-size:13px;font-weight:700;color:var(--navy);display:block;margin-bottom:5px}
+.demo-banner{background:var(--navy);color:#fff;text-align:center;padding:10px 16px;font-weight:800;letter-spacing:.4px;font-size:14px}
+.demo-banner span{color:#d9b8ff}
+.layout{display:flex;gap:18px;max-width:1280px;margin:0 auto;padding:18px;align-items:flex-start}
+.sidebar{background:#fff;border-radius:22px;padding:22px 16px;width:218px;flex:0 0 218px;box-shadow:0 8px 28px rgba(20,33,61,.08);position:sticky;top:18px}
+.brand{text-align:center;margin-bottom:18px}
+.brand .house{font-size:52px;line-height:1}
+.brand h1{font-size:21px;color:var(--navy);margin-top:6px}
+.brand p{font-size:11px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase;margin-top:3px}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;padding:11px 14px;border-radius:999px;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px}
+.nav-btn:hover{background:var(--lav)}
+.nav-btn.active{background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 6px 16px rgba(124,31,214,.35)}
+.side-note{margin-top:16px;background:var(--lav);border-radius:14px;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+main{flex:1;min-width:0}
+.hero{background:linear-gradient(100deg,#e4d7fd,#f3e4fd);border-radius:22px;padding:24px 28px;margin-bottom:16px;box-shadow:0 8px 28px rgba(20,33,61,.07);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hero h2{font-size:30px;color:var(--navy)}
+.hero p{color:var(--muted);margin-top:5px;font-size:15px}
+.hero .suit{font-size:58px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px 20px rgba(20,33,61,.07)}
+.kpi .icon{font-size:40px}
+.kpi .label{font-weight:700;color:var(--navy);margin-top:6px;font-size:15px}
+.kpi .value{font-size:32px;font-weight:900;color:var(--navy);margin-top:2px}
+.kpi .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.kpi.green{background:#d9f2df}.kpi.yellow{background:#fff0bf}.kpi.blue{background:#d6ecff}.kpi.pink{background:#ffd9e8}
+.grid2{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(20,33,61,.07);margin-bottom:16px}
+.card h3{color:var(--navy);font-size:20px;margin-bottom:14px}
+.card h3 .hint{font-size:13px;color:var(--muted);font-weight:600}
+.prop-row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.prop-row:last-child{border-bottom:none}
+.prop-row .ph{font-size:34px}
+.prop-row .grow{flex:1;min-width:0}
+.prop-row .name{font-weight:800;color:var(--navy);font-size:16.5px}
+.prop-row .rate{color:var(--muted);font-size:13.5px}
+.bar{height:11px;background:#e9e6f5;border-radius:99px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.booked-pct{font-weight:900;font-size:16px;white-space:nowrap}
+.donut-wrap{text-align:center}
+.donut-wrap .cap{color:var(--muted);margin-top:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px;padding:8px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.money{font-weight:800;color:var(--navy);white-space:nowrap}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.done{background:#d9f2df;color:#146c3a}.pill.todo{background:#fff0bf;color:#8a6d00}
+.btn{background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;border:none;border-radius:999px;padding:11px 22px;font-weight:800;box-shadow:0 6px 16px rgba(124,31,214,.3)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple);box-shadow:none}
+.btn.small{padding:7px 16px;font-size:13.5px}
+.btn.danger{background:#fff;color:#c62828;border:2px solid #ef9a9a;box-shadow:none}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;align-items:end}
+.preview{background:var(--lav);border-radius:12px;padding:11px 14px;font-weight:800;color:var(--navy);font-size:15px}
+.msg{font-weight:700;margin-top:11px;min-height:20px}
+.msg.ok{color:var(--green)}.msg.err{color:#c62828}
+.view{display:none}.view.active{display:block}
+.tpl{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px}
+.tpl h4{color:var(--navy);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tpl p{white-space:pre-wrap;line-height:1.55;font-size:14.5px;color:#3a4066}
+.clean-done{width:22px;height:22px;accent-color:var(--purple);cursor:pointer}
+tr.is-done td{opacity:.55}
+tr.is-done .job-prop{text-decoration:line-through}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--lav);border-radius:14px;padding:14px;text-align:center}
+.stat .v{font-size:23px;font-weight:900;color:var(--navy)}
+.stat .l{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.calc-out{font-size:44px;font-weight:900;color:var(--purple);text-align:center;padding:8px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 26px;line-height:1.6}
+.empty{color:var(--muted);padding:16px;text-align:center}
+#print-area{display:none}
+@media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;flex:none;position:static}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero h2{font-size:23px}.hero .suit{display:none}}
+@media print{body{background:#fff}.layout,footer,.demo-banner{display:none!important}#print-area{display:block;padding:24px;color:#14213d}#print-area h1{font-size:24px;margin-bottom:4px}#print-area h2{font-size:17px;margin:18px 0 8px}#print-area table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="demo-banner">DEMO — sample records, <span>full version saves your data</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="house">🏠</div><h1>Host Toolkit</h1><p>Atelier Orvella</p></div>
+    <nav id="nav">
+      <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+      <button class="nav-btn" data-view="properties">🏡 Properties</button>
+      <button class="nav-btn" data-view="bookings">📅 Bookings</button>
+      <button class="nav-btn" data-view="cleaning">🧹 Cleaning</button>
+      <button class="nav-btn" data-view="income">💲 Income</button>
+      <button class="nav-btn" data-view="settings">⚙️ Settings</button>
+    </nav>
+    <div class="side-note" id="side-note"></div>
+  </aside>
+  <main>
+    <section class="hero">
+      <div><h2 id="hero-title"></h2><p id="hero-sub"></p></div>
+      <div class="suit">🧳</div>
+    </section>
+
+    <section class="view active" id="view-dashboard">
+      <div class="kpis">
+        <div class="kpi green"><div class="icon">🏠</div><div class="label">Properties</div><div class="value" id="kpi-properties">–</div><div class="sub">short-term rentals</div></div>
+        <div class="kpi yellow"><div class="icon">💰</div><div class="label">Revenue Feb</div><div class="value" id="kpi-revenue">–</div><div class="sub" id="kpi-revenue-sub"></div></div>
+        <div class="kpi blue"><div class="icon">📅</div><div class="label">Turnovers this week</div><div class="value" id="kpi-turnovers">–</div><div class="sub" id="kpi-turnovers-sub"></div></div>
+        <div class="kpi pink"><div class="icon">📈</div><div class="label">Occupancy</div><div class="value" id="kpi-occupancy">–</div><div class="sub" id="kpi-occupancy-sub"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Your properties <span class="hint">— click a property for detail</span></h3><div id="dash-properties"></div></div>
+        <div class="card donut-wrap"><h3>Occupancy</h3>
+          <svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Occupancy donut">
+            <circle cx="95" cy="95" r="78" fill="none" stroke="#e4d7fd" stroke-width="26"/>
+            <circle id="donut-arc" cx="95" cy="95" r="78" fill="none" stroke="#7c1fd6" stroke-width="26" stroke-linecap="round" transform="rotate(-90 95 95)"/>
+            <text id="donut-text" x="95" y="108" text-anchor="middle" font-size="40" font-weight="900" fill="#14213d">–</text>
+          </svg>
+          <div class="cap" id="donut-cap">February booked</div>
+        </div>
+      </div>
+      <div class="card"><h3>Cleaning this week <span class="hint">— Mon 15 to Sun 21 Feb 2027</span></h3><div id="dash-cleaning"></div></div>
+    </section>
+
+    <section class="view" id="view-properties">
+      <div class="card"><h3>Properties <span class="hint">— February 2027</span></h3><div id="prop-list"></div></div>
+      <div class="card" id="prop-detail-card"><h3 id="prop-detail-title">Property detail</h3><div id="prop-detail"></div></div>
+      <div class="card"><h3>Occupancy calculator</h3>
+        <div class="form-grid">
+          <div><label for="calc-booked">Booked nights</label><input id="calc-booked" type="number" min="0" value="47"></div>
+          <div><label for="calc-available">Available nights</label><input id="calc-available" type="number" min="1" value="57"></div>
+          <div class="calc-out" id="calc-result">82%</div>
+        </div>
+        <p class="msg" id="calc-note"></p>
+      </div>
+      <div class="card"><h3>Add a property</h3>
+        <form id="add-property-form"><div class="form-grid">
+          <div><label for="np-name">Property name</label><input id="np-name" required placeholder="e.g. Garden Studio"></div>
+          <div><label for="np-rate">Nightly rate ($)</label><input id="np-rate" type="number" min="1" step="1" required></div>
+          <div><label for="np-cleaning">Cleaning fee ($)</label><input id="np-cleaning" type="number" min="0" step="1" required></div>
+          <div><label for="np-available">Available nights (Feb)</label><input id="np-available" type="number" min="1" max="28" required></div>
+          <button class="btn" type="submit">Add property</button>
+        </div></form>
+        <p class="msg" id="np-msg"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-bookings">
+      <div class="card"><h3>Bookings <span class="hint" id="bookings-hint"></span></h3><div id="booking-list"></div></div>
+      <div class="card"><h3>Add a booking</h3>
+        <form id="add-booking-form"><div class="form-grid">
+          <div><label for="bk-guest">Guest name</label><input id="bk-guest" required placeholder="Guest name"></div>
+          <div><label for="bk-property">Property</label><select id="bk-property"></select></div>
+          <div><label for="bk-in">Check-in</label><input id="bk-in" type="date" value="2027-02-15" required></div>
+          <div><label for="bk-out">Check-out</label><input id="bk-out" type="date" value="2027-02-18" required></div>
+          <div><label for="bk-premium">Weekend premium ($, optional)</label><input id="bk-premium" type="number" min="0" step="1" value="0"></div>
+          <div><label>Payout (auto)</label><div class="preview" id="bk-payout-preview">–</div></div>
+          <button class="btn" type="submit" id="bk-submit">Add booking</button>
+        </div></form>
+        <p class="msg" id="bk-msg"></p>
+      </div>
+      <div class="card"><h3>Guest message templates <span class="hint">— tap Copy, then paste and fill the [brackets]</span></h3><div id="templates"></div></div>
+    </section>
+
+    <section class="view" id="view-cleaning">
+      <div class="card"><h3>Cleaning turnover schedule <span class="hint">— week of Mon 15 to Sun 21 Feb 2027 · tick when done</span></h3><div id="cleaning-list"></div></div>
+      <div class="card"><h3>Add a cleaning job</h3>
+        <form id="add-cleaning-form"><div class="form-grid">
+          <div><label for="cl-date">Date</label><input id="cl-date" type="date" value="2027-02-16" required></div>
+          <div><label for="cl-property">Property</label><select id="cl-property"></select></div>
+          <div><label for="cl-cleaner">Cleaner</label><input id="cl-cleaner" required placeholder="Cleaner name"></div>
+          <div><label for="cl-checkin">Next check-in</label><input id="cl-checkin" placeholder="e.g. Same day 3:00 PM"></div>
+          <button class="btn" type="submit">Add job</button>
+        </div></form>
+        <p class="msg" id="cl-msg"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-income">
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi yellow"><div class="icon">💰</div><div class="label">Revenue Feb</div><div class="value" id="inc-revenue">–</div></div>
+        <div class="kpi blue"><div class="icon">🧾</div><div class="label">Expenses Feb</div><div class="value" id="inc-expenses">–</div></div>
+        <div class="kpi green"><div class="icon">🌿</div><div class="label">Profit Feb</div><div class="value" id="inc-profit">–</div><div class="sub" id="inc-margin"></div></div>
+      </div>
+      <div class="card"><h3>Income &amp; profit by property</h3><div id="income-table"></div></div>
+      <div class="card"><h3>Expenses — February 2027</h3><div id="expense-list"></div></div>
+      <div class="card"><h3>Add an expense</h3>
+        <form id="add-expense-form"><div class="form-grid">
+          <div><label for="ex-date">Date</label><input id="ex-date" type="date" value="2027-02-15" required></div>
+          <div><label for="ex-property">Property</label><select id="ex-property"></select></div>
+          <div><label for="ex-category">Category</label><select id="ex-category">
+            <option>Cleaning payout</option><option>Supplies</option><option>Utilities</option><option>Maintenance</option><option>Other</option></select></div>
+          <div><label for="ex-label">Description</label><input id="ex-label" required placeholder="e.g. Laundry &amp; linen"></div>
+          <div><label for="ex-amount">Amount ($)</label><input id="ex-amount" type="number" min="1" step="1" required></div>
+          <button class="btn" type="submit">Add expense</button>
+        </div></form>
+        <p class="msg" id="ex-msg"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="card"><h3>Your details</h3>
+        <form id="host-form"><div class="form-grid">
+          <div><label for="host-name">Host name</label><input id="host-name"></div>
+          <div><label for="host-business">Business name</label><input id="host-business"></div>
+          <button class="btn" type="submit">Save details</button>
+        </div></form>
+        <p class="msg" id="host-msg"></p>
+      </div>
+      <div class="card"><h3>Data</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn ghost" id="btn-sample" type="button">Load sample</button>
+          <button class="btn danger" id="btn-fresh" type="button">Start fresh</button>
+          <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+          <label class="btn ghost" style="display:inline-block;margin:0" for="import-file">Import JSON</label>
+          <input id="import-file" type="file" accept=".json,application/json" style="display:none">
+          <button class="btn" id="btn-print" type="button">Print summary</button>
+        </div>
+        <p class="msg" id="data-msg"></p>
+        <p style="color:var(--muted);line-height:1.6;font-size:14px" id="data-note"></p>
+      </div>
+    </section>
+  </main>
+</div>
+<footer id="app-footer"></footer>
+<div id="print-area"></div>
+<script>
+"use strict";
+var DEMO = true;
+var LS_KEY = "str-host-toolkit-v1";
+var WEEK_START = "2027-02-15", WEEK_END = "2027-02-21";
+
+var SAMPLE = {
+  host: "Sofia Bennett", business: "Coastal Stays",
+  properties: [
+    {id:"seaside", name:"Seaside Cottage", icon:"🏡", color:"#1d9e57", rate:185, cleaningFee:75, available:26, note:"2 nights owner-blocked (9–10 Feb)"},
+    {id:"loft", name:"Downtown Loft", icon:"🏙️", color:"#1f7ae0", rate:140, cleaningFee:55, available:14, note:"Launched mid-Feb (from 15 Feb)"},
+    {id:"cabin", name:"Mountain Cabin", icon:"🏔️", color:"#7c1fd6", rate:210, cleaningFee:120, available:17, note:"11 nights owner-blocked"}
+  ],
+  bookings: [
+    {id:"b1", guest:"Emma Wilson", propertyId:"seaside", checkin:"2027-02-01", checkout:"2027-02-05", premium:0, payout:815},
+    {id:"b2", guest:"Liam Carter", propertyId:"seaside", checkin:"2027-02-05", checkout:"2027-02-09", premium:0, payout:815},
+    {id:"b3", guest:"Ava Thompson", propertyId:"seaside", checkin:"2027-02-11", checkout:"2027-02-14", premium:0, payout:630},
+    {id:"b4", guest:"Noah Brooks", propertyId:"seaside", checkin:"2027-02-14", checkout:"2027-02-19", premium:15, payout:1015},
+    {id:"b5", guest:"Mia Sullivan", propertyId:"seaside", checkin:"2027-02-19", checkout:"2027-02-23", premium:0, payout:815},
+    {id:"b6", guest:"Ethan Wright", propertyId:"seaside", checkin:"2027-02-24", checkout:"2027-02-27", premium:0, payout:630},
+    {id:"b7", guest:"Grace Kim", propertyId:"loft", checkin:"2027-02-15", checkout:"2027-02-17", premium:0, payout:335},
+    {id:"b8", guest:"Oliver Reed", propertyId:"loft", checkin:"2027-02-17", checkout:"2027-02-19", premium:0, payout:335},
+    {id:"b9", guest:"Sophia Lane", propertyId:"loft", checkin:"2027-02-19", checkout:"2027-02-21", premium:0, payout:335},
+    {id:"b10", guest:"Lucas Meyer", propertyId:"loft", checkin:"2027-02-23", checkout:"2027-02-28", premium:0, payout:755},
+    {id:"b11", guest:"Harper Quinn", propertyId:"cabin", checkin:"2027-02-05", checkout:"2027-02-08", premium:0, payout:750},
+    {id:"b12", guest:"Jack Donovan", propertyId:"cabin", checkin:"2027-02-10", checkout:"2027-02-14", premium:75, payout:1035},
+    {id:"b13", guest:"Ella Fischer", propertyId:"cabin", checkin:"2027-02-17", checkout:"2027-02-20", premium:75, payout:825},
+    {id:"b14", guest:"Henry Cole", propertyId:"cabin", checkin:"2027-02-24", checkout:"2027-02-27", premium:0, payout:750}
+  ],
+  cleaning: [
+    {id:"c1", date:"2027-02-17", propertyId:"loft", checkout:"11:00 AM", clean:"11:30 AM – 1:30 PM", checkin:"Same day 3:00 PM (Oliver Reed)", cleaner:"Maya Chen", done:false},
+    {id:"c2", date:"2027-02-19", propertyId:"loft", checkout:"11:00 AM", clean:"11:30 AM – 1:30 PM", checkin:"Same day 3:00 PM (Sophia Lane)", cleaner:"Maya Chen", done:false},
+    {id:"c3", date:"2027-02-19", propertyId:"seaside", checkout:"11:00 AM", clean:"11:30 AM – 2:30 PM", checkin:"Same day 4:00 PM (Mia Sullivan)", cleaner:"Priya Nair", done:false},
+    {id:"c4", date:"2027-02-20", propertyId:"cabin", checkout:"11:00 AM", clean:"11:30 AM – 3:00 PM", checkin:"Owner-blocked after · next guest 24 Feb", cleaner:"Jordan Lee", done:false},
+    {id:"c5", date:"2027-02-21", propertyId:"loft", checkout:"11:00 AM", clean:"11:30 AM – 1:30 PM", checkin:"Next guest 23 Feb (Lucas Meyer)", cleaner:"Maya Chen", done:false}
+  ],
+  expenses: [
+    {id:"e1", date:"2027-02-28", propertyId:"seaside", category:"Cleaning payout", label:"Cleaning payouts — 6 turnovers × $65", amount:390},
+    {id:"e2", date:"2027-02-12", propertyId:"seaside", category:"Supplies", label:"Toiletries, coffee & welcome items", amount:85},
+    {id:"e3", date:"2027-02-28", propertyId:"seaside", category:"Utilities", label:"Electricity, water & internet", amount:210},
+    {id:"e4", date:"2027-02-08", propertyId:"seaside", category:"Maintenance", label:"Plumber — kitchen tap repair", amount:120},
+    {id:"e5", date:"2027-02-28", propertyId:"loft", category:"Cleaning payout", label:"Cleaning payouts — 4 turnovers × $45", amount:180},
+    {id:"e6", date:"2027-02-14", propertyId:"loft", category:"Supplies", label:"Launch stock — linens & toiletries", amount:40},
+    {id:"e7", date:"2027-02-28", propertyId:"loft", category:"Utilities", label:"Electricity & internet (from 15 Feb)", amount:130},
+    {id:"e8", date:"2027-02-28", propertyId:"cabin", category:"Cleaning payout", label:"Cleaning payouts — 4 turnovers × $100", amount:400},
+    {id:"e9", date:"2027-02-09", propertyId:"cabin", category:"Supplies", label:"Firewood, toiletries & welcome items", amount:70},
+    {id:"e10", date:"2027-02-28", propertyId:"cabin", category:"Utilities", label:"Heating, electricity & water", amount:260},
+    {id:"e11", date:"2027-02-16", propertyId:"cabin", category:"Maintenance", label:"Hot tub service & chemicals", amount:180}
+  ]
+};
+
+var TEMPLATES = [
+  {id:"t1", title:"Booking confirmed", body:"Hi [Guest name],\n\nThank you for booking [Property name] — your stay is confirmed!\nCheck-in: [date] from [time]\nCheck-out: [date] by [time]\nGuests: [number]\n\nI'll send full check-in instructions the day before you arrive. If you need anything in the meantime, just message me here.\n\nWarm regards,\n[Your name]"},
+  {id:"t2", title:"Check-in instructions", body:"Hi [Guest name],\n\nWe're looking forward to welcoming you to [Property name] tomorrow!\n\nAddress: [full address]\nParking: [parking details]\nEntry: [lockbox / keypad code and where to find it]\nWi-Fi: network [name], password [password]\nCheck-in is from [time] — please message me when you've arrived safely.\n\nSafe travels,\n[Your name]"},
+  {id:"t3", title:"Mid-stay check-in", body:"Hi [Guest name],\n\nJust checking in — I hope you're settling in well at [Property name] and enjoying your stay.\n\nIs there anything you need? Extra towels, local recommendations, or help with anything in the home — I'm only a message away.\n\nEnjoy the rest of your stay,\n[Your name]"},
+  {id:"t4", title:"Checkout reminder", body:"Hi [Guest name],\n\nI hope you've had a lovely stay at [Property name]. A quick reminder that check-out is tomorrow, [date], by [time].\n\nBefore you leave, please:\n• Start the dishwasher (if applicable)\n• Leave used towels in the bathroom\n• Lock all doors and windows\n• Return the key to [location]\n\nThank you for staying with us — safe journey home!\n[Your name]"},
+  {id:"t5", title:"Review request", body:"Hi [Guest name],\n\nThank you again for staying at [Property name] — it was a pleasure hosting you.\n\nIf you enjoyed your stay, a short review would mean the world to us and helps future guests find us. And if anything could have been better, please tell me directly so I can put it right.\n\nWe'd love to welcome you back anytime.\n[Your name]"}
+];
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function freshState(){ return {host:"", business:"", properties:[], bookings:[], cleaning:[], expenses:[]}; }
+var state;
+if (DEMO) { state = clone(SAMPLE); }
+else {
+  try { var saved = localStorage.getItem(LS_KEY); state = saved ? JSON.parse(saved) : clone(SAMPLE); }
+  catch(e){ state = clone(SAMPLE); }
+}
+var selectedProperty = state.properties.length ? state.properties[0].id : null;
+
+function save(){ if(!DEMO){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} } }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function money(n){ return "$" + Number(n||0).toLocaleString("en-US"); }
+function propById(id){ for(var i=0;i<state.properties.length;i++) if(state.properties[i].id===id) return state.properties[i]; return null; }
+function nights(b){ var ms = new Date(b.checkout+"T12:00:00") - new Date(b.checkin+"T12:00:00"); return Math.round(ms/86400000); }
+function isFeb(d){ return typeof d==="string" && d.slice(0,7)==="2027-02"; }
+function febBookings(pid){ return state.bookings.filter(function(b){ return isFeb(b.checkin) && (!pid || b.propertyId===pid); }); }
+function bookedNights(pid){ return febBookings(pid).reduce(function(s,b){ return s+nights(b); },0); }
+function revenue(pid){ return febBookings(pid).reduce(function(s,b){ return s+Number(b.payout||0); },0); }
+function expensesTotal(pid){ return state.expenses.filter(function(e){ return !pid || e.propertyId===pid; }).reduce(function(s,e){ return s+Number(e.amount||0); },0); }
+function availableTotal(){ return state.properties.reduce(function(s,p){ return s+Number(p.available||0); },0); }
+function occupancyPct(){ var a=availableTotal(); return a>0 ? Math.round(bookedNights(null)/a*100) : 0; }
+function weekJobs(){ return state.cleaning.filter(function(c){ return c.date>=WEEK_START && c.date<=WEEK_END; })
+  .sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:0; }); }
+function fmtDate(d){ var dt=new Date(d+"T12:00:00"); return dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}); }
+function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*999); }
+function $(id){ return document.getElementById(id); }
+
+function propRowHTML(p){
+  var booked = bookedNights(p.id), pct = p.available>0 ? Math.round(booked/p.available*100) : 0;
+  return '<div class="prop-row" data-prop="'+esc(p.id)+'" role="button" tabindex="0">'
+    + '<div class="ph">'+esc(p.icon||"🏠")+'</div><div class="grow">'
+    + '<div class="name">'+esc(p.name)+'</div>'
+    + '<div class="rate">'+money(p.rate)+'/night · '+booked+' of '+p.available+' nights booked · '+money(revenue(p.id))+' revenue</div>'
+    + '<div class="bar"><i style="width:'+Math.min(pct,100)+'%;background:'+esc(p.color||"#7c1fd6")+'"></i></div></div>'
+    + '<div class="booked-pct" style="color:'+esc(p.color||"#7c1fd6")+'">'+pct+'% booked</div></div>';
+}
+function cleaningTableHTML(jobs, interactive){
+  if(!jobs.length) return '<p class="empty">No cleaning jobs scheduled this week.</p>';
+  var rows = jobs.map(function(c){
+    var p = propById(c.propertyId);
+    return '<tr class="'+(c.done?"is-done":"")+'">'
+      + (interactive ? '<td><input type="checkbox" class="clean-done" data-id="'+esc(c.id)+'" '+(c.done?"checked":"")+' aria-label="Mark cleaning done"></td>' : '')
+      + '<td><strong>'+fmtDate(c.date)+'</strong></td>'
+      + '<td class="job-prop"><strong>'+esc(p?p.name:"—")+'</strong></td>'
+      + '<td>Out '+esc(c.checkout)+'</td><td>🧹 '+esc(c.clean)+'</td>'
+      + '<td>'+esc(c.checkin)+'</td><td>'+esc(c.cleaner)+'</td>'
+      + '<td><span class="pill '+(c.done?"done":"todo")+'">'+(c.done?"Done ✓":"To do")+'</span></td></tr>';
+  }).join("");
+  return '<table><thead><tr>'+(interactive?"<th>Done</th>":"")+'<th>Date</th><th>Property</th><th>Checkout</th><th>Clean</th><th>Next check-in</th><th>Cleaner</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
+function render(){
+  var rev = revenue(null), occ = occupancyPct(), jobs = weekJobs();
+  var doneCount = jobs.filter(function(c){return c.done;}).length;
+  $("hero-title").textContent = (state.host||"Your name") + (state.business ? " · " + state.business : "");
+  $("hero-sub").textContent = "Sample records · Host dashboard · 15 Feb 2027";
+  $("side-note").innerHTML = DEMO
+    ? "🧪 <strong>Demo mode.</strong> Try everything — changes reset when you reload. The full version saves your data on your computer."
+    : "💾 Your data is saved automatically in this browser on this computer. Export a JSON backup from Settings.";
+  $("kpi-properties").textContent = state.properties.length;
+  $("kpi-revenue").textContent = money(rev);
+  $("kpi-revenue-sub").textContent = febBookings(null).length + " bookings in February";
+  $("kpi-turnovers").textContent = jobs.length;
+  $("kpi-turnovers-sub").textContent = doneCount + " of " + jobs.length + " done · 15–21 Feb";
+  $("kpi-occupancy").textContent = occ + "%";
+  $("kpi-occupancy-sub").textContent = bookedNights(null) + " of " + availableTotal() + " nights booked";
+  $("dash-properties").innerHTML = state.properties.length ? state.properties.map(propRowHTML).join("") : '<p class="empty">No properties yet — add one in Properties, or load the sample in Settings.</p>';
+  var circ = 2*Math.PI*78;
+  $("donut-arc").setAttribute("stroke-dasharray", (circ*Math.min(occ,100)/100) + " " + circ);
+  $("donut-text").textContent = occ + "%";
+  $("donut-cap").textContent = "February booked · " + bookedNights(null) + " / " + availableTotal() + " nights";
+  $("dash-cleaning").innerHTML = cleaningTableHTML(jobs, false);
+
+  $("prop-list").innerHTML = state.properties.length ? state.properties.map(propRowHTML).join("") : '<p class="empty">No properties yet.</p>';
+  renderPropDetail();
+  renderBookings(); renderCleaning(); renderIncome(); renderTemplates(); fillPropertySelects(); updatePayoutPreview();
+  $("host-name").value = state.host||""; $("host-business").value = state.business||"";
+  $("data-note").textContent = DEMO
+    ? "This is the free demo: everything works, but nothing is saved — reloading resets to the sample records. The full version saves your data automatically on your own computer."
+    : "Start fresh clears everything so you can enter your own properties. Load sample brings back the Sofia Bennett example records. Export JSON saves a backup file you can re-import anytime.";
+  $("app-footer").innerHTML = "Short-Term Rental Host Toolkit · Atelier Orvella<br>"
+    + (DEMO ? "DEMO with fictional sample records — Sofia Bennett · Coastal Stays is not a real host. "
+            : "Fictional sample records shown until you enter your own — Sofia Bennett · Coastal Stays is not a real host. ")
+    + "Works offline; your data stays on your computer.";
+  document.querySelectorAll(".prop-row").forEach(function(el){
+    el.addEventListener("click", function(){ selectedProperty = el.getAttribute("data-prop"); renderPropDetail(); switchView("properties"); });
+  });
+}
+function renderPropDetail(){
+  var p = propById(selectedProperty) || state.properties[0];
+  if(!p){ $("prop-detail-title").textContent="Property detail"; $("prop-detail").innerHTML='<p class="empty">Add a property to see its detail here.</p>'; return; }
+  selectedProperty = p.id;
+  var booked=bookedNights(p.id), rev=revenue(p.id), exp=expensesTotal(p.id);
+  var pct = p.available>0 ? Math.round(booked/p.available*100) : 0;
+  $("prop-detail-title").textContent = (p.icon||"🏠") + " " + p.name;
+  var bks = febBookings(p.id).slice().sort(function(a,b){return a.checkin<b.checkin?-1:1;});
+  $("prop-detail").innerHTML =
+    '<div class="detail-grid">'
+    + '<div class="stat"><div class="v">'+money(p.rate)+'</div><div class="l">per night</div></div>'
+    + '<div class="stat"><div class="v">'+money(p.cleaningFee)+'</div><div class="l">cleaning fee</div></div>'
+    + '<div class="stat"><div class="v">'+booked+' / '+p.available+'</div><div class="l">nights booked ('+pct+'%)</div></div>'
+    + '<div class="stat"><div class="v">'+bks.length+'</div><div class="l">stays in Feb</div></div>'
+    + '<div class="stat"><div class="v">'+money(rev)+'</div><div class="l">revenue Feb</div></div>'
+    + '<div class="stat"><div class="v">'+money(rev-exp)+'</div><div class="l">profit Feb (after '+money(exp)+' expenses)</div></div></div>'
+    + (p.note ? '<p style="color:var(--muted);margin-bottom:10px">📌 '+esc(p.note)+'</p>' : '')
+    + (bks.length ? '<table><thead><tr><th>Guest</th><th>Check-in</th><th>Check-out</th><th>Nights</th><th>Payout</th></tr></thead><tbody>'
+        + bks.map(function(b){ return '<tr><td><strong>'+esc(b.guest)+'</strong></td><td>'+fmtDate(b.checkin)+'</td><td>'+fmtDate(b.checkout)+'</td><td>'+nights(b)+'</td><td class="money">'+money(b.payout)+'</td></tr>'; }).join("")
+        + '</tbody></table>' : '<p class="empty">No February bookings yet.</p>');
+}
+function renderBookings(){
+  var list = state.bookings.slice().sort(function(a,b){ return a.checkin<b.checkin?-1:a.checkin>b.checkin?1:0; });
+  $("bookings-hint").textContent = "— " + febBookings(null).length + " February bookings · " + money(revenue(null)) + " total payout";
+  if(!list.length){ $("booking-list").innerHTML='<p class="empty">No bookings yet — add your first one below.</p>'; return; }
+  $("booking-list").innerHTML = '<table><thead><tr><th>Guest</th><th>Property</th><th>Check-in</th><th>Check-out</th><th>Nights</th><th>Payout</th><th></th></tr></thead><tbody>'
+    + list.map(function(b){ var p=propById(b.propertyId);
+        return '<tr><td><strong>'+esc(b.guest)+'</strong></td><td>'+esc(p?p.name:"—")+'</td><td>'+fmtDate(b.checkin)+'</td><td>'+fmtDate(b.checkout)+'</td><td>'+nights(b)+'</td>'
+        + '<td class="money">'+money(b.payout)+(b.premium?' <span style="color:var(--muted);font-weight:600">(incl. '+money(b.premium)+' weekend premium)</span>':'')+'</td>'
+        + '<td><button class="btn ghost small del-booking" data-id="'+esc(b.id)+'" type="button">Delete</button></td></tr>'; }).join("")
+    + '</tbody></table>';
+  document.querySelectorAll(".del-booking").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.bookings = state.bookings.filter(function(b){ return b.id!==btn.getAttribute("data-id"); });
+      save(); render();
+    });
+  });
+}
+function renderCleaning(){
+  $("cleaning-list").innerHTML = cleaningTableHTML(weekJobs(), true);
+  document.querySelectorAll(".clean-done").forEach(function(box){
+    box.addEventListener("change", function(){
+      var job = state.cleaning.filter(function(c){ return c.id===box.getAttribute("data-id"); })[0];
+      if(job){ job.done = box.checked; save(); render(); }
+    });
+  });
+}
+function renderIncome(){
+  var rev=revenue(null), exp=expensesTotal(null), profit=rev-exp;
+  $("inc-revenue").textContent=money(rev); $("inc-expenses").textContent=money(exp); $("inc-profit").textContent=money(profit);
+  $("inc-margin").textContent = rev>0 ? Math.round(profit/rev*100)+"% margin" : "";
+  $("income-table").innerHTML = state.properties.length
+    ? '<table><thead><tr><th>Property</th><th>Revenue</th><th>Expenses</th><th>Profit</th><th>Occupancy</th></tr></thead><tbody>'
+      + state.properties.map(function(p){ var r=revenue(p.id), e=expensesTotal(p.id), b=bookedNights(p.id);
+          return '<tr><td><strong>'+esc(p.icon||"🏠")+' '+esc(p.name)+'</strong></td><td class="money">'+money(r)+'</td><td>'+money(e)+'</td><td class="money">'+money(r-e)+'</td><td>'+(p.available>0?Math.round(b/p.available*100):0)+'% ('+b+'/'+p.available+' nights)</td></tr>'; }).join("")
+      + '<tr><td><strong>Total</strong></td><td class="money">'+money(rev)+'</td><td><strong>'+money(exp)+'</strong></td><td class="money">'+money(profit)+'</td><td><strong>'+occupancyPct()+'%</strong></td></tr>'
+      + '</tbody></table>'
+    : '<p class="empty">No properties yet.</p>';
+  var exps = state.expenses.slice().sort(function(a,b){ return a.date<b.date?-1:1; });
+  $("expense-list").innerHTML = exps.length
+    ? '<table><thead><tr><th>Date</th><th>Property</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody>'
+      + exps.map(function(e){ var p=propById(e.propertyId);
+          return '<tr><td>'+fmtDate(e.date)+'</td><td>'+esc(p?p.name:"—")+'</td><td>'+esc(e.category)+'</td><td>'+esc(e.label)+'</td><td class="money">'+money(e.amount)+'</td></tr>'; }).join("")
+      + '</tbody></table>'
+    : '<p class="empty">No expenses recorded.</p>';
+}
+function renderTemplates(){
+  $("templates").innerHTML = TEMPLATES.map(function(t){
+    return '<div class="tpl"><h4>'+esc(t.title)+'<button class="btn small copy-tpl" data-id="'+t.id+'" type="button">Copy</button></h4><p>'+esc(t.body)+'</p></div>';
+  }).join("");
+  document.querySelectorAll(".copy-tpl").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var t = TEMPLATES.filter(function(x){ return x.id===btn.getAttribute("data-id"); })[0];
+      function done(){ btn.textContent="Copied ✓"; setTimeout(function(){ btn.textContent="Copy"; },1600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t.body).then(done, function(){ fallbackCopy(t.body); done(); }); }
+      else { fallbackCopy(t.body); done(); }
+    });
+  });
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta);
+}
+function fillPropertySelects(){
+  ["bk-property","cl-property","ex-property"].forEach(function(id){
+    var sel=$(id), cur=sel.value;
+    sel.innerHTML = state.properties.map(function(p){ return '<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+money(p.rate)+'/night</option>'; }).join("");
+    if(cur && propById(cur)) sel.value=cur;
+  });
+}
+function payoutCalc(){
+  var p=propById($("bk-property").value); if(!p) return null;
+  var n = Math.round((new Date($("bk-out").value+"T12:00:00") - new Date($("bk-in").value+"T12:00:00"))/86400000);
+  var premium = Number($("bk-premium").value||0);
+  if(!isFinite(n) || n<=0) return {error:"Check-out must be after check-in."};
+  return {nights:n, total:n*p.rate + p.cleaningFee + premium, rate:p.rate, cleaningFee:p.cleaningFee, premium:premium};
+}
+function updatePayoutPreview(){
+  var c=payoutCalc(), el=$("bk-payout-preview");
+  if(!c){ el.textContent="Add a property first"; return; }
+  if(c.error){ el.textContent=c.error; return; }
+  el.textContent = money(c.total) + "  (" + c.nights + " × " + money(c.rate) + " + " + money(c.cleaningFee) + " cleaning" + (c.premium?" + "+money(c.premium)+" premium":"") + ")";
+}
+function switchView(name){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
+  document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-view")===name); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav-btn").forEach(function(b){
+  b.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
+});
+["bk-property","bk-in","bk-out","bk-premium"].forEach(function(id){
+  $(id).addEventListener("input", updatePayoutPreview); $(id).addEventListener("change", updatePayoutPreview);
+});
+$("add-booking-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var c=payoutCalc(), msg=$("bk-msg");
+  if(!c || c.error){ msg.className="msg err"; msg.textContent = c?c.error:"Add a property first."; return; }
+  var guest=$("bk-guest").value.trim(); if(!guest){ msg.className="msg err"; msg.textContent="Please enter the guest name."; return; }
+  state.bookings.push({id:uid("b"), guest:guest, propertyId:$("bk-property").value, checkin:$("bk-in").value, checkout:$("bk-out").value, premium:c.premium, payout:c.total});
+  save(); render();
+  msg.className="msg ok"; msg.textContent="✓ Booking added for "+guest+" — "+c.nights+" nights, payout "+money(c.total)+". Dashboard updated.";
+  $("bk-guest").value="";
+});
+$("add-property-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name=$("np-name").value.trim(); if(!name) return;
+  var colors=["#1d9e57","#1f7ae0","#7c1fd6","#e07b1f","#d61f7c"];
+  state.properties.push({id:uid("p"), name:name, icon:"🏠", color:colors[state.properties.length%colors.length],
+    rate:Number($("np-rate").value), cleaningFee:Number($("np-cleaning").value), available:Number($("np-available").value), note:""});
+  selectedProperty = state.properties[state.properties.length-1].id;
+  save(); render();
+  $("np-msg").className="msg ok"; $("np-msg").textContent="✓ "+name+" added.";
+  ev.target.reset();
+});
+$("add-cleaning-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  state.cleaning.push({id:uid("c"), date:$("cl-date").value, propertyId:$("cl-property").value,
+    checkout:"11:00 AM", clean:"11:30 AM – 2:30 PM", checkin:$("cl-checkin").value.trim()||"To be confirmed",
+    cleaner:$("cl-cleaner").value.trim(), done:false});
+  save(); render();
+  $("cl-msg").className="msg ok"; $("cl-msg").textContent="✓ Cleaning job added for "+fmtDate($("cl-date").value)+".";
+});
+$("add-expense-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  state.expenses.push({id:uid("e"), date:$("ex-date").value, propertyId:$("ex-property").value,
+    category:$("ex-category").value, label:$("ex-label").value.trim(), amount:Number($("ex-amount").value)});
+  save(); render();
+  $("ex-msg").className="msg ok"; $("ex-msg").textContent="✓ Expense added — profit updated above.";
+  $("ex-label").value=""; $("ex-amount").value="";
+});
+function updateCalc(){
+  var b=Number($("calc-booked").value), a=Number($("calc-available").value);
+  if(!isFinite(b)||!isFinite(a)||a<=0){ $("calc-result").textContent="–"; $("calc-note").textContent="Enter available nights (more than 0)."; return; }
+  var pct=Math.round(b/a*100);
+  $("calc-result").textContent=pct+"%";
+  $("calc-note").className="msg"; $("calc-note").textContent=b+" booked of "+a+" available nights = "+pct+"% occupancy"+(b>a?" — booked is more than available, please check the numbers.":".");
+}
+$("calc-booked").addEventListener("input", updateCalc);
+$("calc-available").addEventListener("input", updateCalc);
+$("host-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  state.host=$("host-name").value.trim(); state.business=$("host-business").value.trim();
+  save(); render();
+  $("host-msg").className="msg ok"; $("host-msg").textContent="✓ Details saved.";
+});
+$("btn-sample").addEventListener("click", function(){
+  if(!confirm("Replace current data with the Sofia Bennett sample records?")) return;
+  state=clone(SAMPLE); selectedProperty=state.properties[0].id; save(); render();
+  $("data-msg").className="msg ok"; $("data-msg").textContent="✓ Sample records loaded.";
+});
+$("btn-fresh").addEventListener("click", function(){
+  if(!confirm("Start fresh? This clears all properties, bookings, cleaning jobs and expenses.")) return;
+  state=freshState(); selectedProperty=null; save(); render();
+  $("data-msg").className="msg ok"; $("data-msg").textContent="✓ Fresh start — add your first property in Properties.";
+});
+$("btn-export").addEventListener("click", function(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="str-host-toolkit-backup.json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },500);
+  $("data-msg").className="msg ok"; $("data-msg").textContent="✓ Backup downloaded (str-host-toolkit-backup.json).";
+});
+$("import-file").addEventListener("change", function(ev){
+  var file=ev.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      if(!data || !Array.isArray(data.properties) || !Array.isArray(data.bookings)) throw new Error("bad file");
+      state={host:data.host||"", business:data.business||"", properties:data.properties, bookings:data.bookings,
+             cleaning:Array.isArray(data.cleaning)?data.cleaning:[], expenses:Array.isArray(data.expenses)?data.expenses:[]};
+      selectedProperty=state.properties.length?state.properties[0].id:null;
+      save(); render();
+      $("data-msg").className="msg ok"; $("data-msg").textContent="✓ Backup imported.";
+    }catch(e){ $("data-msg").className="msg err"; $("data-msg").textContent="That file could not be imported — please choose a backup exported from this app."; }
+  };
+  reader.readAsText(file);
+  ev.target.value="";
+});
+function buildPrint(){
+  var rev=revenue(null), exp=expensesTotal(null);
+  $("print-area").innerHTML =
+    "<h1>Short-Term Rental Host Toolkit — February 2027 summary</h1>"
+    + "<p>"+esc(state.host||"")+(state.business?" · "+esc(state.business):"")+" · Sample date 15 Feb 2027</p>"
+    + "<h2>Overview</h2><table><tbody>"
+    + "<tr><td>Properties</td><td><strong>"+state.properties.length+"</strong></td></tr>"
+    + "<tr><td>Revenue Feb</td><td><strong>"+money(rev)+"</strong> ("+febBookings(null).length+" bookings)</td></tr>"
+    + "<tr><td>Expenses Feb</td><td><strong>"+money(exp)+"</strong></td></tr>"
+    + "<tr><td>Profit Feb</td><td><strong>"+money(rev-exp)+"</strong></td></tr>"
+    + "<tr><td>Occupancy</td><td><strong>"+occupancyPct()+"%</strong> ("+bookedNights(null)+" of "+availableTotal()+" nights)</td></tr>"
+    + "<tr><td>Turnovers this week (15–21 Feb)</td><td><strong>"+weekJobs().length+"</strong></td></tr></tbody></table>"
+    + "<h2>Properties</h2><table><thead><tr><th>Property</th><th>Rate</th><th>Booked</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead><tbody>"
+    + state.properties.map(function(p){ return "<tr><td>"+esc(p.name)+"</td><td>"+money(p.rate)+"/night</td><td>"+bookedNights(p.id)+"/"+p.available+" nights</td><td>"+money(revenue(p.id))+"</td><td>"+money(expensesTotal(p.id))+"</td><td>"+money(revenue(p.id)-expensesTotal(p.id))+"</td></tr>"; }).join("")
+    + "</tbody></table>"
+    + "<h2>Cleaning — week of 15–21 Feb 2027</h2>"
+    + cleaningTableHTML(weekJobs(), false)
+    + "<p style='margin-top:16px;color:#555'>Fictional sample records · Atelier Orvella</p>";
+}
+$("btn-print").addEventListener("click", function(){ buildPrint(); window.print(); });
+window.addEventListener("beforeprint", buildPrint);
+
+render(); updateCalc();
+</script>
+</body>
+</html>
