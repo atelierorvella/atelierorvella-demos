@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<title>ADHD Tax Set-Aside — Atelier Orvella</title>
+<style>
+:root{--navy:#14213d;--purple:#7c1fd6;--deep:#5b12a8;--lav:#e9e2ff;--muted:#5a6480;--line:#e7e1f7;--green:#1d9450;--shadow:0 18px 45px rgba(91,18,168,.14)}
+*{box-sizing:border-box}body{margin:0;color:var(--navy);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f6f2ff,#e7defe 55%,#ddd0fd);min-height:100vh;padding:20px 16px 44px}
+button,input,select{font:inherit}button{cursor:pointer;min-height:40px;border:0;border-radius:999px;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(124,31,214,.45);outline-offset:2px}
+.app{max-width:1220px;margin:0 auto;background:#fff;border-radius:30px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:240px 1fr;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.side{background:#f6f1ff;padding:26px 16px;display:flex;flex-direction:column;gap:6px}
+.logo{text-align:center;margin-bottom:16px}.logo .ic{width:62px;height:62px;margin:0 auto 8px;border-radius:20px;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 10px 22px rgba(124,31,214,.35)}
+.logo b{font-size:20px;display:block;font-weight:900;line-height:1.15}.logo span{font-size:10px;letter-spacing:.28em;font-weight:900;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:var(--navy);padding:11px 14px;border-radius:14px}
+.nav-btn:hover{background:#efe7ff}.nav-btn.on{background:var(--purple);color:#fff;box-shadow:0 8px 20px rgba(124,31,214,.3)}
+.side .note{margin-top:auto;font-size:12px;color:var(--muted);line-height:1.5;background:#fff;border-radius:14px;padding:12px}
+main{padding:28px 30px 36px;min-width:0}
+.demo-banner{background:var(--navy);color:#fff;border-radius:16px;padding:14px 18px;font-weight:900;margin-bottom:18px;text-align:center}
+h1{margin:0;font-size:32px;font-weight:900;letter-spacing:-.02em}h2{margin:0 0 14px;font-size:22px;font-weight:900}h3{margin:0 0 8px;font-size:16px}
+.sub{color:var(--muted);margin:6px 0 22px;font-weight:600}
+.view{display:none}.view.on{display:block;animation:rise .35s ease both}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{border-radius:22px;padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
+.kpi small{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#3d4663}
+.kpi .big{font-size:34px;font-weight:900;line-height:1.05}.kpi p{margin:4px 0 0;font-weight:700;color:#3d4663;font-size:13px}
+.g{background:#dcf5e3}.y{background:#fff0d6}.b{background:#d9efff}.p{background:#ffe0ec}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.pill{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:900}
+.pill.soft{background:var(--lav);color:var(--deep)}.pill.green{background:#dcf5e3;color:var(--green)}.pill.amber{background:#fff0d6;color:#9a6200}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:11px 6px;border-bottom:1px solid var(--line);font-weight:700;vertical-align:middle}td.r,th.r{text-align:right}
+.bar{height:14px;background:#efe7ff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),#b26bff);border-radius:999px;transition:width .8s ease}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:130px}
+label{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:5px}
+input,select{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:14px;background:#fbf9ff;color:var(--navy);font-weight:700}
+.btn{background:var(--purple);color:#fff;padding:11px 20px;box-shadow:0 8px 20px rgba(124,31,214,.28)}.btn:hover{background:var(--deep)}
+.btn.ghost{background:var(--lav);color:var(--deep);box-shadow:none}.btn.danger{background:#ffe0ec;color:#b3124f;box-shadow:none}
+.btn.sm{padding:6px 13px;min-height:34px;font-size:13px}
+input[type=range]{accent-color:var(--purple);padding:0;border:0;background:transparent}
+.big-rate{font-size:52px;font-weight:900;color:var(--purple);line-height:1}
+.muted{color:var(--muted);font-weight:600}.pos{color:var(--green)}.neg{color:#b3124f}
+.deadline{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px;border:2px solid var(--line);border-radius:18px;margin-bottom:12px;flex-wrap:wrap}
+.deadline.paid{opacity:.65;background:#f4fbf6}
+.remind{display:flex;gap:14px;padding:16px;border-radius:18px;background:#f6f1ff;margin-bottom:12px;align-items:flex-start}
+.remind .dot{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:999px;font-weight:900;transition:transform .35s ease;z-index:9;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px}
+footer{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:8px;font-weight:600}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:18px}.nav{flex-direction:row;flex-wrap:wrap}.nav-btn{width:auto}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}main{padding:20px 16px}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}h1{font-size:26px}}
+@media print{body{background:#fff;padding:0}.side,.no-print,.toast{display:none!important}.app{box-shadow:none;border-radius:0;grid-template-columns:1fr}.view{display:none!important}#view-summary{display:block!important}}
+</style></head><body>
+<div class="app">
+<aside class="side">
+ <div class="logo"><div class="ic">🐷</div><b>Tax<br>Set-Aside</b><span>ATELIER ORVELLA</span></div>
+ <nav class="nav" id="nav"></nav>
+ <div class="note">💜 One gentle habit: every time money lands, move your set-aside % into your tax pot. Future you says thanks.</div>
+</aside>
+<main>
+ <div id="demoBanner"></div>
+ <h1 id="hello">Hi Alex 👋</h1>
+ <p class="sub" id="dateline"></p>
+
+ <section class="view" id="view-dashboard">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="card"><h2>🎯 Tax pot vs next payment</h2><div id="potProgress"></div></div>
+   <div class="card"><h2>🌈 This month at a glance</h2><div id="monthGlance"></div></div>
+  </div>
+  <div class="card"><h2>💸 Latest income</h2><div id="latestIncome"></div></div>
+ </section>
+
+ <section class="view" id="view-income">
+  <div class="card"><h2 id="incomeFormTitle">➕ Log income</h2>
+   <form id="incomeForm"><div class="row">
+    <div><label>Date</label><input type="date" id="incDate" required></div>
+    <div style="flex:2"><label>Source</label><input id="incSource" placeholder="e.g. Brand deal — GlowLab" required></div>
+    <div><label>Amount ($)</label><input type="number" id="incAmount" min="0" step="0.01" placeholder="0.00" required></div>
+    <div style="flex:0 0 auto"><button class="btn" type="submit" id="incSubmit">Add income</button></div>
+   </div><p class="muted" id="incPreview"></p></form></div>
+  <div class="card"><h2>🧾 Income log</h2><div id="incomeTable"></div></div>
+ </section>
+
+ <section class="view" id="view-pot">
+  <div class="card"><h2>🐷 Tax pot balance: <span id="potBalance" style="color:var(--purple)"></span></h2>
+   <form id="potForm"><div class="row">
+    <div><label>Date</label><input type="date" id="potDate" required></div>
+    <div style="flex:2"><label>Label</label><input id="potLabel" placeholder="e.g. March set-aside deposit" required></div>
+    <div><label>Type</label><select id="potType"><option value="in">Deposit (+)</option><option value="out">Payment out (−)</option></select></div>
+    <div><label>Amount ($)</label><input type="number" id="potAmount" min="0" step="0.01" required></div>
+    <div style="flex:0 0 auto"><button class="btn" type="submit">Add</button></div>
+   </div></form></div>
+  <div class="card"><h2>📒 Pot history</h2><div id="potTable"></div></div>
+ </section>
+
+ <section class="view" id="view-deadlines">
+  <div class="card"><h2>🗓️ Quarterly deadline planner</h2>
+   <p class="muted">Example US federal estimated-tax dates — always check your own dates and amounts with your tax authority or adviser.</p>
+   <div id="deadlineList"></div></div>
+ </section>
+
+ <section class="view" id="view-expenses">
+  <div class="card"><h2>🧺 Log an expense</h2>
+   <form id="expForm"><div class="row">
+    <div><label>Date</label><input type="date" id="expDate" required></div>
+    <div><label>Category</label><select id="expCat"><option>Software &amp; apps</option><option>Props &amp; supplies</option><option>Home office</option><option>Phone &amp; internet</option><option>Courses</option><option>Equipment</option><option>Travel</option><option>Other</option></select></div>
+    <div style="flex:2"><label>Description</label><input id="expDesc" placeholder="What was it for?"></div>
+    <div><label>Amount ($)</label><input type="number" id="expAmount" min="0" step="0.01" required></div>
+    <div style="flex:0 0 auto"><button class="btn" type="submit">Add</button></div>
+   </div></form></div>
+  <div class="card"><h2>🧾 Expenses <span class="pill soft" id="expTotalPill"></span></h2><div id="expTable"></div></div>
+ </section>
+
+ <section class="view" id="view-summary">
+  <div class="card"><h2>📊 Monthly summary</h2><div id="summaryBody"></div>
+   <p class="no-print" style="margin-top:16px"><button class="btn" onclick="window.print()">🖨️ Print summary</button></p></div>
+ </section>
+
+ <section class="view" id="view-reminders">
+  <div class="card"><h2>🔔 Gentle reminders</h2><div id="remindList"></div></div>
+ </section>
+
+ <section class="view" id="view-settings">
+  <div class="card"><h2>⚙️ Your set-aside rate</h2>
+   <div class="row" style="align-items:center">
+    <div style="flex:0 0 auto"><div class="big-rate" id="rateBig">25%</div><p class="muted">of every payment</p></div>
+    <div style="flex:3"><label>What-if slider — try a rate</label>
+     <input type="range" id="rateSlider" min="5" max="50" step="1" value="25">
+     <div id="whatIf"></div></div>
+   </div>
+   <p style="margin-top:14px"><button class="btn" id="applyRate">Use this rate</button>
+   <span class="muted">Many self-employed creators start around 20–30% — pick what fits your situation, or ask a tax professional.</span></p></div>
+  <div class="card"><h2>🗂️ Your data</h2>
+   <p class="muted" id="dataNote"></p>
+   <div class="row" style="justify-content:flex-start">
+    <div style="flex:0 0 auto"><button class="btn ghost" id="exportBtn">⬇️ Export JSON</button></div>
+    <div style="flex:0 0 auto"><button class="btn ghost" id="importBtn">⬆️ Import JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+    <div style="flex:0 0 auto"><button class="btn ghost" id="loadSample">🌱 Load sample (Alex)</button></div>
+    <div style="flex:0 0 auto"><button class="btn danger" id="startFresh">🧹 Start fresh</button></div>
+   </div></div>
+ </section>
+
+ <footer>ADHD Tax Set-Aside is an organising tool, not tax or financial advice. Sample records are fictional. Deadline dates shown are examples — check your own dates, rates and amounts with your tax authority or a qualified adviser. · Atelier Orvella</footer>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const DEMO = true;
+const KEY = "atelier-orvella-tax-set-aside-v1";
+let uid = 100;
+const nid = () => ++uid;
+function sample(){ return {
+ name:"Alex", rate:25, refDate:"2027-03-31", sample:true,
+ income:[
+  {id:nid(),date:"2027-03-04",source:"Brand deal — GlowLab",amount:4500},
+  {id:nid(),date:"2027-03-09",source:"UGC videos — SnackCo",amount:2800},
+  {id:nid(),date:"2027-03-14",source:"Affiliate payout",amount:1460},
+  {id:nid(),date:"2027-03-21",source:"Sponsored post — StyleNest",amount:2200},
+  {id:nid(),date:"2027-03-28",source:"Digital product sales",amount:2000}],
+ pot:[
+  {id:nid(),date:"2027-01-01",label:"Opening balance (1 Jan)",amount:2640},
+  {id:nid(),date:"2027-01-10",label:"January set-aside deposits",amount:2780},
+  {id:nid(),date:"2027-01-15",label:"Q4 estimated tax payment",amount:-2900},
+  {id:nid(),date:"2027-02-28",label:"February set-aside deposits",amount:2690},
+  {id:nid(),date:"2027-03-31",label:"March set-aside deposits",amount:3240}],
+ deadlines:[
+  {id:nid(),label:"Q1 estimated payment",date:"2027-04-15",amount:7900,paid:false},
+  {id:nid(),label:"Q2 estimated payment",date:"2027-06-16",amount:0,paid:false},
+  {id:nid(),label:"Q3 estimated payment",date:"2027-09-15",amount:0,paid:false},
+  {id:nid(),label:"Q4 estimated payment",date:"2028-01-15",amount:0,paid:false}],
+ expenses:[
+  {id:nid(),date:"2027-03-05",cat:"Software & apps",desc:"Editing + scheduling apps",amount:86.40},
+  {id:nid(),date:"2027-03-11",cat:"Props & supplies",desc:"Shoot props",amount:142.75},
+  {id:nid(),date:"2027-03-01",cat:"Home office",desc:"Home office share",amount:180.00},
+  {id:nid(),date:"2027-03-07",cat:"Phone & internet",desc:"Phone & internet share",amount:65.00},
+  {id:nid(),date:"2027-03-18",cat:"Courses",desc:"Creator course",amount:149.00}]
+};}
+function fresh(){ const t=new Date().toISOString().slice(0,10); return {name:"",rate:25,refDate:t,sample:false,income:[],pot:[],expenses:[],
+ deadlines:[{id:nid(),label:"Q1 estimated payment",date:"2027-04-15",amount:0,paid:false},{id:nid(),label:"Q2 estimated payment",date:"2027-06-16",amount:0,paid:false},{id:nid(),label:"Q3 estimated payment",date:"2027-09-15",amount:0,paid:false},{id:nid(),label:"Q4 estimated payment",date:"2028-01-15",amount:0,paid:false}]};}
+let S;
+function seedIds(){ uid=100; [...S.income,...S.pot,...S.deadlines,...S.expenses].forEach(x=>{ if(x.id>uid) uid=x.id; }); }
+function load(){ if(DEMO){ S=sample(); }
+ else{ try{ const raw=localStorage.getItem(KEY); S = raw? JSON.parse(raw) : sample(); }catch(e){ S=sample(); } }
+ seedIds(); }
+function save(){ if(!DEMO){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} } }
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:(Math.round(n*100)%100?2:0),maximumFractionDigits:2});
+const money2=n=>"$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmtDate(d){ if(!d) return ""; const dt=new Date(d+"T12:00:00"); return dt.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); }
+function ref(){ return S.sample? new Date(S.refDate+"T12:00:00") : new Date(); }
+function monthKey(d){ return (d||"").slice(0,7); }
+function curMonth(){ const r=ref(); return r.getFullYear()+"-"+String(r.getMonth()+1).padStart(2,"0"); }
+function monthIncome(){ return S.income.filter(i=>monthKey(i.date)===curMonth()); }
+function incomeTotal(list){ return list.reduce((a,i)=>a+ +i.amount,0); }
+function potBalance(){ return S.pot.reduce((a,p)=>a+ +p.amount,0); }
+function nextDeadline(){ return S.deadlines.filter(d=>!d.paid).sort((a,b)=>a.date.localeCompare(b.date))[0]; }
+function daysTo(d){ return Math.round((new Date(d+"T12:00:00")-ref())/86400000); }
+let toastT; function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
+
+const VIEWS=[["dashboard","🏠 Dashboard"],["income","💸 Income"],["pot","🐷 Tax Pot"],["deadlines","🗓️ Deadlines"],["expenses","🧺 Expenses"],["summary","📊 Summary"],["reminders","🔔 Reminders"],["settings","⚙️ Settings"]];
+let cur="dashboard";
+$("nav").innerHTML=VIEWS.map(([v,l])=>`<button class="nav-btn" data-v="${v}">${l}</button>`).join("");
+$("nav").addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(b) show(b.dataset.v); });
+function show(v){ cur=v; document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+function countUp(el,target,fmt){ const t0=performance.now(),dur=700;
+ function step(t){ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=fmt(target*e); if(p<1) requestAnimationFrame(step); }
+ requestAnimationFrame(step); }
+
+function render(){
+ $("demoBanner").innerHTML = DEMO? `<div class="demo-banner">DEMO — sample records. The full version saves your data and works offline.</div>`:"";
+ $("hello").textContent = S.name? `Hi ${S.name} 👋` : "Hi there 👋";
+ const r=ref();
+ $("dateline").textContent = (S.sample? "Sample date: ":"Today: ")+r.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+` · Set-aside rate ${S.rate}%`+(S.sample?" · Fictional sample records":"");
+ const mi=monthIncome(), incT=incomeTotal(mi), setAside=incT*S.rate/100, pot=potBalance(), nd=nextDeadline();
+ const expT=S.expenses.filter(e=>monthKey(e.date)===curMonth()).reduce((a,e)=>a+ +e.amount,0);
+ $("kpis").innerHTML=`
+  <div class="kpi g"><small>Set aside this month</small><div><div class="big" data-count="${setAside}"></div><p>${S.rate}% of ${money(incT)} income</p></div></div>
+  <div class="kpi y"><small>Tax pot balance</small><div><div class="big" data-count="${pot}"></div><p>ready for tax time 🐷</p></div></div>
+  <div class="kpi b"><small>Next deadline</small><div><div class="big">${nd?fmtDate(nd.date).replace(/ \d{4}$/,""):"—"}</div><p>${nd?esc(nd.label)+" · in "+daysTo(nd.date)+" days":"All paid 🎉"}</p></div></div>
+  <div class="kpi p"><small>Income logged</small><div><div class="big" data-count="${incT}"></div><p>${mi.length} payment${mi.length===1?"":"s"} this month</p></div></div>`;
+ document.querySelectorAll("[data-count]").forEach(el=>countUp(el,+el.dataset.count,v=>money(Math.round(v))));
+ if(nd && nd.amount>0){ const pct=Math.min(100,pot/nd.amount*100);
+  $("potProgress").innerHTML=`<p><span class="pill">${money(pot)}</span> saved of <b>${money(nd.amount)}</b> estimated for ${esc(nd.label)} (${fmtDate(nd.date)})</p>
+   <div class="bar"><i style="width:${pct}%"></i></div>
+   <p class="muted">${pot>=nd.amount? "✅ Your pot covers this estimate — nice work!":"Still to save: "+money(nd.amount-pot)+" · "+daysTo(nd.date)+" days to go."}</p>`;
+ } else $("potProgress").innerHTML=`<p class="muted">Add an estimated amount on the Deadlines tab to see your progress here.</p><div class="bar"><i style="width:0%"></i></div>`;
+ $("monthGlance").innerHTML=`<table>
+  <tr><td>Income logged</td><td class="r">${money2(incT)}</td></tr>
+  <tr><td>Set aside (${S.rate}%)</td><td class="r pos">${money2(setAside)}</td></tr>
+  <tr><td>Expenses logged</td><td class="r">${money2(expT)}</td></tr>
+  <tr><td>Left after set-aside &amp; expenses</td><td class="r"><b>${money2(incT-setAside-expT)}</b></td></tr></table>`;
+ $("latestIncome").innerHTML = mi.length? `<table><tr><th>Date</th><th>Source</th><th class="r">Amount</th><th class="r">Set aside ${S.rate}%</th></tr>`+
+  [...mi].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(i=>`<tr><td>${fmtDate(i.date)}</td><td>${esc(i.source)}</td><td class="r">${money2(i.amount)}</td><td class="r pos">${money2(i.amount*S.rate/100)}</td></tr>`).join("")+"</table>"
+  : `<div class="empty">No income logged this month yet — add your first payment on the Income tab 💸</div>`;
+ // income
+ $("incomeTable").innerHTML = S.income.length? `<table><tr><th>Date</th><th>Source</th><th class="r">Amount</th><th class="r">Set aside</th><th></th></tr>`+
+  [...S.income].sort((a,b)=>a.date.localeCompare(b.date)).map(i=>`<tr><td>${fmtDate(i.date)}</td><td>${esc(i.source)}</td><td class="r">${money2(i.amount)}</td><td class="r pos">${money2(i.amount*S.rate/100)}</td>
+   <td class="r"><button class="btn ghost sm" data-edit-inc="${i.id}">Edit</button> <button class="btn danger sm" data-del-inc="${i.id}">Delete</button></td></tr>`).join("")+
+  `<tr><td colspan="2"><b>Total (all logged)</b></td><td class="r"><b>${money2(incomeTotal(S.income))}</b></td><td class="r pos"><b>${money2(incomeTotal(S.income)*S.rate/100)}</b></td><td></td></tr></table>`
+  : `<div class="empty">No income yet. Log a payment above and we'll work out your set-aside automatically ✨</div>`;
+ updateIncPreview();
+ // pot
+ $("potBalance").textContent=money(pot);
+ let run=0; const potRows=[...S.pot].sort((a,b)=>a.date.localeCompare(b.date)).map(p=>{ run+= +p.amount;
+  return `<tr><td>${fmtDate(p.date)}</td><td>${esc(p.label)}</td><td class="r ${p.amount>=0?"pos":"neg"}">${p.amount>=0?"+":"−"}${money2(Math.abs(p.amount))}</td><td class="r">${money2(run)}</td>
+  <td class="r"><button class="btn danger sm" data-del-pot="${p.id}">Delete</button></td></tr>`; }).join("");
+ $("potTable").innerHTML = S.pot.length? `<table><tr><th>Date</th><th>Label</th><th class="r">Amount</th><th class="r">Balance</th><th></th></tr>${potRows}</table>`
+  : `<div class="empty">Your pot is empty — add your first deposit above 🐷</div>`;
+ // deadlines
+ $("deadlineList").innerHTML=[...S.deadlines].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{ const dd=daysTo(d.date);
+  return `<div class="deadline ${d.paid?"paid":""}"><div><h3>${esc(d.label)}</h3>
+   <span class="pill ${d.paid?"green":dd<=30?"amber":"soft"}">${d.paid?"✓ Paid":fmtDate(d.date)+" · in "+dd+" days"}</span></div>
+   <div class="row" style="flex:1;max-width:460px"><div><label>Estimated amount ($)</label>
+   <input type="number" min="0" step="0.01" value="${d.amount||""}" placeholder="0" data-dl-amount="${d.id}"></div>
+   <div style="flex:0 0 auto"><button class="btn ${d.paid?"ghost":""} sm" data-dl-paid="${d.id}">${d.paid?"Mark unpaid":"Mark paid ✓"}</button></div></div></div>`; }).join("");
+ // expenses
+ const expMonth=S.expenses.filter(e=>monthKey(e.date)===curMonth());
+ $("expTotalPill").textContent="This month: "+money2(expT);
+ $("expTable").innerHTML = S.expenses.length? `<table><tr><th>Date</th><th>Category</th><th>Description</th><th class="r">Amount</th><th></th></tr>`+
+  [...S.expenses].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<tr><td>${fmtDate(e.date)}</td><td><span class="pill soft">${esc(e.cat)}</span></td><td>${esc(e.desc)}</td><td class="r">${money2(e.amount)}</td>
+  <td class="r"><button class="btn danger sm" data-del-exp="${e.id}">Delete</button></td></tr>`).join("")+
+  `<tr><td colspan="3"><b>Total this month</b></td><td class="r"><b>${money2(expT)}</b></td><td></td></tr></table>`
+  : `<div class="empty">No expenses logged yet 🧺</div>`;
+ // summary
+ const byCat={}; expMonth.forEach(e=>byCat[e.cat]=(byCat[e.cat]||0)+ +e.amount);
+ $("summaryBody").innerHTML=`<p class="muted">${r.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}${S.sample?" · fictional sample (Alex)":""}</p>
+  <table><tr><td>Income logged (${mi.length} payments)</td><td class="r">${money2(incT)}</td></tr>
+  <tr><td>Set aside at ${S.rate}%</td><td class="r pos">${money2(setAside)}</td></tr>
+  <tr><td>Expenses logged</td><td class="r">${money2(expT)}</td></tr>
+  ${Object.entries(byCat).map(([c,v])=>`<tr><td style="padding-left:22px" class="muted">· ${esc(c)}</td><td class="r muted">${money2(v)}</td></tr>`).join("")}
+  <tr><td>Tax pot balance</td><td class="r"><b>${money2(pot)}</b></td></tr>
+  <tr><td>Next deadline</td><td class="r">${nd?esc(nd.label)+" · "+fmtDate(nd.date)+(nd.amount?" · est. "+money(nd.amount):""):"All paid 🎉"}</td></tr></table>
+  <p class="muted">Organising tool only — not tax or financial advice. Check your own dates and amounts.</p>`;
+ // reminders
+ const rems=[];
+ if(nd) rems.push(["🗓️",`<b>${esc(nd.label)}</b> is on <b>${fmtDate(nd.date)}</b> — ${daysTo(nd.date)} days away.${nd.amount?` Estimated ${money(nd.amount)}; your pot holds ${money(pot)}.`:" Add an estimate on the Deadlines tab."}`]);
+ rems.push(["💸",`When a payment lands, log it and move <b>${S.rate}%</b> to your tax pot the same day — small and often beats one big scramble.`]);
+ rems.push(["🧺",`Snap receipts as you go and log expenses weekly. This month you've logged <b>${money2(expT)}</b>.`]);
+ rems.push(["🌙",`Month-end mini-check (5 minutes): income logged? Set-aside moved? Pot balance matches your savings account? Done.`]);
+ $("remindList").innerHTML=rems.map(([i,t])=>`<div class="remind"><div class="dot">${i}</div><div>${t}</div></div>`).join("");
+ // settings
+ $("rateBig").textContent=$("rateSlider").value+"%"; updateWhatIf();
+ $("dataNote").textContent = DEMO? "Demo mode: changes work here but reset when you reload. The full version saves your data in your browser and works offline."
+  : "Your data is saved automatically in this browser (localStorage) and works offline. Export a JSON backup now and then, just in case.";
+}
+function updateWhatIf(){ const rate=+$("rateSlider").value, incT=incomeTotal(monthIncome());
+ $("rateBig").textContent=rate+"%";
+ $("whatIf").innerHTML=`<p>At <b>${rate}%</b> on this month's ${money(incT)} income you'd set aside
+  <span class="pill">${money(incT*rate/100)} / month</span> <span class="pill soft">${money(incT*rate/100*3)} / quarter</span>
+  <span class="pill soft">${money(incT*rate/100*12)} / year</span></p>`; }
+function updateIncPreview(){ const a=parseFloat($("incAmount").value);
+ $("incPreview").textContent = a>0? `→ Set aside ${money2(a*S.rate/100)} (${S.rate}%) and keep ${money2(a-a*S.rate/100)}.`:""; }
+$("incAmount").addEventListener("input",updateIncPreview);
+$("rateSlider").addEventListener("input",updateWhatIf);
+$("applyRate").addEventListener("click",()=>{ S.rate=+$("rateSlider").value; save(); render(); toast(`Set-aside rate updated to ${S.rate}% ✓`); });
+
+let editingInc=null;
+$("incomeForm").addEventListener("submit",e=>{ e.preventDefault();
+ const rec={date:$("incDate").value,source:$("incSource").value.trim(),amount:parseFloat($("incAmount").value)||0};
+ if(editingInc){ Object.assign(S.income.find(i=>i.id===editingInc),rec); editingInc=null; $("incSubmit").textContent="Add income"; $("incomeFormTitle").textContent="➕ Log income"; toast("Income updated ✓"); }
+ else{ S.income.push({id:nid(),...rec}); toast(`Logged! Set aside ${money2(rec.amount*S.rate/100)} 🐷`); }
+ e.target.reset(); save(); render(); });
+$("potForm").addEventListener("submit",e=>{ e.preventDefault();
+ const amt=parseFloat($("potAmount").value)||0;
+ S.pot.push({id:nid(),date:$("potDate").value,label:$("potLabel").value.trim(),amount:$("potType").value==="out"?-amt:amt});
+ e.target.reset(); save(); render(); toast("Tax pot updated 🐷"); });
+$("expForm").addEventListener("submit",e=>{ e.preventDefault();
+ S.expenses.push({id:nid(),date:$("expDate").value,cat:$("expCat").value,desc:$("expDesc").value.trim(),amount:parseFloat($("expAmount").value)||0});
+ e.target.reset(); save(); render(); toast("Expense logged 🧺"); });
+
+document.addEventListener("click",e=>{
+ const t=e.target;
+ if(t.dataset.delInc){ S.income=S.income.filter(i=>i.id!=t.dataset.delInc); save(); render(); toast("Income deleted"); }
+ if(t.dataset.editInc){ const i=S.income.find(x=>x.id==t.dataset.editInc); if(i){ editingInc=i.id;
+   $("incDate").value=i.date; $("incSource").value=i.source; $("incAmount").value=i.amount;
+   $("incSubmit").textContent="Save changes"; $("incomeFormTitle").textContent="✏️ Edit income"; updateIncPreview(); window.scrollTo({top:0,behavior:"smooth"}); } }
+ if(t.dataset.delPot){ S.pot=S.pot.filter(p=>p.id!=t.dataset.delPot); save(); render(); toast("Pot entry deleted"); }
+ if(t.dataset.delExp){ S.expenses=S.expenses.filter(x=>x.id!=t.dataset.delExp); save(); render(); toast("Expense deleted"); }
+ if(t.dataset.dlPaid){ const d=S.deadlines.find(x=>x.id==t.dataset.dlPaid); if(d){ d.paid=!d.paid; save(); render(); toast(d.paid?"Marked paid 🎉":"Marked unpaid"); } }
+});
+document.addEventListener("change",e=>{ const id=e.target.dataset&&e.target.dataset.dlAmount;
+ if(id){ const d=S.deadlines.find(x=>x.id==id); if(d){ d.amount=parseFloat(e.target.value)||0; save(); render(); toast("Estimate saved ✓"); } } });
+
+$("exportBtn").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="tax-set-aside-backup.json";
+ document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+ toast("Backup exported ⬇️"); });
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return;
+ f.text().then(txt=>{ try{ const data=JSON.parse(txt);
+   if(!Array.isArray(data.income)||!Array.isArray(data.pot)) throw 0;
+   S=data; seedIds(); save(); $("rateSlider").value=S.rate; render(); toast("Backup imported ✓");
+  }catch(err){ toast("That file doesn't look like a backup ⚠️"); } }); e.target.value=""; });
+$("loadSample").addEventListener("click",()=>{ S=sample(); seedIds(); save(); $("rateSlider").value=S.rate; render(); toast("Sample loaded 🌱"); });
+$("startFresh").addEventListener("click",()=>{ if(confirm("Start fresh? This clears the sample / your current records in this app.")){
+ S=fresh(); seedIds(); save(); $("rateSlider").value=S.rate; render(); toast("Fresh start — you've got this 💜"); } });
+
+load(); $("rateSlider").value=S.rate; show("dashboard");
+</script></body></html>
