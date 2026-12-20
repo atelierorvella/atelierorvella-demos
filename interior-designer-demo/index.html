@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interior Designer Planner — Studio Planner</title>
+<style>
+:root{--navy:#14213d;--purple:#7c1fd6;--purple2:#9b4dff;--lav:#efe7ff;--pink:#fde7f1;--mint:#dff5e6;--cream:#fff3d6;--sky:#e1f0ff;--ink:#1c2440;--muted:#5b6480;--line:#e6e2f2;--green:#1faa59;--blue:#1e88e5;--amber:#e08a00;--red:#d63a4e;--radius:18px;--shadow:0 10px 28px rgba(20,33,61,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(135deg,#fdf4fb 0%,#f3edff 55%,#eaf3ff 100%);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:none;border-radius:12px;padding:9px 16px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{transform:translateY(-1px)}
+.btn{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 6px 16px rgba(124,31,214,.35)}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn-sm{padding:6px 12px;font-size:.85rem;border-radius:10px}
+.btn-green{background:var(--green);color:#fff}
+input,select,textarea{font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--purple2);border-color:transparent}
+label{font-size:.82rem;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
+#demoBanner{display:none;background:linear-gradient(90deg,var(--navy),var(--purple));color:#fff;text-align:center;padding:10px 16px;font-weight:800;letter-spacing:.02em}
+#demoBanner.show{display:block}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:238px;flex:0 0 238px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{text-align:center;margin-bottom:14px}
+.brand .chair{font-size:52px;line-height:1;filter:drop-shadow(0 8px 10px rgba(20,33,61,.18))}
+.brand h1{font-size:1.35rem;color:var(--navy);margin-top:8px}
+.brand p{font-size:.78rem;color:var(--muted);font-weight:600}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:var(--navy);padding:12px 14px;border-radius:14px;font-size:1.02rem}
+.navbtn .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:var(--lav);flex:0 0 30px}
+.navbtn.active{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 8px 18px rgba(124,31,214,.35)}
+.navbtn.active .ic{background:rgba(255,255,255,.25)}
+.sidefoot{margin-top:auto;background:var(--lav);border-radius:14px;padding:13px;font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.45}
+.sidefoot b{color:var(--navy)}
+main{flex:1;padding:26px 30px 60px;max-width:1280px;margin:0 auto;width:100%}
+.hero{background:linear-gradient(120deg,#e9defc,#f6e8ff 60%,#ffeef6);border-radius:22px;padding:26px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:"🪴";position:absolute;right:26px;top:16px;font-size:52px;opacity:.9}
+.hero h2{font-size:2.15rem;color:var(--navy);letter-spacing:-.01em}
+.hero p{color:var(--muted);font-weight:700;margin-top:4px}
+.hero .sampledate{display:inline-block;margin-top:12px;background:#fff;border-radius:999px;padding:5px 14px;font-size:.83rem;font-weight:800;color:var(--purple)}
+.view{display:none}
+.view.active{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{transform:translateY(14px)}to{transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.kpi{border-radius:20px;padding:20px;box-shadow:var(--shadow);text-align:center;animation:fadeUp .6s ease both}
+.kpi:nth-child(2){animation-delay:.07s}.kpi:nth-child(3){animation-delay:.14s}.kpi:nth-child(4){animation-delay:.21s}
+.kpi .ic{font-size:42px;line-height:1.1}
+.kpi .lbl{font-weight:700;color:var(--navy);margin-top:6px}
+.kpi .val{font-size:2.3rem;font-weight:900;color:var(--navy);line-height:1.15}
+.kpi.mint{background:linear-gradient(160deg,#e6f8ec,var(--mint))}
+.kpi.cream{background:linear-gradient(160deg,#fff8e2,var(--cream))}
+.kpi.sky{background:linear-gradient(160deg,#eaf4ff,var(--sky))}
+.kpi.pink{background:linear-gradient(160deg,#ffeef6,var(--pink))}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+.card{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+.card h3{color:var(--navy);font-size:1.28rem;margin-bottom:16px}
+.barrow{margin-bottom:18px}
+.barrow .top{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:7px;flex-wrap:wrap}
+.barrow .top span:last-child{color:var(--muted);font-weight:600}
+.track{height:17px;background:#e9e7f0;border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.fill.g{background:linear-gradient(90deg,#25c05e,#1faa59)}
+.fill.b{background:linear-gradient(90deg,#42a5f5,#1e88e5)}
+.fill.p{background:linear-gradient(90deg,var(--purple2),var(--purple))}
+.fill.a{background:linear-gradient(90deg,#ffb020,#e08a00)}
+.donutwrap{text-align:center}
+.donut{width:196px;height:196px;margin:4px auto 10px;position:relative}
+.donut svg{transform:rotate(-90deg)}
+.donut .hole{position:absolute;inset:0;display:grid;place-items:center;font-size:2.5rem;font-weight:900;color:var(--navy)}
+.pill{display:inline-block;background:var(--lav);color:var(--purple);font-weight:800;border-radius:999px;padding:5px 16px;font-size:.88rem}
+.listrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.listrow:last-child{border-bottom:none}
+.listrow b{color:var(--navy)}
+.sub{color:var(--muted);font-size:.88rem;font-weight:600}
+.tag{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800}
+.tag.Planned{background:#eceef4;color:#5b6480}.tag.Ordered{background:var(--cream);color:#9a6200}
+.tag.Shipped{background:var(--sky);color:#1565c0}.tag.Delivered{background:var(--mint);color:#14713c}
+.tag.Installed{background:var(--lav);color:var(--purple)}
+.tag.stage{background:var(--lav);color:var(--purple)}
+.empty{text-align:center;color:var(--muted);font-weight:700;padding:34px 16px;line-height:1.6}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.stagecol{background:rgba(255,255,255,.75);border:2px dashed var(--line);border-radius:18px;padding:14px;min-height:120px}
+.stagecol h4{color:var(--purple);text-align:center;margin-bottom:12px;font-size:.95rem}
+.projcard{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px;cursor:pointer;border:2px solid transparent;transition:border-color .15s,transform .15s}
+.projcard:hover{transform:translateY(-2px)}
+.projcard.sel{border-color:var(--purple2)}
+.projcard b{color:var(--navy);display:block;margin-bottom:4px}
+.projcard .acts{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;padding:9px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td select{width:auto;padding:5px 8px;font-size:.86rem}
+.money{font-weight:800;color:var(--navy);white-space:nowrap}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+.toolbar>div{min-width:190px}
+.calcresult{background:linear-gradient(135deg,var(--navy),var(--purple));color:#fff;border-radius:16px;padding:18px;text-align:center}
+.calcresult .big{font-size:2rem;font-weight:900}
+.vendorgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.vendor{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.vendor .ic{font-size:34px}
+.vendor b{color:var(--navy);font-size:1.08rem;display:block;margin:6px 0 3px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--navy);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;box-shadow:0 14px 34px rgba(20,33,61,.35);transition:transform .35s;z-index:50}
+.toast.show{transform:translateX(-50%)}
+#printArea{display:none}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.pipe{grid-template-columns:repeat(2,1fr)}.layout{flex-direction:column}.sidebar{width:100%;flex:none;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{width:100%}.navbtn{width:auto}.sidefoot{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff}.layout,#demoBanner,.toast{display:none!important}#printArea{display:block;padding:30px;color:#111}#printArea h1{font-size:24px;margin-bottom:6px}#printArea h2{font-size:17px;margin:18px 0 8px}#printArea table{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="demoBanner">DEMO — sample records, full version saves your data</div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="chair">🛋️</div><h1>Studio Planner</h1><p>Interior Designer Planner</p></div>
+    <button class="navbtn active" data-view="dashboard"><span class="ic">⌂</span>Dashboard</button>
+    <button class="navbtn" data-view="projects"><span class="ic">▦</span>Projects</button>
+    <button class="navbtn" data-view="ffe"><span class="ic">🛋</span>FF&amp;E List</button>
+    <button class="navbtn" data-view="orders"><span class="ic">📦</span>Orders</button>
+    <button class="navbtn" data-view="vendors"><span class="ic">🌿</span>Vendors</button>
+    <button class="navbtn" data-view="settings"><span class="ic">⚙</span>Settings</button>
+    <div class="sidefoot"><b>How spent works</b><br>Spent = client prices of FF&amp;E items marked Ordered or later. Planned items are not counted yet.</div>
+  </aside>
+  <main>
+    <div class="hero">
+      <h2 id="studioName">Lena Brooks Interiors</h2>
+      <p id="heroSub">Sample records · Client projects</p>
+      <span class="sampledate" id="refDate"></span>
+    </div>
+
+    <section class="view active" id="view-dashboard">
+      <div class="kpis">
+        <div class="kpi mint"><div class="ic">🏠</div><div class="lbl">Active projects</div><div class="val" id="kpiProjects">0</div></div>
+        <div class="kpi cream"><div class="ic">🫙</div><div class="lbl">FF&amp;E budget</div><div class="val" id="kpiBudget">$0</div></div>
+        <div class="kpi sky"><div class="ic">📦</div><div class="lbl">Orders pending</div><div class="val" id="kpiOrders">0</div></div>
+        <div class="kpi pink"><div class="ic">📅</div><div class="lbl">Installs this month</div><div class="val" id="kpiInstalls">0</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Project budgets</h3><div id="dashBars"></div></div>
+        <div class="card donutwrap"><h3 style="text-align:left">Budget used</h3>
+          <div class="donut">
+            <svg width="196" height="196" viewBox="0 0 196 196">
+              <circle cx="98" cy="98" r="80" fill="none" stroke="#e3d5fb" stroke-width="30"/>
+              <circle id="donutArc" cx="98" cy="98" r="80" fill="none" stroke="#7c1fd6" stroke-width="30" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65" style="transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)"/>
+            </svg>
+            <div class="hole" id="donutPct">0%</div>
+          </div>
+          <span class="pill">of total budget</span>
+          <p class="sub" id="donutSub" style="margin-top:12px"></p>
+        </div>
+      </div>
+      <div class="card"><h3>Upcoming installs</h3><div id="dashInstalls"></div></div>
+    </section>
+
+    <section class="view" id="view-projects">
+      <div class="card"><h3>Project pipeline</h3><div class="pipe" id="pipeline"></div>
+        <p class="sub">Click a project to see its room budgets below. Use ◀ ▶ to move it between stages: Consult → Design → Ordering → Install → Complete.</p>
+      </div>
+      <div class="card" id="projectDetail"></div>
+      <div class="card"><h3>Add a project</h3>
+        <form id="addProjectForm"><div class="formgrid">
+          <div><label>Project name</label><input id="npName" required placeholder="e.g. Maple Street Dining Room"></div>
+          <div><label>Client</label><input id="npClient" placeholder="e.g. Alex M."></div>
+          <div><label>FF&amp;E budget ($)</label><input id="npBudget" type="number" min="0" step="1" required placeholder="15000"></div>
+          <div><label>Room</label><input id="npRoom" placeholder="e.g. Dining Room"></div>
+          <div><label>Install date</label><input id="npInstall" type="date"></div>
+          <div><button class="btn" type="submit">Add project</button></div>
+        </div></form>
+      </div>
+    </section>
+
+    <section class="view" id="view-ffe">
+      <div class="card"><h3>Markup calculator</h3>
+        <div class="formgrid">
+          <div><label>Trade price ($)</label><input id="calcTrade" type="number" min="0" step="0.01" value="1200"></div>
+          <div><label>Markup (%)</label><input id="calcMarkup" type="number" min="0" step="0.5" value="35"></div>
+          <div><label>Quantity</label><input id="calcQty" type="number" min="1" step="1" value="1"></div>
+          <div class="calcresult"><div class="sub" style="color:#e3d5fb">Client price</div><div class="big" id="calcOut">$1,620</div><div class="sub" style="color:#e3d5fb" id="calcNote">Sofa example: $1,200 trade + 35% markup</div></div>
+        </div>
+      </div>
+      <div class="card"><h3>FF&amp;E list</h3>
+        <div class="toolbar">
+          <div><label>Filter by project</label><select id="ffeFilter"></select></div>
+          <div><label>Filter by status</label><select id="ffeStatus"><option value="">All statuses</option><option>Planned</option><option>Ordered</option><option>Shipped</option><option>Delivered</option><option>Installed</option></select></div>
+        </div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Item</th><th>Project / Room</th><th>Vendor</th><th>Qty</th><th>Trade</th><th>Markup</th><th>Client price</th><th>Status</th><th></th></tr></thead>
+          <tbody id="ffeBody"></tbody>
+        </table></div>
+        <p class="sub" id="ffeTotal" style="margin-top:14px"></p>
+      </div>
+      <div class="card"><h3>Add an FF&amp;E item</h3>
+        <form id="addItemForm"><div class="formgrid">
+          <div><label>Item name</label><input id="niName" required placeholder="e.g. Linen sofa"></div>
+          <div><label>Project</label><select id="niProject"></select></div>
+          <div><label>Room</label><input id="niRoom" placeholder="e.g. Living Room"></div>
+          <div><label>Vendor</label><select id="niVendor"></select></div>
+          <div><label>Quantity</label><input id="niQty" type="number" min="1" step="1" value="1"></div>
+          <div><label>Trade price each ($)</label><input id="niTrade" type="number" min="0" step="0.01" required value="1200"></div>
+          <div><label>Markup (%)</label><input id="niMarkup" type="number" min="0" step="0.5" value="35"></div>
+          <div><label>Status</label><select id="niStatus"><option>Planned</option><option>Ordered</option><option>Shipped</option><option>Delivered</option><option>Installed</option></select></div>
+          <div><label>ETA (if ordered)</label><input id="niEta" type="date"></div>
+          <div class="calcresult"><div class="sub" style="color:#e3d5fb">Client price</div><div class="big" id="niOut">$1,620</div></div>
+          <div><button class="btn" type="submit">Add item</button></div>
+        </div></form>
+      </div>
+    </section>
+
+    <section class="view" id="view-orders">
+      <div class="card"><h3>Orders tracker — pending</h3><div id="ordersList"></div></div>
+      <div class="card"><h3>Install list</h3><div id="installList"></div></div>
+    </section>
+
+    <section class="view" id="view-vendors">
+      <div class="vendorgrid" id="vendorGrid" style="margin-bottom:20px"></div>
+      <div class="card"><h3>Add a vendor</h3>
+        <form id="addVendorForm"><div class="formgrid">
+          <div><label>Vendor name</label><input id="nvName" required placeholder="e.g. Maison Supply Co."></div>
+          <div><label>Category</label><input id="nvCat" placeholder="e.g. Furniture &amp; decor"></div>
+          <div><label>Contact</label><input id="nvContact" placeholder="e.g. Trade desk"></div>
+          <div><label>Typical lead time</label><input id="nvLead" placeholder="e.g. 4–6 weeks"></div>
+          <div><button class="btn" type="submit">Add vendor</button></div>
+        </div></form>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="card"><h3>Studio settings</h3>
+        <div class="formgrid">
+          <div><label>Studio name</label><input id="setStudio"></div>
+          <div><button class="btn" id="saveStudio" type="button">Save studio name</button></div>
+        </div>
+        <p class="sub" id="saveNote" style="margin-top:14px"></p>
+      </div>
+      <div class="card"><h3>Your data</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="btn" id="btnFresh" type="button">Start fresh (blank)</button>
+          <button class="btn-ghost" id="btnSample" type="button">Load sample records</button>
+          <button class="btn-ghost" id="btnExport" type="button">Export JSON</button>
+          <button class="btn-ghost" id="btnPrint" type="button">Print project summary</button>
+        </div>
+        <div class="formgrid">
+          <div><label>Print which project?</label><select id="printProject"></select></div>
+          <div><label>Import JSON file</label><input id="importFile" type="file" accept=".json,application/json"></div>
+        </div>
+        <div style="margin-top:16px"><label>Export / import fallback — copy or paste JSON here</label>
+        <textarea id="jsonBox" rows="6" placeholder="Exported JSON appears here if the download is blocked. You can also paste JSON here and choose Import from box."></textarea></div>
+        <div style="margin-top:12px"><button class="btn-ghost" id="btnImportBox" type="button">Import from box</button></div>
+      </div>
+      <div class="card"><h3>About this planner</h3>
+        <p class="sub" style="line-height:1.7">Track client projects from Consult to Complete, build FF&amp;E lists with trade price + markup → client price, watch orders and ETAs, and keep every room budget honest. Spent counts only items marked Ordered, Shipped, Delivered or Installed — Planned items wait until you order them. Sample records are fictional.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const DEMO = true;
+const STAGES = ["Consult","Design","Ordering","Install","Complete"];
+const STATUSES = ["Planned","Ordered","Shipped","Delivered","Installed"];
+const BARCOLS = ["g","b","p","a"];
+
+function sampleData(){
+  return {
+    studio:"Lena Brooks Interiors", mode:"sample", refDate:"2027-02-15",
+    projects:[
+      {id:1,name:"Willow Creek Living Room",client:"Sarah M.",budget:24500,stage:"Ordering",installDate:"2027-02-24",installLabel:"24 Feb 2027",rooms:[{name:"Living Room",budget:19500},{name:"Reading Nook",budget:5000}]},
+      {id:2,name:"Harbor View Kitchen",client:"James T.",budget:38000,stage:"Install",installDate:"2027-02-18",installLabel:"18 Feb 2027",rooms:[{name:"Kitchen",budget:28500},{name:"Dining Area",budget:9500}]},
+      {id:3,name:"Rosewood Bedroom",client:"Priya K.",budget:12400,stage:"Ordering",installDate:"2027-02-27",installLabel:"27 Feb 2027",rooms:[{name:"Bedroom",budget:10400},{name:"Dressing Corner",budget:2000}]},
+      {id:4,name:"Cedar Lane Home Office",client:"Daniel R.",budget:11500,stage:"Consult",installDate:"",installLabel:"Mar 2027 (TBC)",rooms:[{name:"Home Office",budget:9500},{name:"Reading Corner",budget:2000}]}
+    ],
+    items:[
+      {id:1,projectId:1,name:"Three-seat linen sofa",room:"Living Room",vendor:"Northwood Furniture",qty:1,trade:3800,markup:25,status:"Ordered",eta:"2027-02-20"},
+      {id:2,projectId:1,name:"Bouclé armchairs",room:"Reading Nook",vendor:"Northwood Furniture",qty:2,trade:1150,markup:30,status:"Shipped",eta:"2027-02-19"},
+      {id:3,projectId:1,name:"Oak coffee table",room:"Living Room",vendor:"Maison Supply Co.",qty:1,trade:820,markup:25,status:"Installed",eta:""},
+      {id:4,projectId:1,name:"Wool area rug 8×10",room:"Living Room",vendor:"Artisan Rugs",qty:1,trade:1400,markup:30,status:"Ordered",eta:"2027-02-21"},
+      {id:5,projectId:1,name:"Arc floor lamp",room:"Reading Nook",vendor:"Lumen Lighting",qty:1,trade:520,markup:35,status:"Shipped",eta:"2027-02-18"},
+      {id:6,projectId:1,name:"Linen curtain panels",room:"Living Room",vendor:"Textile House",qty:4,trade:340,markup:30,status:"Ordered",eta:"2027-02-22"},
+      {id:7,projectId:1,name:"Marble side tables",room:"Living Room",vendor:"Maison Supply Co.",qty:2,trade:460,markup:25,status:"Delivered",eta:""},
+      {id:8,projectId:1,name:"Walnut media console",room:"Living Room",vendor:"Northwood Furniture",qty:1,trade:2100,markup:25,status:"Ordered",eta:"2027-02-20"},
+      {id:9,projectId:1,name:"Framed wall art pair",room:"Living Room",vendor:"Maison Supply Co.",qty:2,trade:578,markup:25,status:"Delivered",eta:""},
+      {id:10,projectId:2,name:"Counter stools",room:"Kitchen",vendor:"Northwood Furniture",qty:4,trade:620,markup:30,status:"Installed",eta:""},
+      {id:11,projectId:2,name:"Glass pendant lights",room:"Kitchen",vendor:"Lumen Lighting",qty:3,trade:480,markup:35,status:"Installed",eta:""},
+      {id:12,projectId:2,name:"Quartz countertop slab + fabrication",room:"Kitchen",vendor:"Stone & Tile Direct",qty:1,trade:6800,markup:20,status:"Installed",eta:""},
+      {id:13,projectId:2,name:"Brass cabinet hardware set",room:"Kitchen",vendor:"Maison Supply Co.",qty:1,trade:740,markup:25,status:"Delivered",eta:""},
+      {id:14,projectId:2,name:"Extendable dining table",room:"Dining Area",vendor:"Northwood Furniture",qty:1,trade:2600,markup:25,status:"Delivered",eta:""},
+      {id:15,projectId:2,name:"Upholstered dining chairs",room:"Dining Area",vendor:"Northwood Furniture",qty:6,trade:540,markup:30,status:"Shipped",eta:"2027-02-16"},
+      {id:16,projectId:2,name:"Statement range cooker",room:"Kitchen",vendor:"Maison Supply Co.",qty:1,trade:5400,markup:15,status:"Ordered",eta:"2027-02-17"},
+      {id:17,projectId:2,name:"Zellige backsplash tile lot",room:"Kitchen",vendor:"Stone & Tile Direct",qty:1,trade:3180,markup:25,status:"Shipped",eta:"2027-02-16"},
+      {id:18,projectId:3,name:"Upholstered bed frame",room:"Bedroom",vendor:"Northwood Furniture",qty:1,trade:1900,markup:25,status:"Ordered",eta:"2027-02-23"},
+      {id:19,projectId:3,name:"Oak nightstands",room:"Bedroom",vendor:"Maison Supply Co.",qty:2,trade:520,markup:30,status:"Shipped",eta:"2027-02-20"},
+      {id:20,projectId:3,name:"Six-drawer dresser",room:"Bedroom",vendor:"Northwood Furniture",qty:1,trade:1500,markup:25,status:"Ordered",eta:"2027-02-24"},
+      {id:21,projectId:3,name:"Ceramic table lamps",room:"Bedroom",vendor:"Lumen Lighting",qty:2,trade:260,markup:35,status:"Delivered",eta:""},
+      {id:22,projectId:3,name:"Vintage-style area rug",room:"Bedroom",vendor:"Artisan Rugs",qty:1,trade:1000,markup:30,status:"Delivered",eta:""},
+      {id:23,projectId:3,name:"Blackout curtain panels",room:"Bedroom",vendor:"Textile House",qty:2,trade:310,markup:30,status:"Delivered",eta:""},
+      {id:24,projectId:3,name:"Upholstered end-of-bed bench",room:"Dressing Corner",vendor:"Textile House",qty:1,trade:984,markup:25,status:"Delivered",eta:""},
+      {id:25,projectId:4,name:"Writing desk (planned)",room:"Home Office",vendor:"Northwood Furniture",qty:1,trade:1100,markup:25,status:"Planned",eta:""},
+      {id:26,projectId:4,name:"Ergonomic office chair (planned)",room:"Home Office",vendor:"Maison Supply Co.",qty:1,trade:650,markup:30,status:"Planned",eta:""},
+      {id:27,projectId:4,name:"Tall bookshelf (planned)",room:"Home Office",vendor:"Northwood Furniture",qty:1,trade:900,markup:25,status:"Planned",eta:""},
+      {id:28,projectId:4,name:"Flatweave rug (planned)",room:"Reading Corner",vendor:"Artisan Rugs",qty:1,trade:720,markup:30,status:"Planned",eta:""},
+      {id:29,projectId:4,name:"Desk lamp (planned)",room:"Home Office",vendor:"Lumen Lighting",qty:1,trade:240,markup:35,status:"Planned",eta:""},
+      {id:30,projectId:4,name:"Sheer curtain panels (planned)",room:"Reading Corner",vendor:"Textile House",qty:2,trade:290,markup:30,status:"Planned",eta:""}
+    ],
+    vendors:[
+      {id:1,name:"Maison Supply Co.",category:"Decor, hardware & appliances",contact:"Trade desk",lead:"2–4 weeks",icon:"🏺"},
+      {id:2,name:"Northwood Furniture",category:"Sofas, tables & case goods",contact:"Trade accounts",lead:"6–10 weeks",icon:"🪑"},
+      {id:3,name:"Lumen Lighting",category:"Pendants, lamps & sconces",contact:"Trade desk",lead:"1–3 weeks",icon:"💡"},
+      {id:4,name:"Textile House",category:"Curtains, upholstery & bedding",contact:"Fabric library",lead:"3–5 weeks",icon:"🧵"},
+      {id:5,name:"Stone & Tile Direct",category:"Quartz, tile & stone",contact:"Slab yard",lead:"2–3 weeks",icon:"🪨"},
+      {id:6,name:"Artisan Rugs",category:"Hand-knotted & wool rugs",contact:"Trade desk",lead:"4–8 weeks",icon:"🧶"}
+    ]
+  };
+}
+function blankData(){
+  const t=new Date(); const iso=t.toISOString().slice(0,10);
+  return {studio:"My Studio",mode:"fresh",refDate:iso,projects:[],items:[],vendors:[]};
+}
+function loadState(){ return null; }
+function saveState(){ /* demo: in-memory only, resets on reload */ }
+let state = loadState() || sampleData();
+let counters = {project:1,item:1,vendor:1};
+let selectedProjectId = null;
+function seedCounters(){
+  counters.project = state.projects.reduce((m,p)=>Math.max(m,p.id||0),0)+1;
+  counters.item = state.items.reduce((m,i)=>Math.max(m,i.id||0),0)+1;
+  counters.vendor = state.vendors.reduce((m,v)=>Math.max(m,v.id||0),0)+1;
+}
+seedCounters();
+if(state.projects.length) selectedProjectId = state.projects[0].id;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Math.round(Number(n)||0).toLocaleString("en-US");
+const clientPrice = i => (Number(i.trade)||0) * (1 + (Number(i.markup)||0)/100) * (Number(i.qty)||0);
+const projById = id => state.projects.find(p=>p.id===id);
+const spentFor = pid => state.items.filter(i=>i.projectId===pid && i.status!=="Planned").reduce((s,i)=>s+clientPrice(i),0);
+const plannedFor = pid => state.items.filter(i=>i.projectId===pid && i.status==="Planned").reduce((s,i)=>s+clientPrice(i),0);
+function fmtDate(iso){
+  if(!iso) return "—";
+  const d=new Date(iso+"T00:00:00"); if(isNaN(d)) return iso;
+  return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
+function countUp(el,target,format){
+  const start=performance.now(), dur=950;
+  function tick(now){
+    const k=Math.max(0,Math.min(1,(now-start)/dur)), e=1-Math.pow(1-k,3);
+    el.textContent = format(target*e);
+    if(k<1) requestAnimationFrame(tick); else el.textContent = format(target);
+  }
+  requestAnimationFrame(tick);
+  setTimeout(()=>{ el.textContent = format(target); }, dur+80);
+}
+
+function totals(){
+  const budget = state.projects.reduce((s,p)=>s+(Number(p.budget)||0),0);
+  const spent = state.items.filter(i=>i.status!=="Planned").reduce((s,i)=>s+clientPrice(i),0);
+  const pending = state.items.filter(i=>i.status==="Ordered"||i.status==="Shipped").length;
+  const active = state.projects.filter(p=>p.stage!=="Complete").length;
+  const ref = state.mode==="sample" ? state.refDate : new Date().toISOString().slice(0,10);
+  const ym = String(ref).slice(0,7);
+  const installs = state.projects.filter(p=>p.installDate && p.installDate.slice(0,7)===ym).length;
+  return {budget,spent,pending,active,installs,ref,pct:budget>0?spent/budget*100:0};
+}
+
+function render(){
+  const t = totals();
+  $("studioName").textContent = state.studio || "My Studio";
+  $("heroSub").textContent = state.mode==="sample" ? "Sample records · Client projects" : "Your studio · Client projects";
+  $("refDate").textContent = state.mode==="sample" ? "Sample date · " + fmtDate(state.refDate) : "Today · " + fmtDate(t.ref);
+  countUp($("kpiProjects"), t.active, v=>String(Math.round(v)));
+  countUp($("kpiBudget"), t.budget, v=>money(v));
+  countUp($("kpiOrders"), t.pending, v=>String(Math.round(v)));
+  countUp($("kpiInstalls"), t.installs, v=>String(Math.round(v)));
+  // budget bars (first 3 with spend, then rest)
+  const bars = state.projects.length ? state.projects.map((p,idx)=>{
+    const sp=spentFor(p.id), pct=p.budget>0?Math.min(100,sp/p.budget*100):0;
+    return `<div class="barrow"><div class="top"><span>${esc(p.name)}</span><span>${money(sp)} of ${money(p.budget)}</span></div><div class="track"><div class="fill ${BARCOLS[idx%BARCOLS.length]}" data-w="${pct}"></div></div></div>`;
+  }).join("") : `<div class="empty">No projects yet.<br>Add your first project in the Projects tab.</div>`;
+  $("dashBars").innerHTML = bars;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%");
+    const circ=502.65, frac=t.budget>0?Math.min(1,t.spent/t.budget):0;
+    $("donutArc").style.strokeDashoffset = String(circ*(1-frac));
+  }));
+  countUp($("donutPct"), Math.round(t.pct), v=>Math.round(v)+"%");
+  $("donutSub").textContent = state.projects.length ? `${money(t.spent)} spent of ${money(t.budget)} total FF&E budget` : "Add a project to start tracking your budget.";
+  renderInstalls($("dashInstalls"), true);
+  renderProjects(); renderFFE(); renderOrders(); renderVendors(); renderSettings();
+  saveState();
+}
+function installRows(){
+  return state.projects.filter(p=>p.installDate||p.installLabel)
+    .slice().sort((a,b)=>(a.installDate||"9999").localeCompare(b.installDate||"9999"));
+}
+function renderInstalls(el, compact){
+  const rows = installRows();
+  el.innerHTML = rows.length ? rows.map(p=>`<div class="listrow"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.client||"")} · ${esc(p.stage)}</div></div><div style="text-align:right"><b>${esc(p.installLabel||fmtDate(p.installDate))}</b><div class="sub">${money(spentFor(p.id))} of ${money(p.budget)} spent</div></div></div>`).join("")
+    : `<div class="empty">No installs scheduled yet.</div>`;
+}
+function renderProjects(){
+  $("pipeline").innerHTML = STAGES.map(stage=>{
+    const cards = state.projects.filter(p=>p.stage===stage).map(p=>{
+      const sp=spentFor(p.id);
+      return `<div class="projcard ${p.id===selectedProjectId?"sel":""}" data-proj="${p.id}">
+        <b>${esc(p.name)}</b><span class="sub">${esc(p.client||"")} · Install ${esc(p.installLabel||fmtDate(p.installDate))}</span>
+        <div class="sub" style="margin-top:6px">${money(sp)} of ${money(p.budget)} spent</div>
+        <div class="acts">
+          <button class="btn-ghost btn-sm" data-move="-1" data-id="${p.id}" ${stage==="Consult"?"disabled":""}>◀ Back</button>
+          <button class="btn btn-sm" data-move="1" data-id="${p.id}" ${stage==="Complete"?"disabled":""}>Next ▶</button>
+        </div></div>`;
+    }).join("");
+    return `<div class="stagecol"><h4>${stage}</h4>${cards||'<p class="sub" style="text-align:center">—</p>'}</div>`;
+  }).join("");
+  document.querySelectorAll("[data-proj]").forEach(c=>c.addEventListener("click",e=>{
+    if(e.target.closest("[data-move]")) return;
+    selectedProjectId = Number(c.dataset.proj); renderProjects();
+  }));
+  document.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click",()=>{
+    const p=projById(Number(b.dataset.id)); if(!p) return;
+    const i=STAGES.indexOf(p.stage), n=Math.min(STAGES.length-1,Math.max(0,i+Number(b.dataset.move)));
+    p.stage=STAGES[n]; toast(p.name+" → "+p.stage); render();
+  }));
+  renderProjectDetail();
+}
+function renderProjectDetail(){
+  const el=$("projectDetail"); const p=projById(selectedProjectId);
+  if(!p){ el.innerHTML=`<h3>Project detail</h3><div class="empty">No project selected yet.<br>Add a project below to see room budgets here.</div>`; return; }
+  const sp=spentFor(p.id), pl=plannedFor(p.id);
+  const rooms=(p.rooms&&p.rooms.length?p.rooms:[{name:"General",budget:p.budget}]).map((r,idx)=>{
+    const actual=state.items.filter(i=>i.projectId===p.id&&i.room===r.name&&i.status!=="Planned").reduce((s,i)=>s+clientPrice(i),0);
+    const planned=state.items.filter(i=>i.projectId===p.id&&i.room===r.name&&i.status==="Planned").reduce((s,i)=>s+clientPrice(i),0);
+    const pct=r.budget>0?Math.min(100,actual/r.budget*100):0;
+    return `<div class="barrow"><div class="top"><span>${esc(r.name)}</span><span>${money(actual)} actual of ${money(r.budget)} budget${planned?` · ${money(planned)} planned`:""}</span></div><div class="track"><div class="fill ${BARCOLS[idx%BARCOLS.length]}" style="width:${pct}%"></div></div></div>`;
+  }).join("");
+  const items=state.items.filter(i=>i.projectId===p.id);
+  el.innerHTML=`<h3>${esc(p.name)} <span class="tag stage">${esc(p.stage)}</span></h3>
+    <p class="sub" style="margin-bottom:16px">Client ${esc(p.client||"—")} · Install ${esc(p.installLabel||fmtDate(p.installDate))} · Spent <b>${money(sp)}</b> of ${money(p.budget)}${pl?` · ${money(pl)} planned (not counted in spent)`:""} · ${items.length} FF&amp;E items</p>
+    <h4 style="color:var(--navy);margin-bottom:12px">Room budgets — budget vs actual</h4>${rooms}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn-ghost btn-sm" id="detailPrint" type="button">Print this project summary</button>
+      <button class="btn-ghost btn-sm" id="detailDelete" type="button">Delete project</button>
+    </div>`;
+  $("detailPrint").addEventListener("click",()=>printSummary(p.id));
+  $("detailDelete").addEventListener("click",()=>{
+    if(!confirm("Delete "+p.name+" and its FF&E items?")) return;
+    state.projects=state.projects.filter(x=>x.id!==p.id);
+    state.items=state.items.filter(i=>i.projectId!==p.id);
+    selectedProjectId=state.projects.length?state.projects[0].id:null;
+    toast("Project deleted"); render();
+  });
+}
+function projectOptions(sel, includeAll){
+  return (includeAll?`<option value="">All projects</option>`:"") +
+    state.projects.map(p=>`<option value="${p.id}" ${String(p.id)===String(sel)?"selected":""}>${esc(p.name)}</option>`).join("");
+}
+function renderFFE(){
+  const f=$("ffeFilter"), keepF=f.value;
+  f.innerHTML=projectOptions(keepF,true); f.value=keepF;
+  $("niProject").innerHTML=projectOptions($("niProject").value,false);
+  $("niVendor").innerHTML=state.vendors.map(v=>`<option>${esc(v.name)}</option>`).join("")||`<option value="">No vendors yet</option>`;
+  const pid=f.value?Number(f.value):null, st=$("ffeStatus").value;
+  const rows=state.items.filter(i=>(!pid||i.projectId===pid)&&(!st||i.status===st));
+  $("ffeBody").innerHTML = rows.length ? rows.map(i=>{
+    const p=projById(i.projectId);
+    return `<tr><td><b>${esc(i.name)}</b>${i.eta?`<div class="sub">ETA ${fmtDate(i.eta)}</div>`:""}</td>
+      <td>${esc(p?p.name:"—")}<div class="sub">${esc(i.room||"")}</div></td>
+      <td>${esc(i.vendor||"—")}</td><td>${esc(i.qty)}</td><td>${money(i.trade)}</td><td>${esc(i.markup)}%</td>
+      <td class="money">${money(clientPrice(i))}</td>
+      <td><span class="tag ${esc(i.status)}">${esc(i.status)}</span><br><select data-status="${i.id}" aria-label="Change status">${STATUSES.map(s=>`<option ${s===i.status?"selected":""}>${s}</option>`).join("")}</select></td>
+      <td><button class="btn-ghost btn-sm" data-del-item="${i.id}" type="button">Delete</button></td></tr>`;
+  }).join("") : `<tr><td colspan="9"><div class="empty">No FF&amp;E items match.<br>Add an item below — trade price + markup gives the client price.</div></td></tr>`;
+  const shownSpent=rows.filter(i=>i.status!=="Planned").reduce((s,i)=>s+clientPrice(i),0);
+  const shownPlanned=rows.filter(i=>i.status==="Planned").reduce((s,i)=>s+clientPrice(i),0);
+  $("ffeTotal").innerHTML=`Showing ${rows.length} item(s) · <b>${money(shownSpent)}</b> counted in spent${shownPlanned?` · ${money(shownPlanned)} planned (not counted yet)`:""}`;
+  document.querySelectorAll("[data-status]").forEach(sel=>sel.addEventListener("change",()=>{
+    const i=state.items.find(x=>x.id===Number(sel.dataset.status)); if(!i) return;
+    i.status=sel.value; toast(i.name+" → "+i.status); render();
+  }));
+  document.querySelectorAll("[data-del-item]").forEach(b=>b.addEventListener("click",()=>{
+    state.items=state.items.filter(i=>i.id!==Number(b.dataset.delItem)); toast("Item deleted"); render();
+  }));
+  updateCalc(); updateNiCalc();
+}
+function renderOrders(){
+  const pend=state.items.filter(i=>i.status==="Ordered"||i.status==="Shipped")
+    .slice().sort((a,b)=>(a.eta||"9999").localeCompare(b.eta||"9999"));
+  $("ordersList").innerHTML = pend.length ? pend.map(i=>{
+    const p=projById(i.projectId);
+    return `<div class="listrow"><div><b>${esc(i.name)}</b> <span class="tag ${esc(i.status)}">${esc(i.status)}</span>
+      <div class="sub">${esc(p?p.name:"")} · ${esc(i.vendor||"")} · ${money(clientPrice(i))}</div></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label style="margin:0">ETA <input type="date" value="${esc(i.eta||"")}" data-eta="${i.id}" style="width:auto;padding:6px 9px"></label>
+        <button class="btn-green btn-sm" data-delivered="${i.id}" type="button">Mark delivered</button>
+        <button class="btn btn-sm" data-installed="${i.id}" type="button">Mark installed</button>
+      </div></div>`;
+  }).join("") : `<div class="empty">No pending orders. 🎉<br>Items marked Ordered or Shipped will appear here with their ETAs.</div>`;
+  document.querySelectorAll("[data-eta]").forEach(inp=>inp.addEventListener("change",()=>{
+    const i=state.items.find(x=>x.id===Number(inp.dataset.eta)); if(i){i.eta=inp.value; toast("ETA updated"); render();}
+  }));
+  document.querySelectorAll("[data-delivered]").forEach(b=>b.addEventListener("click",()=>{
+    const i=state.items.find(x=>x.id===Number(b.dataset.delivered)); if(i){i.status="Delivered"; toast(i.name+" delivered"); render();}
+  }));
+  document.querySelectorAll("[data-installed]").forEach(b=>b.addEventListener("click",()=>{
+    const i=state.items.find(x=>x.id===Number(b.dataset.installed)); if(i){i.status="Installed"; toast(i.name+" installed"); render();}
+  }));
+  renderInstalls($("installList"), false);
+}
+function renderVendors(){
+  $("vendorGrid").innerHTML = state.vendors.length ? state.vendors.map(v=>{
+    const count=state.items.filter(i=>i.vendor===v.name).length;
+    const value=state.items.filter(i=>i.vendor===v.name&&i.status!=="Planned").reduce((s,i)=>s+clientPrice(i),0);
+    return `<div class="vendor"><div class="ic">${esc(v.icon||"🌿")}</div><b>${esc(v.name)}</b>
+      <div class="sub">${esc(v.category||"")}</div>
+      <div class="sub" style="margin-top:8px">Contact: ${esc(v.contact||"—")}<br>Lead time: ${esc(v.lead||"—")}<br>${count} item(s) · ${money(value)} ordered value</div></div>`;
+  }).join("") : `<div class="card empty" style="grid-column:1/-1">No vendors yet.<br>Add your trade vendors below.</div>`;
+}
+function renderSettings(){
+  if(document.activeElement!==$("setStudio")) $("setStudio").value=state.studio||"";
+  $("saveNote").textContent = DEMO
+    ? "Demo mode: changes live in this tab only and reset when you reload. The full version saves your data in your browser."
+    : "Your data saves automatically in this browser on this device. Export JSON regularly as a backup.";
+  const pp=$("printProject"), keep=pp.value;
+  pp.innerHTML=projectOptions(keep,false); if(keep) pp.value=keep;
+}
+function updateCalc(){
+  const trade=Number($("calcTrade").value)||0, mk=Number($("calcMarkup").value)||0, qty=Number($("calcQty").value)||0;
+  $("calcOut").textContent=money(trade*(1+mk/100)*qty);
+  $("calcNote").textContent=`${money(trade)} trade + ${mk}% markup${qty!==1?" × "+qty:""} = ${money(trade*(1+mk/100)*qty)} client price`;
+}
+function updateNiCalc(){
+  const trade=Number($("niTrade").value)||0, mk=Number($("niMarkup").value)||0, qty=Number($("niQty").value)||0;
+  $("niOut").textContent=money(trade*(1+mk/100)*qty);
+}
+function printSummary(pid){
+  const p=projById(Number(pid))||state.projects[0];
+  if(!p){ toast("Add a project first"); return; }
+  const items=state.items.filter(i=>i.projectId===p.id);
+  $("printArea").innerHTML=`<h1>${esc(state.studio)} — Project Summary</h1>
+    <p><b>${esc(p.name)}</b> · Client ${esc(p.client||"—")} · Stage ${esc(p.stage)} · Install ${esc(p.installLabel||fmtDate(p.installDate))}</p>
+    <p>FF&amp;E budget ${money(p.budget)} · Spent (ordered or later) ${money(spentFor(p.id))} · Planned ${money(plannedFor(p.id))}</p>
+    <h2>Room budgets</h2><table><tr><th>Room</th><th>Budget</th><th>Actual</th></tr>
+    ${(p.rooms||[]).map(r=>`<tr><td>${esc(r.name)}</td><td>${money(r.budget)}</td><td>${money(state.items.filter(i=>i.projectId===p.id&&i.room===r.name&&i.status!=="Planned").reduce((s,i)=>s+clientPrice(i),0))}</td></tr>`).join("")}</table>
+    <h2>FF&amp;E items</h2><table><tr><th>Item</th><th>Room</th><th>Vendor</th><th>Qty</th><th>Trade</th><th>Markup</th><th>Client price</th><th>Status</th><th>ETA</th></tr>
+    ${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.room)}</td><td>${esc(i.vendor)}</td><td>${esc(i.qty)}</td><td>${money(i.trade)}</td><td>${esc(i.markup)}%</td><td>${money(clientPrice(i))}</td><td>${esc(i.status)}</td><td>${i.eta?fmtDate(i.eta):"—"}</td></tr>`).join("")}</table>`;
+  window.print();
+}
+
+// navigation
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+b.dataset.view));
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+["calcTrade","calcMarkup","calcQty"].forEach(id=>$(id).addEventListener("input",updateCalc));
+["niTrade","niMarkup","niQty"].forEach(id=>$(id).addEventListener("input",updateNiCalc));
+$("ffeFilter").addEventListener("change",renderFFE);
+$("ffeStatus").addEventListener("change",renderFFE);
+
+$("addProjectForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const budget=Number($("npBudget").value)||0, room=$("npRoom").value.trim()||"General";
+  const install=$("npInstall").value;
+  const p={id:counters.project++,name:$("npName").value.trim(),client:$("npClient").value.trim(),budget,stage:"Consult",
+    installDate:install,installLabel:install?fmtDate(install):"TBC",rooms:[{name:room,budget}]};
+  state.projects.push(p); selectedProjectId=p.id; e.target.reset();
+  toast("Project added: "+p.name); render();
+});
+$("addItemForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!state.projects.length){ toast("Add a project first"); return; }
+  const i={id:counters.item++,projectId:Number($("niProject").value),name:$("niName").value.trim(),
+    room:$("niRoom").value.trim()||"General",vendor:$("niVendor").value,qty:Math.max(1,Number($("niQty").value)||1),
+    trade:Number($("niTrade").value)||0,markup:Number($("niMarkup").value)||0,status:$("niStatus").value,eta:$("niEta").value};
+  state.items.push(i); e.target.reset(); $("niQty").value=1; $("niTrade").value=1200; $("niMarkup").value=35; updateNiCalc();
+  toast("Item added: "+i.name+" · "+money(clientPrice(i))); render();
+});
+$("addVendorForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  state.vendors.push({id:counters.vendor++,name:$("nvName").value.trim(),category:$("nvCat").value.trim(),
+    contact:$("nvContact").value.trim(),lead:$("nvLead").value.trim(),icon:"🌿"});
+  e.target.reset(); toast("Vendor added"); render();
+});
+$("saveStudio").addEventListener("click",()=>{
+  state.studio=$("setStudio").value.trim()||"My Studio"; toast("Studio name saved"); render();
+});
+$("btnFresh").addEventListener("click",()=>{
+  if(!confirm("Start fresh? This clears the current records in this planner. Export JSON first if you want a backup.")) return;
+  state=blankData(); seedCounters(); selectedProjectId=null; toast("Blank planner — add your first project"); render();
+});
+$("btnSample").addEventListener("click",()=>{
+  if(!confirm("Load the fictional sample records? This replaces the current records.")) return;
+  state=sampleData(); seedCounters(); selectedProjectId=state.projects[0].id; toast("Sample records loaded"); render();
+});
+$("btnExport").addEventListener("click",()=>{
+  const json=JSON.stringify(state,null,2);
+  $("jsonBox").value=json;
+  try{
+    const blob=new Blob([json],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="interior-designer-planner.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},4000);
+    toast("JSON exported — also copied into the box below");
+  }catch(err){ toast("Download blocked — copy the JSON from the box below"); }
+});
+function importData(text){
+  try{
+    const d=JSON.parse(text);
+    if(!d||!Array.isArray(d.projects)||!Array.isArray(d.items)||!Array.isArray(d.vendors)) throw new Error("shape");
+    state={studio:d.studio||"My Studio",mode:d.mode==="sample"?"sample":"fresh",refDate:d.refDate||new Date().toISOString().slice(0,10),
+      projects:d.projects,items:d.items,vendors:d.vendors};
+    seedCounters(); selectedProjectId=state.projects.length?state.projects[0].id:null;
+    toast("Data imported"); render();
+  }catch(err){ toast("That JSON could not be imported — check the file and try again"); }
+}
+$("importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>importData(String(r.result)); r.readAsText(f);
+});
+$("btnImportBox").addEventListener("click",()=>importData($("jsonBox").value));
+$("btnPrint").addEventListener("click",()=>printSummary($("printProject").value));
+
+if(DEMO) $("demoBanner").classList.add("show");
+render();
+</script>
+</body>
+</html>
