@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Estate Agent CRM — Rachel Nguyen · Harbor Realty</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3eefc;color:#14213d}
+a{color:#7c1fd6}button,input,select,textarea{font:inherit}
+#demoBanner{display:none;background:linear-gradient(90deg,#7c1fd6,#e75480);color:#fff;text-align:center;font-weight:800;padding:10px;letter-spacing:.02em}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+aside{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#14213d 0%,#1d2c52 55%,#3b1470 130%);color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.house{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#b388ff,#7c1fd6 45%,#e75480);display:grid;place-items:center;font-size:30px;box-shadow:inset 0 2px 6px #ffffffaa,inset 0 -6px 12px #00000033,0 10px 22px #0006}
+.logo b{font-size:22px;display:block}.logo span{opacity:.75;font-size:12px}
+nav{margin-top:26px;display:grid;gap:6px}
+nav button{background:transparent;border:0;color:#dbe4ff;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:700;transition:.2s}
+nav button:hover{background:#ffffff1c;transform:translateX(3px)}nav button.on{background:linear-gradient(90deg,#7c1fd6,#9b4dff);color:#fff;box-shadow:0 8px 18px #0005}
+.sidefoot{margin-top:28px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:14px;font-size:13px;line-height:1.5}
+main{flex:1;padding:26px 30px 50px;max-width:1280px;margin:0 auto;width:100%}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:30px}h2{margin:0 0 14px;font-size:20px}h3{margin:0 0 8px}
+.sub{color:#5a6480;margin-top:4px}.pill{background:#fff;border:1px solid #e2d8ff;padding:9px 14px;border-radius:999px;font-weight:800;box-shadow:0 4px 14px #7c1fd61a}
+.view{display:none;animation:fade .45s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+.kpi{border-radius:20px;padding:18px;box-shadow:0 12px 26px #14213d1c;animation:pop .5s ease both}
+.kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.18s}
+.kpi .ic{font-size:24px}.kpi .v{font-size:30px;font-weight:900;margin:6px 0 2px}.kpi .l{font-weight:700;opacity:.75;font-size:13px}
+.green{background:linear-gradient(145deg,#d9f7e3,#a8e6bf)}.yellow{background:linear-gradient(145deg,#fff3c4,#ffe08a)}
+.blue{background:linear-gradient(145deg,#d6ecff,#a9d3ff)}.pink{background:linear-gradient(145deg,#ffe0ec,#ffb3cd)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 28px #14213d14;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee7ff;font-size:14px}th{color:#6b7390;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.Active{background:#d9f7e3}.New{background:#d6ecff}.Pending{background:#fff3c4}.Closed{background:#ffe0ec}
+.btn{background:linear-gradient(90deg,#7c1fd6,#9b4dff);color:#fff;border:0;padding:10px 16px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #7c1fd633;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:#fff;color:#14213d;border:1px solid #ddd2ff;box-shadow:none}.btn.small{padding:6px 10px;font-size:13px}.btn.danger{background:#ffe0ec;color:#a4133c;box-shadow:none}
+form.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}input,select,textarea{padding:10px 12px;border:1px solid #ddd2ff;border-radius:10px;background:#fbfaff}
+.donutwrap{display:flex;align-items:center;gap:18px}.donut{transform:rotate(-90deg)}.donut .bgc{stroke:#eee7ff}.donut .fgc{stroke:url(#grad);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.bigpct{font-size:38px;font-weight:900;color:#7c1fd6}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.col{background:#f7f3ff;border-radius:16px;padding:12px;min-height:180px}
+.col h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5a3d99}
+.buyer{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 6px 16px #14213d12;font-size:13px;line-height:1.5;animation:pop .4s ease}
+.buyer b{font-size:14px}.muted{color:#6b7390}.follow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee7ff;font-size:14px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px}.calc label{display:block;font-weight:700;margin:12px 0 6px}.calc input{width:100%}
+.result{background:linear-gradient(145deg,#14213d,#3b1470);color:#fff;border-radius:18px;padding:22px}.result .v{font-size:40px;font-weight:900}
+.bar{height:14px;background:#eee7ff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c1fd6,#e75480);border-radius:999px;transition:width 1s ease}
+.toast{position:fixed;bottom:22px;right:22px;background:#14213d;color:#fff;padding:13px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 14px 30px #0005;z-index:9}
+.toast.show{opacity:1;transform:translateY(-4px)}
+@media(max-width:900px){aside{width:76px;flex-basis:76px;padding:16px 10px}.logo div:last-child,.sidefoot,nav button span{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid,.calc{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}main{padding:18px}}
+@media print{aside,#demoBanner,.no-print{display:none!important}main{padding:0}.view{display:none!important}#view-dashboard{display:block!important}body{background:#fff}}
+</style></head><body>
+<div id="demoBanner">DEMO — sample records, full version saves your data</div>
+<div class="app">
+<aside>
+  <div class="logo"><div class="house">🏠</div><div><b>Agent CRM</b><span>Harbor Realty</span></div></div>
+  <nav id="nav">
+    <button data-v="dashboard" class="on">▦ <span>Dashboard</span></button>
+    <button data-v="listings">🏡 <span>Listings</span></button>
+    <button data-v="buyers">👥 <span>Buyers</span></button>
+    <button data-v="showings">📅 <span>Showings</span></button>
+    <button data-v="commission">💰 <span>Commission</span></button>
+    <button data-v="settings">⚙️ <span>Settings</span></button>
+  </nav>
+  <div class="sidefoot"><b>Quarterly goal</b><br><span id="sideGoal"></span><div class="bar" style="margin-top:8px"><i id="sideBar"></i></div></div>
+</aside>
+<main>
+<header><div><h1 id="pageTitle">Dashboard</h1><div class="sub">Rachel Nguyen · Harbor Realty · Sample date 15 Feb 2027</div></div>
+<div class="pill">👋 Rachel Nguyen · Harbor Realty</div></header>
+
+<section class="view on" id="view-dashboard">
+  <div class="kpis">
+    <div class="kpi green"><div class="ic">🏡</div><div class="v" id="kListings">6</div><div class="l">Active listings</div></div>
+    <div class="kpi yellow"><div class="ic">📈</div><div class="v" id="kPipeline">$2.4M</div><div class="l">Pipeline</div></div>
+    <div class="kpi blue"><div class="ic">📅</div><div class="v" id="kShowings">9</div><div class="l">Showings this week</div></div>
+    <div class="kpi pink"><div class="ic">💰</div><div class="v" id="kCommission">$48,600</div><div class="l">Commission YTD</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Active listings</h2><div id="dashListings"></div></div>
+    <div>
+      <div class="card"><h2>Quarterly commission goal</h2>
+        <div class="donutwrap">
+          <svg class="donut" width="130" height="130" viewBox="0 0 130 130"><defs><linearGradient id="grad"><stop offset="0%" stop-color="#7c1fd6"/><stop offset="100%" stop-color="#e75480"/></linearGradient></defs>
+          <circle class="bgc" cx="65" cy="65" r="54" fill="none" stroke-width="15"/><circle class="fgc" id="donutFg" cx="65" cy="65" r="54" fill="none" stroke-width="15"/></svg>
+          <div><div class="bigpct" id="goalPct">75%</div><div id="goalText" class="muted"></div></div>
+        </div></div>
+      <div class="card"><h2>🔔 Follow-up reminders</h2><div id="followups"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-listings"><div class="card"><h2>Listings tracker</h2>
+<form class="row no-print" id="listingForm"><input id="lAddr" placeholder="Address" required><input id="lPrice" type="number" min="0" placeholder="Price $" required>
+<input id="lDays" type="number" min="0" placeholder="Days on market" required>
+<select id="lStatus"><option>Active</option><option>New</option><option>Pending</option><option>Closed</option></select>
+<button class="btn" id="lSubmit">＋ Add listing</button><button class="btn ghost" type="button" id="lCancel" style="display:none">Cancel edit</button></form>
+<div id="listingsTable"></div></div></section>
+
+<section class="view" id="view-buyers"><div class="card"><h2>Buyers pipeline</h2>
+<form class="row no-print" id="buyerForm"><input id="bName" placeholder="Buyer name" required><input id="bBudget" type="number" min="0" placeholder="Budget $" required>
+<input id="bPref" placeholder="Preferences (e.g. 3 bed, garden)"><input id="bNext" type="date" value="2027-02-18">
+<select id="bStage"></select><button class="btn">＋ Add buyer</button></form>
+<div class="pipe" id="pipeline"></div></div></section>
+
+<section class="view" id="view-showings"><div class="card"><h2>Showings — week of Mon 15 – Sun 21 Feb 2027</h2>
+<form class="row no-print" id="showingForm"><input id="sDate" type="date" value="2027-02-16" required><input id="sTime" type="time" value="10:00" required>
+<input id="sProp" placeholder="Property" required><input id="sBuyer" placeholder="Buyer" required><button class="btn">＋ Add showing</button></form>
+<div id="showingsTable"></div></div></section>
+
+<section class="view" id="view-commission">
+<div class="card"><h2>Commission calculator</h2><div class="calc">
+<div>
+<label>Sale price ($)</label><input id="cPrice" type="number" value="485000" min="0">
+<label>Commission rate (%)</label><input id="cRate" type="number" value="3" step="0.1" min="0">
+<label>Your split (%) — 100 = keep all, 70 = 70/30 split</label><input id="cSplit" type="number" value="100" min="0" max="100">
+<p class="muted">Example: $485,000 × 3% = <b>$14,550</b> before split.</p></div>
+<div class="result"><div>Your commission</div><div class="v" id="cResult">$14,550</div><div id="cDetail"></div></div>
+</div></div>
+<div class="card"><h2>Closed deals — commission YTD</h2><div id="closedTable"></div>
+<h3 style="margin-top:18px">Quarterly goal progress</h3><div class="bar"><i id="goalBar"></i></div><p id="goalLine" class="muted"></p></div>
+</section>
+
+<section class="view" id="view-settings"><div class="card"><h2>Settings &amp; data</h2>
+<p class="muted" id="saveNote">Your data saves automatically in this browser (localStorage) and works fully offline.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap" class="no-print">
+<button class="btn" id="btnSample">↺ Load sample data</button>
+<button class="btn ghost" id="btnFresh">✦ Start fresh (empty)</button>
+<button class="btn ghost" id="btnExport">⬇ Export JSON</button>
+<label class="btn ghost" style="cursor:pointer">⬆ Import JSON<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+<button class="btn ghost" onclick="window.print()">🖨 Print summary</button>
+</div>
+<h3 style="margin-top:22px">Quarterly commission goal ($)</h3>
+<form class="row no-print" id="goalForm"><input id="goalInput" type="number" min="1"><button class="btn small">Save goal</button></form>
+<p class="muted">Tip: Export a JSON backup regularly — clearing browser data removes locally saved records.</p>
+</div></section>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const DEMO=true;
+const STAGES=["Lead","Touring","Offer","Under Contract","Closed"];
+const SAMPLE={
+ goal:64800,
+ listings:[
+  {addr:"128 Oak Avenue",price:485000,days:12,status:"Active"},
+  {addr:"42 Harbor Lane",price:720000,days:5,status:"New"},
+  {addr:"9 Rosewood Court",price:395000,days:21,status:"Pending"},
+  {addr:"77 Birchwood Drive",price:350000,days:18,status:"Active"},
+  {addr:"210 Cedar Point Condo",price:275000,days:9,status:"Active"},
+  {addr:"15 Magnolia Street",price:175000,days:30,status:"Active"}],
+ buyers:[
+  {name:"Maya Patel",budget:500000,pref:"3 bed, garden, near schools",stage:"Lead",next:"2027-02-16"},
+  {name:"James Carter",budget:350000,pref:"2 bed condo, low HOA",stage:"Lead",next:"2027-02-17"},
+  {name:"Sofia Reyes",budget:725000,pref:"4 bed, harbor view, home office",stage:"Touring",next:"2027-02-16"},
+  {name:"Ethan Brooks",budget:400000,pref:"3 bed, garage, quiet street",stage:"Touring",next:"2027-02-18"},
+  {name:"Ava Thompson",budget:485000,pref:"3 bed, updated kitchen",stage:"Offer",next:"2027-02-15"},
+  {name:"Liam Walker",budget:280000,pref:"2 bed condo, first home",stage:"Offer",next:"2027-02-19"},
+  {name:"Noah Kim",budget:395000,pref:"3 bed, big yard for dog",stage:"Under Contract",next:"2027-02-20"},
+  {name:"Emma Davis",budget:540000,pref:"4 bed family home — closed 🎉",stage:"Closed",next:"2027-02-22"}],
+ showings:[
+  {date:"2027-02-15",time:"10:00",prop:"128 Oak Avenue",buyer:"Ava Thompson",feedback:"Loved the kitchen; discussing offer."},
+  {date:"2027-02-16",time:"11:30",prop:"42 Harbor Lane",buyer:"Sofia Reyes",feedback:""},
+  {date:"2027-02-16",time:"14:00",prop:"77 Birchwood Drive",buyer:"Ethan Brooks",feedback:""},
+  {date:"2027-02-17",time:"09:30",prop:"210 Cedar Point Condo",buyer:"James Carter",feedback:""},
+  {date:"2027-02-18",time:"13:00",prop:"9 Rosewood Court",buyer:"Noah Kim",feedback:"Final walkthrough booked."},
+  {date:"2027-02-19",time:"10:30",prop:"210 Cedar Point Condo",buyer:"Liam Walker",feedback:""},
+  {date:"2027-02-19",time:"15:00",prop:"15 Magnolia Street",buyer:"Maya Patel",feedback:""},
+  {date:"2027-02-20",time:"11:00",prop:"128 Oak Avenue",buyer:"Ethan Brooks",feedback:""},
+  {date:"2027-02-21",time:"12:30",prop:"42 Harbor Lane",buyer:"Sofia Reyes",feedback:"Second viewing with partner."}],
+ closed:[
+  {price:540000,rate:3},{price:450000,rate:3},{price:360000,rate:3},{price:270000,rate:3}]
+};
+let state=load();
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){ if(DEMO) return clone(SAMPLE);
+ try{const s=localStorage.getItem("agentCrmV1"); if(s) return JSON.parse(s);}catch(e){} return clone(SAMPLE); }
+function save(){ if(!DEMO){try{localStorage.setItem("agentCrmV1",JSON.stringify(state))}catch(e){}} }
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+if(DEMO){$("demoBanner").style.display="block";$("saveNote").textContent="Demo mode: changes are in-memory only and reset on reload. The full version saves your data.";}
+
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+b.dataset.v));
+ $("pageTitle").textContent=b.textContent.trim().replace(/^\S+\s/,"");
+});
+$("bStage").innerHTML=STAGES.map(s=>`<option>${s}</option>`).join("");
+
+function commissionTotal(){return state.closed.reduce((a,c)=>a+c.price*c.rate/100,0)}
+function render(){
+ const active=state.listings.filter(l=>l.status!=="Closed");
+ const pipeline=active.reduce((a,l)=>a+ +l.price,0);
+ const comm=commissionTotal(), pct=state.goal?Math.min(100,comm/state.goal*100):0;
+ $("kListings").textContent=active.length;
+ $("kPipeline").textContent=pipeline>=1e6?"$"+(pipeline/1e6).toFixed(1).replace(/\.0$/,"")+"M":money(pipeline);
+ $("kShowings").textContent=state.showings.length;
+ $("kCommission").textContent=money(comm);
+ $("goalPct").textContent=Math.round(pct)+"%";
+ $("goalText").innerHTML=`${money(comm)} earned of ${money(state.goal)} quarterly goal`;
+ $("sideGoal").textContent=`${money(comm)} of ${money(state.goal)} (${Math.round(pct)}%)`;
+ $("sideBar").style.width=pct+"%"; $("goalBar").style.width=pct+"%";
+ $("goalLine").textContent=`${money(comm)} earned of ${money(state.goal)} quarterly commission goal — ${Math.round(pct)}% there.`;
+ const C=2*Math.PI*54, fg=$("donutFg"); fg.style.strokeDasharray=C; fg.style.strokeDashoffset=C*(1-pct/100);
+ $("goalInput").value=state.goal;
+ // dashboard listings
+ $("dashListings").innerHTML=active.length?`<table><tr><th>Property</th><th>Price</th><th>Days</th><th>Status</th></tr>${active.map(l=>`<tr><td><b>${esc(l.addr)}</b></td><td>${money(l.price)}</td><td>${l.days} days</td><td><span class="badge ${esc(l.status)}">${esc(l.status)}</span></td></tr>`).join("")}</table>`:`<p class="muted">No listings yet — add one in Listings.</p>`;
+ // follow-ups derived from buyers + pending listings
+ const fu=[...state.buyers.filter(b=>b.stage!=="Closed").map(b=>({d:b.next,t:`Follow up ${b.name} (${b.stage})`})),
+   ...state.listings.filter(l=>l.status==="Pending").map(l=>({d:"2027-02-18",t:`Check pending: ${l.addr}`}))]
+   .sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
+ $("followups").innerHTML=fu.length?fu.map(f=>`<div class="follow"><span>${esc(f.t)}</span><b>${esc(f.d)}</b></div>`).join(""):`<p class="muted">All caught up 🎉</p>`;
+ // listings table
+ $("listingsTable").innerHTML=state.listings.length?`<table><tr><th>Property</th><th>Price</th><th>Days</th><th>Status</th><th class="no-print"></th></tr>${state.listings.map((l,i)=>`<tr><td><b>${esc(l.addr)}</b></td><td>${money(l.price)}</td><td>${l.days}</td><td><select onchange="setStatus(${i},this.value)">${["Active","New","Pending","Closed"].map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select></td><td class="no-print"><button class="btn small ghost" onclick="editListing(${i})">Edit</button> <button class="btn small danger" onclick="delListing(${i})">Delete</button></td></tr>`).join("")}</table><p class="muted">Pipeline listing volume: <b>${money(pipeline)}</b> across ${active.length} active listings.</p>`:`<p class="muted">No listings yet.</p>`;
+ // buyers pipeline
+ $("pipeline").innerHTML=STAGES.map(st=>`<div class="col"><h3>${st} (${state.buyers.filter(b=>b.stage===st).length})</h3>${state.buyers.map((b,i)=>b.stage!==st?"":`<div class="buyer"><b>${esc(b.name)}</b><br>Budget ${money(b.budget)}<br><span class="muted">${esc(b.pref)}</span><br>Next: <b>${esc(b.next)}</b><br><span class="no-print">${STAGES.indexOf(st)>0?`<button class="btn small ghost" onclick="moveBuyer(${i},-1)">◀</button>`:""} ${STAGES.indexOf(st)<4?`<button class="btn small" onclick="moveBuyer(${i},1)">Move ▶</button>`:""} <button class="btn small danger" onclick="delBuyer(${i})">✕</button></span></div>`).join("")}</div>`).join("");
+ // showings
+ const sh=[...state.showings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $("showingsTable").innerHTML=sh.length?`<table><tr><th>When</th><th>Property</th><th>Buyer</th><th>Feedback</th><th class="no-print"></th></tr>${sh.map(s=>{const i=state.showings.indexOf(s);return `<tr><td><b>${esc(s.date)}</b> ${esc(s.time)}</td><td>${esc(s.prop)}</td><td>${esc(s.buyer)}</td><td><input value="${esc(s.feedback)}" placeholder="Add feedback…" onchange="setFeedback(${i},this.value)" style="width:100%"></td><td class="no-print"><button class="btn small danger" onclick="delShowing(${i})">✕</button></td></tr>`}).join("")}</table>`:`<p class="muted">No showings scheduled.</p>`;
+ // closed
+ $("closedTable").innerHTML=`<table><tr><th>Sale price</th><th>Rate</th><th>Commission</th></tr>${state.closed.map(c=>`<tr><td>${money(c.price)}</td><td>${c.rate}%</td><td><b>${money(c.price*c.rate/100)}</b></td></tr>`).join("")}<tr><td colspan="2"><b>Commission YTD</b></td><td><b>${money(comm)}</b></td></tr></table>`;
+ calc(); save();
+}
+window.setStatus=(i,v)=>{state.listings[i].status=v;render();toast("Status updated")};
+window.delListing=i=>{state.listings.splice(i,1);render();toast("Listing deleted")};
+let editIdx=-1;
+window.editListing=i=>{const l=state.listings[i];editIdx=i;$("lAddr").value=l.addr;$("lPrice").value=l.price;$("lDays").value=l.days;$("lStatus").value=l.status;$("lSubmit").textContent="💾 Save changes";$("lCancel").style.display="";$("lAddr").focus()};
+$("lCancel").onclick=()=>{editIdx=-1;$("listingForm").reset();$("lSubmit").textContent="＋ Add listing";$("lCancel").style.display="none"};
+$("listingForm").onsubmit=e=>{e.preventDefault();const l={addr:$("lAddr").value.trim(),price:+$("lPrice").value,days:+$("lDays").value,status:$("lStatus").value};
+ if(editIdx>=0){state.listings[editIdx]=l;editIdx=-1;$("lSubmit").textContent="＋ Add listing";$("lCancel").style.display="none";toast("Listing updated")}else{state.listings.push(l);toast("Listing added")}
+ e.target.reset();render()};
+window.moveBuyer=(i,d)=>{const n=STAGES.indexOf(state.buyers[i].stage)+d;if(n>=0&&n<5){state.buyers[i].stage=STAGES[n];render();toast(state.buyers[i].name+" → "+STAGES[n])}};
+window.delBuyer=i=>{state.buyers.splice(i,1);render()};
+$("buyerForm").onsubmit=e=>{e.preventDefault();state.buyers.push({name:$("bName").value.trim(),budget:+$("bBudget").value,pref:$("bPref").value.trim(),stage:$("bStage").value,next:$("bNext").value});e.target.reset();$("bNext").value="2027-02-18";render();toast("Buyer added")};
+window.setFeedback=(i,v)=>{state.showings[i].feedback=v;save();toast("Feedback saved")};
+window.delShowing=i=>{state.showings.splice(i,1);render()};
+$("showingForm").onsubmit=e=>{e.preventDefault();state.showings.push({date:$("sDate").value,time:$("sTime").value,prop:$("sProp").value.trim(),buyer:$("sBuyer").value.trim(),feedback:""});render();toast("Showing added")};
+function calc(){const p=+$("cPrice").value||0,r=+$("cRate").value||0,s=+$("cSplit").value||0;
+ $("cResult").textContent=money(p*r/100*s/100);
+ $("cDetail").textContent=`${money(p)} × ${r}% = ${money(p*r/100)} gross · your ${s}% split = ${money(p*r/100*s/100)}`;}
+["cPrice","cRate","cSplit"].forEach(id=>$(id).addEventListener("input",calc));
+$("btnSample").onclick=()=>{state=clone(SAMPLE);render();toast("Sample data loaded")};
+$("btnFresh").onclick=()=>{if(confirm("Start fresh? This clears all records.")){state={goal:64800,listings:[],buyers:[],showings:[],closed:[]};render();toast("Fresh start — add your first listing")}};
+$("goalForm").onsubmit=e=>{e.preventDefault();state.goal=+$("goalInput").value||64800;render();toast("Goal saved")};
+$("btnExport").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="agent-crm-backup.json";a.click();toast("Backup exported")};
+$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.listings||!d.buyers)throw 0;state=d;render();toast("Data imported")}catch(_){alert("That file is not a valid CRM backup.")}})};
+render();
+</script></body></html>
