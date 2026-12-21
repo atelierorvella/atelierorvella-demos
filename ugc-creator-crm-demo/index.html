@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>UGC Creator CRM — DEMO · Atelier Orvella</title>
+<style>
+:root{
+  --navy:#14213d; --purple:#7c1fd6; --purple-dark:#5b12a8; --purple-soft:#efe4fd;
+  --lav:#ece5fb; --lav-2:#f6f2fe; --ink-soft:#4c5570; --line:#e3daf6;
+  --mint:#dcf5e6; --cream:#fdf0d3; --sky:#d9ecfd; --pink:#fde0ec; --lilac:#eadcff;
+  --green:#12805c; --red:#c2264f; --amber:#9a6206;
+  --shadow:0 10px 30px rgba(91,18,168,.10),0 2px 8px rgba(20,33,61,.05);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito","Quicksand",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);
+  background:linear-gradient(160deg,#f4effe 0%,#e9e0fb 55%,#e2d6fa 100%);min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,select,input:not([type=checkbox]){min-height:40px}
+:focus-visible{outline:3px solid rgba(124,31,214,.45);outline-offset:2px}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.12}
+p{margin:0}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;max-width:1560px;margin:0 auto}
+
+/* ---------- Sidebar ---------- */
+.sidebar{padding:22px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{text-align:left;padding:4px 8px}
+.brand .shop{font-size:12px;font-weight:900;letter-spacing:.34em;color:var(--navy)}
+.logo-row{display:flex;align-items:center;gap:11px;margin-top:12px}
+.logo-mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#9333ea,var(--purple-dark));display:grid;place-items:center;box-shadow:0 8px 18px rgba(124,31,214,.35);flex:none}
+.logo-mark svg{width:24px;height:24px}
+.logo-name{font-size:19px;font-weight:900;line-height:1.15}
+.logo-sub{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.creator-chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.creator-chip .who{font-weight:900;font-size:15px;display:flex;align-items:center;gap:8px}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#f0abfc,#7c1fd6);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+.creator-chip .meta{font-size:12.5px;color:var(--ink-soft);font-weight:700;margin-top:5px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--purple);color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.pill.soft{background:var(--purple-soft);color:var(--purple-dark)}
+.pill.green{background:#d3f2e2;color:var(--green)} .pill.red{background:#fbdce6;color:var(--red)}
+.pill.amber{background:#fdeec9;color:var(--amber)} .pill.grey{background:#eceef4;color:var(--ink-soft)}
+nav{display:flex;flex-direction:column;gap:5px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;border-radius:14px;
+  padding:11px 13px;font-weight:800;font-size:15px;color:var(--navy);transition:background .18s,transform .18s;min-height:44px}
+.nav-btn svg{width:20px;height:20px;flex:none}
+.nav-btn:hover{background:rgba(255,255,255,.75)}
+.nav-btn.active{background:linear-gradient(120deg,#9333ea,var(--purple-dark));color:#fff;box-shadow:0 8px 18px rgba(124,31,214,.32)}
+.nav-btn .count{margin-left:auto;background:var(--purple-soft);color:var(--purple-dark);font-size:12px;font-weight:900;border-radius:999px;padding:2px 9px}
+.nav-btn.active .count{background:rgba(255,255,255,.25);color:#fff}
+.side-note{margin-top:auto;background:rgba(255,255,255,.65);border:1px dashed #c9b3f2;border-radius:16px;padding:13px 14px;font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+.side-note strong{color:var(--purple-dark)}
+
+/* ---------- Main ---------- */
+main{padding:22px 26px 10px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.topbar h1{font-size:clamp(26px,3.4vw,36px);font-weight:900}
+.topbar .sub{color:var(--ink-soft);font-weight:700;font-size:14.5px;margin-top:3px}
+.topbar .spacer{flex:1}
+.date-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:900;font-size:13.5px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:900;font-size:14.5px;background:#fff;color:var(--purple-dark);
+  border:1.5px solid #d8c4f7;transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{background:linear-gradient(120deg,#9333ea,var(--purple-dark));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(124,31,214,.30)}
+.btn.danger{color:var(--red);border-color:#f3b8ca}
+.btn.small{padding:7px 14px;font-size:13px;min-height:36px}
+.view{display:none;animation:rise .35s ease both}
+.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}*{transition:none!important}}
+.card{background:#fff;border:1px solid rgba(227,218,246,.8);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:19px;font-weight:900}
+.card .card-sub{color:var(--ink-soft);font-weight:700;font-size:13.5px;margin-top:3px}
+.grid{display:grid;gap:16px}
+.footer-note{text-align:center;color:var(--ink-soft);font-weight:700;font-size:12.5px;padding:22px 10px 26px;line-height:1.6}
+
+/* Hero + KPIs */
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#f3eaff,#e3d2fd 60%,#d6c2fb);border:1px solid #dccbf8;
+  border-radius:26px;padding:26px 28px;box-shadow:var(--shadow);margin-bottom:16px}
+.hero h2{font-size:clamp(24px,3.2vw,34px);font-weight:900;max-width:640px}
+.hero h2 .accent{color:var(--purple)}
+.hero p{color:#3d2a63;font-weight:700;margin-top:8px;max-width:600px;line-height:1.55;font-size:15px}
+.hero-art{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:150px;height:150px;pointer-events:none}
+@media(max-width:900px){.hero-art{display:none}}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);position:relative;overflow:hidden}
+.kpi.mint{background:var(--mint)} .kpi.cream{background:var(--cream)} .kpi.sky{background:var(--sky)}
+.kpi.pink{background:var(--pink)} .kpi.lilac{background:var(--lilac)} .kpi.white{background:#fff}
+.kpi .k-label{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#3d4666;display:flex;align-items:center;gap:7px}
+.kpi .k-label svg{width:17px;height:17px}
+.kpi .k-value{font-size:clamp(23px,2.4vw,31px);font-weight:900;margin-top:7px;letter-spacing:-.03em;white-space:nowrap}
+.kpi .k-note{font-size:13px;font-weight:800;color:#4c5570;margin-top:3px}
+.kpi .k-note .bad{color:var(--red)}
+.dash-cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:1020px){.dash-cols{grid-template-columns:1fr}}
+.stage-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0eafc}
+.stage-row:last-child{border-bottom:0}
+.stage-row .s-name{font-weight:900;font-size:14px}
+.bar{height:13px;background:#f0eafc;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b26bf5,var(--purple));transition:width .8s cubic-bezier(.22,1,.36,1)}
+.stage-row .s-val{font-weight:900;font-size:14px;text-align:right;white-space:nowrap}
+.stage-row .s-val small{display:block;color:var(--ink-soft);font-weight:800;font-size:12px}
+.due-item{display:flex;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #f0eafc}
+.due-item:last-child{border-bottom:0}
+.date-badge{flex:none;width:54px;text-align:center;background:var(--purple-soft);border-radius:14px;padding:7px 0}
+.date-badge b{display:block;font-size:19px;line-height:1;color:var(--purple-dark)}
+.date-badge span{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-dark)}
+.due-item .d-main{flex:1;min-width:0}
+.due-item .d-title{font-weight:900;font-size:15px}
+.due-item .d-sub{color:var(--ink-soft);font-weight:700;font-size:13px}
+.alert{display:flex;gap:13px;align-items:flex-start;background:#fff1f5;border:1.5px solid #f6c3d4;border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.alert svg{width:24px;height:24px;flex:none;margin-top:1px}
+.alert b{font-size:15.5px}
+.alert p{color:#6d2438;font-weight:700;font-size:14px;margin-top:2px;line-height:1.5}
+.alert .btn{margin-left:auto;flex:none}
+.empty{text-align:center;padding:34px 18px;color:var(--ink-soft);font-weight:700;line-height:1.6}
+.empty b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.empty .btn{margin-top:14px}
+
+/* Pipeline */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;align-items:start}
+.column{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:var(--radius);padding:13px;min-height:150px;transition:background .15s,border-color .15s}
+.column.dragover{background:#f1e7fe;border-color:var(--purple)}
+.col-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.col-head h3{font-size:14.5px;font-weight:900}
+.col-head .n{background:var(--purple);color:#fff;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 9px}
+.col-total{font-size:12.5px;font-weight:900;color:var(--purple-dark);margin-bottom:11px}
+.deal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px;box-shadow:0 4px 14px rgba(91,18,168,.08);cursor:grab}
+.deal:active{cursor:grabbing}
+.deal.dragging{opacity:.45}
+.deal .brand-name{font-weight:900;font-size:15.5px;line-height:1.25}
+.deal .contact{color:var(--ink-soft);font-weight:700;font-size:13px;margin-top:1px}
+.deal .value{font-size:21px;font-weight:900;color:var(--purple-dark);margin-top:8px}
+.deal .deliv{font-weight:800;font-size:13px;margin-top:1px}
+.deal .when{font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.deal .when .over{color:var(--red)}
+.deal-actions{display:flex;gap:6px;margin-top:12px}
+.icon-btn{flex:1;border:1.5px solid #e0d2f8;background:#faf7ff;border-radius:11px;font-weight:900;font-size:13px;padding:7px 4px;min-height:38px;color:var(--purple-dark);transition:background .15s}
+.icon-btn:hover{background:var(--purple-soft)}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.icon-btn.del{color:var(--red);border-color:#f3ccd9;background:#fff7f9;flex:.7}
+.col-empty{color:#8a90a8;font-weight:800;font-size:13px;text-align:center;padding:18px 6px;border:1.5px dashed #d8cbf4;border-radius:14px}
+
+/* Tables / lists */
+.rows{display:flex;flex-direction:column}
+.row-item{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto auto;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid #f0eafc}
+.row-item:last-child{border-bottom:0}
+.row-item .r-title{font-weight:900;font-size:15px}
+.row-item .r-sub{color:var(--ink-soft);font-weight:700;font-size:13px;margin-top:1px}
+.row-item .r-amt{font-weight:900;font-size:16.5px;white-space:nowrap}
+.row-item .r-date{font-weight:800;color:var(--ink-soft);font-size:13.5px;white-space:nowrap;text-align:right}
+@media(max-width:640px){.row-item{grid-template-columns:minmax(0,1fr) auto}.row-item .r-date{grid-column:1;text-align:left}.row-item .r-act{grid-row:1;grid-column:2}}
+.section-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head .spacer{flex:1}
+
+/* Calculator */
+.calc-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:1020px){.calc-cols{grid-template-columns:1fr}}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:900;font-size:13.5px;margin-bottom:6px}
+.field .hint{font-weight:700;color:var(--ink-soft);font-size:12.5px;margin-top:4px}
+.field input[type=number],.field input[type=text],.field input[type=date],.field select,.field textarea{
+  width:100%;border:1.5px solid #dccdf6;border-radius:13px;padding:11px 14px;font-weight:800;background:#fcfaff}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.toggle{display:flex;align-items:center;gap:12px;background:#fcfaff;border:1.5px solid #e6dbfa;border-radius:14px;padding:12px 14px;margin-bottom:11px;cursor:pointer;min-height:52px}
+.toggle input{width:22px;height:22px;accent-color:var(--purple);flex:none;cursor:pointer}
+.toggle .t-main{flex:1}.toggle .t-name{font-weight:900;font-size:14.5px}.toggle .t-sub{font-weight:700;color:var(--ink-soft);font-size:12.5px}
+.toggle .t-price{font-weight:900;color:var(--purple-dark);font-size:14px;white-space:nowrap}
+.breakdown{margin-top:6px}
+.bd-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed #e6dbfa;font-weight:800;font-size:14.5px}
+.bd-row span:last-child{font-weight:900;white-space:nowrap}
+.bd-row .bd-sub{display:block;color:var(--ink-soft);font-weight:700;font-size:12.5px}
+.bd-total{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#9333ea,var(--purple-dark));color:#fff;
+  border-radius:16px;padding:16px 18px;margin-top:15px}
+.bd-total .bt-label{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.bd-total .bt-value{font-size:30px;font-weight:900}
+.rate-table{width:100%;border-collapse:collapse;margin-top:8px}
+.rate-table td{padding:10px 2px;border-bottom:1px solid #f0eafc;font-weight:800;font-size:14.5px}
+.rate-table td:last-child{text-align:right;font-weight:900;color:var(--purple-dark);white-space:nowrap}
+.rate-table tr:last-child td{border-bottom:0}
+
+/* Calendar */
+.cal-item{display:flex;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid #f0eafc}
+.cal-item:last-child{border-bottom:0}
+.cal-item .c-main{flex:1;min-width:0}
+.cal-item .c-title{font-weight:900;font-size:15.5px}
+.cal-item .c-sub{color:var(--ink-soft);font-weight:700;font-size:13px;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Settings */
+.set-cols{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:start}
+.set-card p{color:var(--ink-soft);font-weight:700;font-size:14px;line-height:1.6;margin:7px 0 15px}
+.set-card .btn{margin:0 8px 9px 0}
+.steps{margin:10px 0 0;padding-left:20px;color:var(--ink-soft);font-weight:700;font-size:14px;line-height:1.75}
+
+/* Modal + toast */
+.modal-back{position:fixed;inset:0;background:rgba(20,33,61,.48);backdrop-filter:blur(3px);display:none;place-items:center;padding:16px;z-index:60}
+.modal-back.on{display:grid}
+.modal{background:#fff;border-radius:24px;max-width:480px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(20,33,61,.35);animation:rise .25s ease both}
+.modal h2{font-size:21px;font-weight:900;margin-bottom:4px}
+.modal .m-sub{color:var(--ink-soft);font-weight:700;font-size:13.5px;margin-bottom:17px}
+.modal-actions{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}
+.modal-actions .btn{flex:1}
+.form-view{display:none}.form-view.on{display:block}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--navy);color:#fff;font-weight:900;font-size:14.5px;padding:14px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(20,33,61,.4);
+  opacity:0;transition:transform .3s,opacity .3s;z-index:80;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+/* Responsive */
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;padding:16px 16px 4px;gap:12px}
+  .side-note{display:none}
+  nav{flex-direction:row;flex-wrap:wrap}
+  .nav-btn{width:auto;padding:9px 14px;font-size:14px}
+  .nav-btn .count{margin-left:2px}
+  main{padding:14px 14px 6px}
+  .creator-chip{display:flex;align-items:center;gap:12px}
+  .creator-chip .meta{margin-top:0}
+}
+@media(max-width:480px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .field-row{grid-template-columns:1fr}
+  .alert{flex-wrap:wrap}.alert .btn{margin-left:0}
+  .hero{padding:20px}
+  .card{padding:16px}
+}
+
+/* Print: rate card only */
+@media print{
+  body{background:#fff;padding:0}
+  .sidebar,.topbar,.footer-note,.toast,.modal-back,.no-print{display:none!important}
+  .app{display:block;max-width:none}
+  main{padding:0}
+  .view{display:none!important}
+  #view-calculator{display:block!important;animation:none}
+  .calc-cols{display:block}
+  #calcControls{display:none!important}
+  #rateCard{box-shadow:none;border:1.5px solid #d8c4f7}
+}
+
+/* ---------- Cover-match dashboard (listing cover = actual UI) ---------- */
+body{background:#fdfbff}
+.app{grid-template-columns:242px minmax(0,1fr);max-width:none}
+.sidebar{background:linear-gradient(180deg,#f7f3fe 0%,#f1eafd 100%);border-right:1px solid #e7def9;
+  padding:28px 18px 20px;gap:14px;align-items:stretch}
+.brand{text-align:center;padding:0}
+.brand .shop{display:none}
+.logo-row{flex-direction:column;gap:13px;margin-top:0}
+.logo-mark{width:58px;height:58px;border-radius:16px;
+  background:radial-gradient(circle at 30% 22%,#c084fc 0%,#9333ea 45%,#6d14c4 100%);
+  box-shadow:0 10px 22px rgba(124,31,214,.38),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 8px rgba(59,7,100,.35)}
+.logo-mark svg{width:29px;height:29px;filter:drop-shadow(0 2px 2px rgba(59,7,100,.4))}
+.logo-name{font-size:21.5px;font-weight:900;color:var(--navy)}
+.logo-sub{display:none}
+.creator-chip{display:none}
+nav{gap:6px;margin-top:12px}
+.nav-btn{gap:13px;padding:12px 17px;border-radius:12px;font-size:16px;font-weight:800}
+.nav-dot{width:11px;height:11px;border-radius:50%;flex:none;background:var(--purple);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 1px 3px rgba(91,18,168,.35)}
+.nav-btn.active{background:linear-gradient(120deg,#9333ea,#7016c9);box-shadow:0 8px 18px rgba(124,31,214,.35),inset 0 1px 2px rgba(255,255,255,.45)}
+.nav-btn.active .nav-dot{background:#fff}
+.nav-btn .count{display:none}
+.side-note{margin-top:auto;background:#fff;border:1px solid #e3daf6;border-radius:14px;
+  padding:15px 14px;text-align:center;font-size:13.5px;color:#4c5570;line-height:1.45;
+  box-shadow:0 4px 14px rgba(91,18,168,.07)}
+.side-note .side-brand{display:block;margin-top:9px;font-size:11.5px;font-weight:900;
+  letter-spacing:.14em;color:var(--navy)}
+main{padding:22px 26px 8px;background:#fff}
+body[data-view="dashboard"] .topbar{display:none}
+.topbar{background:linear-gradient(115deg,#f0e6fd,#e6d7fc);border-radius:18px;padding:18px 24px}
+.topbar h1{font-size:28px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  background:linear-gradient(115deg,#f1e8fd 0%,#e9dbfc 100%);border:0;border-radius:18px;
+  padding:21px 26px;box-shadow:none;margin-bottom:16px}
+.hero h2{font-size:30px;font-weight:900}
+.hero p{color:#5a6480;font-weight:700;margin-top:4px;font-size:14.5px}
+.hero .pill{background:#fff;color:var(--purple-dark);font-size:15px;font-weight:900;
+  letter-spacing:0;text-transform:none;padding:10px 20px;flex:none;
+  box-shadow:0 3px 10px rgba(91,18,168,.12)}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{display:flex;align-items:center;gap:15px;padding:19px 20px;border-radius:16px;
+  border:0;box-shadow:0 4px 14px rgba(91,18,168,.07),inset 0 1px 0 rgba(255,255,255,.85)}
+.kpi.mint{background:#d9f5e3}.kpi.cream{background:#fdf0d0}
+.kpi.pink{background:#fde0ec}.kpi.sky{background:#d9ecfd}.kpi.lilac{background:#eadcff}
+.k-icon{width:47px;height:47px;border-radius:50%;flex:none;display:grid;place-items:center;
+  box-shadow:0 6px 14px rgba(20,33,61,.22),inset 0 3px 4px rgba(255,255,255,.65),inset 0 -5px 8px rgba(0,0,0,.18)}
+.k-icon svg{width:24px;height:24px;stroke:#fff;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.25))}
+.kpi.mint .k-icon{background:radial-gradient(circle at 32% 24%,#6ee7a0,#22c55e 55%,#15803d)}
+.kpi.cream .k-icon{background:radial-gradient(circle at 32% 24%,#fcd34d,#f59e0b 55%,#d97706)}
+.kpi.pink .k-icon{background:radial-gradient(circle at 32% 24%,#f9a8d4,#ec4899 55%,#be185d)}
+.kpi.sky .k-icon{background:radial-gradient(circle at 32% 24%,#7dd3fc,#0ea5e9 55%,#0369a1)}
+.kpi.lilac .k-icon{background:radial-gradient(circle at 32% 24%,#c084fc,#9333ea 55%,#6d14c4)}
+.kpi.white .k-icon{background:radial-gradient(circle at 32% 24%,#c084fc,#9333ea 55%,#6d14c4)}
+.k-main{min-width:0}
+.kpi .k-label{font-size:14.5px;font-weight:800;letter-spacing:0;text-transform:none;color:#4c5570}
+.kpi .k-value{font-size:28px;margin-top:2px}
+.kpi .k-note{font-size:12.5px;margin-top:1px}
+.dash-cols{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.card{border:1px solid #e7def9;border-radius:18px;box-shadow:0 4px 16px rgba(91,18,168,.06);padding:22px 24px}
+.card h2{font-size:20px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.card-head .head-note{color:var(--purple);font-weight:900;font-size:15.5px;white-space:nowrap}
+.card-head .head-pill{background:#f0e6fd;color:var(--purple-dark);font-weight:900;font-size:13px;
+  border-radius:999px;padding:5px 13px;white-space:nowrap}
+.stage-row{grid-template-columns:132px minmax(0,1fr) 72px;gap:16px;padding:13.5px 0;border-bottom:0}
+.stage-row .s-name{font-size:15.5px}
+.bar{height:14px;background:#ece5fb;box-shadow:inset 0 1px 3px rgba(91,18,168,.12)}
+.bar i{box-shadow:inset 0 2px 2px rgba(255,255,255,.55),inset 0 -3px 4px rgba(0,0,0,.16)}
+.stage-row .s-val{font-size:15.5px}
+.due-item{gap:13px;background:#f3eefe;border-radius:12px;padding:13px 16px;margin-bottom:10px;border-bottom:0}
+.due-dot{width:12px;height:12px;border-radius:50%;flex:none;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.65),0 1px 3px rgba(20,33,61,.25)}
+.due-item .d-title{font-size:16px}
+.due-item .d-sub{font-size:13.5px}
+.due-item .d-date{margin-left:auto;color:var(--purple);font-weight:900;font-size:15.5px;white-space:nowrap}
+.feb-money{border-top:1px solid #eee7fb;margin-top:16px;padding-top:16px}
+.feb-money h3{font-size:18.5px;font-weight:900;margin-bottom:6px}
+.money-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0}
+.money-row span:first-child{color:#4c5570;font-weight:700;font-size:15px}
+.money-row span:last-child{font-weight:900;font-size:15.5px;white-space:nowrap}
+.money-banner{background:#eadcff;color:var(--purple-dark);text-align:center;font-weight:800;
+  font-size:14px;border-radius:10px;padding:11px 14px;margin-top:12px}
+#overdueAlert .alert{margin:16px 0 0}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .sidebar{padding:18px 16px 6px;border-right:0}
+  .logo-row{flex-direction:row;justify-content:center}
+  nav{flex-direction:row;flex-wrap:wrap}
+  .side-note{display:none}
+  main{padding:14px}
+  .hero h2{font-size:24px}
+}
+
+.demo-banner{background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;
+  font-weight:900;font-size:14.5px;margin-bottom:16px;text-align:center}
+.demo-banner span{color:#d8b4fe}
+</style>
+</head>
+<body data-view="dashboard">
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="shop">ATELIER ORVELLA</div>
+      <div class="logo-row">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg>
+        </div>
+        <div>
+          <div class="logo-name">Creator CRM</div>
+          <div class="logo-sub">Brand deals, rates &amp; invoices</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="creator-chip">
+      <div class="who"><span class="avatar" id="creatorInitial">M</span><span id="creatorNameSide">Maya Lane</span></div>
+      <div class="meta" id="modeMeta">Sample data · 15 Feb 2027</div>
+    </div>
+
+    <nav id="mainNav" aria-label="Main">
+      <button class="nav-btn active" data-nav="dashboard"><span class="nav-dot" aria-hidden="true"></span>Dashboard</button>
+      <button class="nav-btn" data-nav="pipeline"><span class="nav-dot" aria-hidden="true"></span>Pipeline<span class="count" id="navPipelineCount">7</span></button>
+      <button class="nav-btn" data-nav="calculator"><span class="nav-dot" aria-hidden="true"></span>Rate Calculator</button>
+      <button class="nav-btn" data-nav="calendar"><span class="nav-dot" aria-hidden="true"></span>Calendar</button>
+      <button class="nav-btn" data-nav="invoices"><span class="nav-dot" aria-hidden="true"></span>Invoices<span class="count" id="navInvoiceCount">1</span></button>
+      <button class="nav-btn" data-nav="money"><span class="nav-dot" aria-hidden="true"></span>Expenses</button>
+      <button class="nav-btn" data-nav="settings"><span class="nav-dot" aria-hidden="true"></span>Settings</button>
+    </nav>
+
+    <div class="side-note"><span id="sideNoteMain">Fictional sample records — start fresh</span><span class="side-brand">ATELIER ORVELLA</span></div>
+  </aside>
+
+  <!-- Main -->
+  <main>
+    <div class="demo-banner">DEMO <span>— fictional sample records.</span> Try every tab; changes reset when you reload. The full version saves your data in your browser and works offline.</div>
+    <div class="topbar">
+      <div>
+        <h1 id="viewTitle">Dashboard</h1>
+        <div class="sub" id="viewSub">Your brand-deal business at a glance</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="date-chip" id="dateChip">15 Feb 2027</div>
+      <button class="btn primary" data-open="dealForm">+ Add deal</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="view on" id="view-dashboard">
+      <div class="hero">
+        <div>
+          <h2 id="heroTitle">Hello, Maya Lane</h2>
+          <p id="heroText">15 February 2027 · Sample records</p>
+        </div>
+        <span class="pill" id="heroPill">7 open deals</span>
+      </div>
+      <div class="grid kpis" id="kpiGrid"></div>
+      <div class="grid dash-cols">
+        <div class="card">
+          <div class="card-head">
+            <h2>Pipeline summary</h2>
+            <span class="head-note" id="pipelineOpen">Open $4,700</span>
+          </div>
+          <div id="stageBars"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Due this week</h2>
+            <span class="head-pill" id="dueCountPill">3 items</span>
+          </div>
+          <div id="dueList"></div>
+          <div class="feb-money">
+            <h3 id="febMoneyTitle">February money</h3>
+            <div id="febMoneyRows"></div>
+            <div class="money-banner">Retainers are not counted in pipeline value</div>
+          </div>
+        </div>
+      </div>
+      <div id="overdueAlert"></div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="view" id="view-pipeline">
+      <div class="section-head">
+        <div>
+          <h2 style="font-size:21px;font-weight:900">Brand-deal pipeline</h2>
+          <div class="card-sub" style="color:var(--ink-soft);font-weight:700;font-size:13.5px">Drag a card to a new stage, or use the arrows. Totals update instantly.</div>
+        </div>
+        <div class="spacer"></div>
+        <span class="pill soft" id="pipelineSummary"></span>
+        <button class="btn primary small" data-open="dealForm">+ Add deal</button>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="view" id="view-calculator">
+      <div class="grid calc-cols">
+        <div class="card" id="calcControls">
+          <h2>Quote a brand deal</h2>
+          <div class="card-sub">Usage, whitelisting, exclusivity and rush fees are added on top of your base video rate.</div>
+          <div style="margin-top:18px">
+            <div class="field-row">
+              <div class="field">
+                <label for="calcVideos">Number of videos</label>
+                <input type="number" id="calcVideos" min="1" max="50" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="calcBase">Base rate per video ($)</label>
+                <input type="number" id="calcBase" min="0" step="5" value="250">
+              </div>
+            </div>
+            <div class="field">
+              <label for="calcUsage">Paid usage rights</label>
+              <select id="calcUsage">
+                <option value="0">Organic posting only — included</option>
+                <option value="0.25">30 days paid usage — +25%</option>
+                <option value="0.50" selected>90 days paid usage — +50%</option>
+                <option value="1">12 months paid usage — +100%</option>
+              </select>
+              <div class="hint">Charged when a brand runs your video as an ad or on its own channels.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="calcWhitelist" checked>
+              <span class="t-main"><span class="t-name">Whitelisting / Spark ads</span><br><span class="t-sub">Brand runs ads from your handle</span></span>
+              <span class="t-price">+30%</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="calcExclusivity">
+              <span class="t-main"><span class="t-name">Category exclusivity</span><br><span class="t-sub">You pause work with competing brands</span></span>
+              <span class="t-price">+40%</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="calcRaw">
+              <span class="t-main"><span class="t-name">Raw footage</span><br><span class="t-sub">Unedited clips, per video</span></span>
+              <span class="t-price">+$75 / video</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="calcRush">
+              <span class="t-main"><span class="t-name">Rush delivery (48 hours)</span><br><span class="t-sub">Jump the queue, deliver in 2 days</span></span>
+              <span class="t-price">+25%</span>
+            </label>
+          </div>
+          <div class="breakdown" id="calcBreakdown"></div>
+          <div class="bd-total">
+            <span class="bt-label">Quote total</span>
+            <span class="bt-value" id="calcTotal">$900</span>
+          </div>
+          <p style="color:var(--ink-soft);font-weight:700;font-size:13px;margin-top:13px;line-height:1.55">A starting point for negotiation — adjust the base rate to your experience, niche and the brand's size.</p>
+        </div>
+
+        <div class="card" id="rateCard">
+          <div class="section-head" style="margin-bottom:6px">
+            <div>
+              <span class="pill soft">Rate card</span>
+              <h2 style="margin-top:9px" id="rateCardName">Maya Lane — UGC Creator</h2>
+              <div class="card-sub">Short-form product videos for brands</div>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn small no-print" id="printRateBtn">Preview rate card</button>
+          </div>
+          <table class="rate-table">
+            <tr><td>1 UGC video</td><td>$250</td></tr>
+            <tr><td>3-video bundle</td><td>$675</td></tr>
+            <tr><td>5-video bundle</td><td>$1,000</td></tr>
+            <tr><td>Paid usage — 30 days</td><td>+25%</td></tr>
+            <tr><td>Paid usage — 90 days</td><td>+50%</td></tr>
+            <tr><td>Paid usage — 12 months</td><td>+100%</td></tr>
+            <tr><td>Whitelisting / Spark ads</td><td>+30%</td></tr>
+            <tr><td>Category exclusivity</td><td>+40%</td></tr>
+            <tr><td>Raw footage</td><td>+$75 / video</td></tr>
+            <tr><td>Rush delivery (48 hours)</td><td>+25%</td></tr>
+          </table>
+          <div style="background:var(--purple-soft);border-radius:16px;padding:16px 18px;margin-top:16px">
+            <div style="font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--purple-dark)">Your current quote</div>
+            <div id="rateQuoteText" style="font-weight:800;font-size:15px;margin-top:5px;line-height:1.55">2 videos · 90 days paid usage · whitelisting</div>
+            <div id="rateQuoteTotal" style="font-size:28px;font-weight:900;color:var(--purple-dark);margin-top:4px">$900</div>
+          </div>
+          <p style="color:var(--ink-soft);font-weight:700;font-size:12.5px;margin-top:14px;line-height:1.6">Rates in USD. Usage rights begin on the posting date. One revision round included per video.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="view" id="view-calendar">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Deliverable calendar</h2>
+            <div class="card-sub" id="calSub">Sorted by date</div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn primary small" data-open="calForm">+ Add item</button>
+        </div>
+        <div id="calList"></div>
+      </div>
+    </section>
+
+    <!-- INVOICES -->
+    <section class="view" id="view-invoices">
+      <div class="grid kpis" id="invoiceKpis"></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="section-head">
+          <div>
+            <h2>Invoices</h2>
+            <div class="card-sub">Mark an invoice paid and your dashboard and money totals update.</div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn primary small" data-open="invoiceForm">+ Add invoice</button>
+        </div>
+        <div class="rows" id="invoiceList"></div>
+      </div>
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Retainer tracker</h2>
+            <div class="card-sub">Monthly recurring brand work — tracked separately from one-off pipeline value.</div>
+          </div>
+          <div class="spacer"></div>
+          <span class="pill" id="retainerTotalPill">$1,050 / month</span>
+          <button class="btn small" data-open="retainerForm">+ Add retainer</button>
+        </div>
+        <div class="rows" id="retainerList"></div>
+      </div>
+    </section>
+
+    <!-- MONEY -->
+    <section class="view" id="view-money">
+      <div class="grid kpis" id="moneyKpis"></div>
+      <div class="grid dash-cols">
+        <div class="card">
+          <div class="section-head">
+            <div><h2>Income</h2><div class="card-sub">Paid invoices</div></div>
+          </div>
+          <div class="rows" id="incomeList"></div>
+        </div>
+        <div class="card">
+          <div class="section-head">
+            <div><h2>Expenses</h2><div class="card-sub" id="expenseSub">February 2027</div></div>
+            <div class="spacer"></div>
+            <button class="btn primary small" data-open="expenseForm">+ Add expense</button>
+          </div>
+          <div class="rows" id="expenseList"></div>
+        </div>
+      </div>
+      <p style="color:var(--ink-soft);font-weight:700;font-size:13px;margin-top:16px;line-height:1.6">For your own records only — this is not accounting or tax advice. Keep receipts and check your local tax rules.</p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="grid set-cols">
+        <div class="card set-card">
+          <h2>Your creator profile</h2>
+          <p>Your name appears on the dashboard and your printable rate card.</p>
+          <div class="field">
+            <label for="creatorNameInput">Creator name</label>
+            <input type="text" id="creatorNameInput" placeholder="e.g. Maya Lane">
+          </div>
+          <button class="btn primary" id="saveCreatorBtn">Save name</button>
+          <p id="modeStatus" style="margin-bottom:0"></p>
+        </div>
+        <div class="card set-card">
+          <h2>Backup &amp; restore</h2>
+          <p>Your data is saved in this browser on this device. Export a backup file regularly, and import it to restore or move to another computer.</p>
+          <button class="btn primary" id="exportBtn">Export backup (JSON)</button>
+          <button class="btn" id="importBtn">Import backup</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+          <ol class="steps">
+            <li>Export before clearing browser data or switching devices.</li>
+            <li>Keep the backup file somewhere safe, like cloud storage.</li>
+            <li>Import replaces everything currently in the app.</li>
+          </ol>
+        </div>
+        <div class="card set-card">
+          <h2>Sample data</h2>
+          <p>Explore with Maya Lane's example deals, then start fresh with a blank CRM for your own brands. Starting fresh clears all deals, invoices, calendar items and expenses.</p>
+          <button class="btn" id="loadSampleBtn">Load sample data</button>
+          <button class="btn danger" id="startFreshBtn">Start fresh</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">Example records · Start fresh before adding your own deals · Desktop browser app · Works offline · App and Google Sheet do not sync<br>Atelier Orvella</div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <!-- Deal form -->
+    <form class="form-view" id="dealForm">
+      <h2 id="dealFormTitle">Add a brand deal</h2>
+      <div class="m-sub">One card per brand collaboration.</div>
+      <input type="hidden" id="dealId">
+      <div class="field-row">
+        <div class="field"><label for="dealBrand">Brand *</label><input type="text" id="dealBrand" required placeholder="e.g. GlowLab Skincare"></div>
+        <div class="field"><label for="dealContact">Contact name</label><input type="text" id="dealContact" placeholder="e.g. Maya Chen"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="dealStage">Stage</label><select id="dealStage"></select></div>
+        <div class="field"><label for="dealValue">Deal value ($)</label><input type="number" id="dealValue" min="0" step="1" placeholder="500"></div>
+      </div>
+      <div class="field"><label for="dealDeliverables">Deliverables</label><input type="text" id="dealDeliverables" placeholder="e.g. 2 videos + 3 photos"></div>
+      <div class="field-row">
+        <div class="field"><label for="dealDateLabel">Date type</label>
+          <select id="dealDateLabel">
+            <option>Pitched</option><option>Follow-up</option><option>Due</option><option>Draft due</option>
+            <option>Posted</option><option>Invoice due</option><option>Paid</option>
+          </select></div>
+        <div class="field"><label for="dealDate">Date</label><input type="date" id="dealDate"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save deal</button>
+      </div>
+    </form>
+
+    <!-- Invoice form -->
+    <form class="form-view" id="invoiceForm">
+      <h2>Add an invoice</h2>
+      <div class="m-sub">Invoice numbers are generated for you.</div>
+      <div class="field"><label for="invBrand">Brand *</label><input type="text" id="invBrand" required placeholder="e.g. FitFuel"></div>
+      <div class="field-row">
+        <div class="field"><label for="invAmount">Amount ($)</label><input type="number" id="invAmount" min="0" step="1" placeholder="750"></div>
+        <div class="field"><label for="invStatus">Status</label>
+          <select id="invStatus"><option value="Sent">Sent</option><option value="Paid">Paid</option></select></div>
+      </div>
+      <div class="field"><label for="invDue">Due date</label><input type="date" id="invDue"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Add invoice</button>
+      </div>
+    </form>
+
+    <!-- Calendar form -->
+    <form class="form-view" id="calForm">
+      <h2>Add a calendar item</h2>
+      <div class="m-sub">Drafts, follow-ups, posting dates and pitch days.</div>
+      <div class="field"><label for="calTitle">What is due? *</label><input type="text" id="calTitle" required placeholder="e.g. GlowLab — 2 videos due"></div>
+      <div class="field-row">
+        <div class="field"><label for="calDate">Date</label><input type="date" id="calDate"></div>
+        <div class="field"><label for="calTag">Type</label>
+          <select id="calTag"><option>Deliverable</option><option>Follow-up</option><option>Posting</option><option>Pitching</option><option>Invoice</option><option>Review</option></select></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Add item</button>
+      </div>
+    </form>
+
+    <!-- Expense form -->
+    <form class="form-view" id="expenseForm">
+      <h2>Add an expense</h2>
+      <div class="m-sub">Props, software, travel, gear — the costs of creating.</div>
+      <div class="field"><label for="expName">Expense *</label><input type="text" id="expName" required placeholder="e.g. Props"></div>
+      <div class="field-row">
+        <div class="field"><label for="expAmount">Amount ($)</label><input type="number" id="expAmount" min="0" step="0.01" placeholder="84.40"></div>
+        <div class="field"><label for="expDate">Date</label><input type="date" id="expDate"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Add expense</button>
+      </div>
+    </form>
+
+    <!-- Retainer form -->
+    <form class="form-view" id="retainerForm">
+      <h2>Add a retainer</h2>
+      <div class="m-sub">Recurring monthly brand work.</div>
+      <div class="field"><label for="retBrand">Brand *</label><input type="text" id="retBrand" required placeholder="e.g. AuraHome"></div>
+      <div class="field-row">
+        <div class="field"><label for="retAmount">Monthly amount ($)</label><input type="number" id="retAmount" min="0" step="1" placeholder="600"></div>
+        <div class="field"><label for="retNext">Next invoice date</label><input type="date" id="retNext"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Add retainer</button>
+      </div>
+    </form>
+
+    <!-- Rate card preview -->
+    <div class="form-view" id="ratePreview">
+      <h2>Your rate card</h2>
+      <div class="m-sub">This is exactly what prints. Close this preview, then use your browser's print command (Ctrl+P or Cmd+P) and choose “Save as PDF” — only the rate card will print.</div>
+      <div id="ratePreviewBody" style="border:1.5px solid #e0d2f8;border-radius:18px;padding:18px"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn primary" data-close>Done</button>
+      </div>
+    </div>
+
+    <!-- Confirm -->
+    <div class="form-view" id="confirmBox">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <div class="m-sub" id="confirmText"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="button" class="btn primary" id="confirmYes">Yes, continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+var STAGES = ["Pitched","Negotiating","Booked","Content Due","Posted","Invoiced","Paid"];
+var SAMPLE_TODAY = "2027-02-15";
+
+function sampleState(){
+  return {
+    mode:"sample",
+    creator:"Maya Lane",
+    deals:[
+      {id:"d1",brand:"SnackCo",contact:"Jordan Lee",stage:"Pitched",value:400,deliverables:"1 video",date:"2027-02-12",dateLabel:"Pitched"},
+      {id:"d2",brand:"StyleNest",contact:"Priya Shah",stage:"Negotiating",value:950,deliverables:"3 videos",date:"2027-02-19",dateLabel:"Follow-up"},
+      {id:"d3",brand:"GlowLab Skincare",contact:"Maya Chen",stage:"Booked",value:850,deliverables:"2 videos",date:"2027-02-20",dateLabel:"Due"},
+      {id:"d4",brand:"BrewBox Coffee",contact:"Sam Ortiz",stage:"Content Due",value:600,deliverables:"1 video + 3 photos",date:"2027-02-18",dateLabel:"Draft due"},
+      {id:"d5",brand:"BloomTea",contact:"Alex Kim",stage:"Posted",value:650,deliverables:"1 video",date:"2027-02-12",dateLabel:"Posted"},
+      {id:"d6",brand:"FitFuel",contact:"Dana Cole",stage:"Invoiced",value:750,deliverables:"2 videos",date:"2027-02-07",dateLabel:"Invoice due"},
+      {id:"d7",brand:"PetJoy",contact:"Robin Fox",stage:"Invoiced",value:500,deliverables:"1 video",date:"2027-02-28",dateLabel:"Invoice due"},
+      {id:"d8",brand:"AuraHome",contact:"Casey Reed",stage:"Paid",value:1200,deliverables:"3 videos",date:"2027-02-05",dateLabel:"Paid"},
+      {id:"d9",brand:"TravelEase",contact:"Jamie Park",stage:"Paid",value:1250,deliverables:"2 videos + photos",date:"2027-02-09",dateLabel:"Paid"}
+    ],
+    invoices:[
+      {id:"i1",number:"INV-001",brand:"AuraHome",amount:1200,status:"Paid",due:"",paidDate:"2027-02-05"},
+      {id:"i2",number:"INV-002",brand:"TravelEase",amount:1250,status:"Paid",due:"",paidDate:"2027-02-09"},
+      {id:"i3",number:"INV-003",brand:"FitFuel",amount:750,status:"Sent",due:"2027-02-07",paidDate:""},
+      {id:"i4",number:"INV-004",brand:"PetJoy",amount:500,status:"Sent",due:"2027-02-28",paidDate:""}
+    ],
+    expenses:[
+      {id:"e1",name:"Props",amount:84.40,date:"2027-02-03"},
+      {id:"e2",name:"Editing software",amount:49,date:"2027-02-04"},
+      {id:"e3",name:"Travel",amount:120,date:"2027-02-08"},
+      {id:"e4",name:"Lighting",amount:133,date:"2027-02-11"}
+    ],
+    calendar:[
+      {id:"c1",title:"BrewBox Coffee — draft due",date:"2027-02-18",tag:"Deliverable"},
+      {id:"c2",title:"StyleNest — follow-up",date:"2027-02-19",tag:"Follow-up"},
+      {id:"c3",title:"GlowLab Skincare — 2 videos due",date:"2027-02-20",tag:"Deliverable"},
+      {id:"c4",title:"BloomTea — performance check",date:"2027-02-22",tag:"Review"},
+      {id:"c5",title:"Pitch 5 new brands",date:"2027-02-25",tag:"Pitching"},
+      {id:"c6",title:"PetJoy — invoice due",date:"2027-02-28",tag:"Invoice"}
+    ],
+    retainers:[
+      {id:"r1",brand:"AuraHome",amount:600,next:"2027-03-01"},
+      {id:"r2",brand:"BrewBox Coffee",amount:450,next:"2027-03-01"}
+    ]
+  };
+}
+function blankState(creator){
+  return {mode:"fresh",creator:creator||"",deals:[],invoices:[],expenses:[],calendar:[],retainers:[]};
+}
+
+var state = loadState();
+function loadState(){
+  return sampleState(); /* DEMO: always start from fictional sample records */
+}
+function normalize(s){
+  return {
+    mode: s.mode === "sample" ? "sample" : "fresh",
+    creator: typeof s.creator === "string" ? s.creator : "",
+    deals: Array.isArray(s.deals) ? s.deals : [],
+    invoices: Array.isArray(s.invoices) ? s.invoices : [],
+    expenses: Array.isArray(s.expenses) ? s.expenses : [],
+    calendar: Array.isArray(s.calendar) ? s.calendar : [],
+    retainers: Array.isArray(s.retainers) ? s.retainers : []
+  };
+}
+function save(){ /* DEMO: in-memory only — changes are not saved and reset on reload */ }
+function uid(){ return "x" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function money(v){
+  var n = Math.round((Number(v)||0)*100)/100;
+  var opts = (n % 1 === 0) ? {maximumFractionDigits:0} : {minimumFractionDigits:2,maximumFractionDigits:2};
+  return "$" + n.toLocaleString("en-US", opts);
+}
+function parseDate(iso){
+  if(!iso) return null;
+  var p = String(iso).split("-");
+  if(p.length !== 3) return null;
+  return new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+}
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function fmtDate(iso){
+  var d = parseDate(iso); if(!d) return "—";
+  return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+}
+function fmtLong(iso){
+  var d = parseDate(iso); if(!d) return "—";
+  return d.getDate() + " " + MONTHS_LONG[d.getMonth()] + " " + d.getFullYear();
+}
+function fmtShort(iso){
+  var d = parseDate(iso); if(!d) return "—";
+  return d.getDate() + " " + MONTHS[d.getMonth()];
+}
+function todayRef(){
+  if(state.mode === "sample") return parseDate(SAMPLE_TODAY);
+  var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function todayISO(){
+  var t = todayRef();
+  return t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0");
+}
+function dayDiff(iso){
+  var d = parseDate(iso); if(!d) return null;
+  return Math.round((d - todayRef()) / 86400000);
+}
+function countdown(iso){
+  var diff = dayDiff(iso);
+  if(diff === null) return "";
+  if(diff === 0) return "Today";
+  if(diff === 1) return "Tomorrow";
+  if(diff > 1) return "In " + diff + " days";
+  if(diff === -1) return "1 day ago";
+  return Math.abs(diff) + " days ago";
+}
+function monthLabel(){
+  var t = todayRef();
+  return MONTHS_LONG[t.getMonth()] + " " + t.getFullYear();
+}
+function inRefMonth(iso){
+  var d = parseDate(iso); if(!d) return false;
+  var t = todayRef();
+  return d.getMonth() === t.getMonth() && d.getFullYear() === t.getFullYear();
+}
+function isOverdue(inv){
+  return inv.status !== "Paid" && inv.due && dayDiff(inv.due) < 0;
+}
+function kpis(){
+  var open = state.deals.filter(function(d){ return d.stage !== "Paid"; });
+  var confirmedStages = ["Booked","Content Due","Posted","Invoiced"];
+  var confirmed = state.deals.filter(function(d){ return confirmedStages.indexOf(d.stage) > -1; });
+  var unpaid = state.invoices.filter(function(i){ return i.status !== "Paid"; });
+  var overdue = unpaid.filter(isOverdue);
+  var paidMonth = state.invoices.filter(function(i){ return i.status === "Paid" && inRefMonth(i.paidDate); });
+  var expMonth = state.expenses.filter(function(e){ return inRefMonth(e.date); });
+  function sum(list, key){ return list.reduce(function(a,x){ return a + (Number(x[key])||0); }, 0); }
+  var paidMonthTotal = sum(paidMonth,"amount");
+  var expMonthTotal = Math.round(sum(expMonth,"amount")*100)/100;
+  return {
+    openValue: sum(open,"value"), openCount: open.length,
+    confirmedValue: sum(confirmed,"value"), confirmedCount: confirmed.length,
+    paidMonth: paidMonthTotal, paidMonthCount: paidMonth.length,
+    unpaidTotal: sum(unpaid,"amount"), unpaidCount: unpaid.length,
+    overdueCount: overdue.length, overdueList: overdue,
+    expensesMonth: expMonthTotal,
+    netMonth: Math.round((paidMonthTotal - expMonthTotal)*100)/100,
+    retainerTotal: sum(state.retainers,"amount"),
+    paidAllTime: sum(state.invoices.filter(function(i){return i.status==="Paid";}),"amount")
+  };
+}
+
+/* ---------- Toast + modal ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 3200);
+}
+function openModal(formId){
+  document.querySelectorAll(".form-view").forEach(function(f){ f.classList.remove("on"); });
+  $(formId).classList.add("on");
+  $("modalBack").classList.add("on");
+  var first = $(formId).querySelector("input,select,button");
+  if(first) setTimeout(function(){ first.focus(); }, 60);
+}
+function closeModal(){ $("modalBack").classList.remove("on"); }
+var confirmCallback = null;
+function askConfirm(title, text, yesLabel, cb){
+  $("confirmTitle").textContent = title;
+  $("confirmText").textContent = text;
+  $("confirmYes").textContent = yesLabel;
+  confirmCallback = cb;
+  openModal("confirmBox");
+}
+
+/* ---------- Count-up ---------- */
+function animateCounts(scope){
+  var els = scope.querySelectorAll("[data-count]");
+  els.forEach(function(el){
+    var target = Number(el.getAttribute("data-count")) || 0;
+    var start = null, dur = 650;
+    function frame(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var plain = el.hasAttribute("data-plain");
+      var shown = target % 1 === 0 ? Math.round(target * eased) : target * eased;
+      el.textContent = plain ? String(Math.round(shown)) : money(shown);
+      if(p < 1) requestAnimationFrame(frame);
+      else el.textContent = plain ? String(Math.round(target)) : money(target);
+    }
+    requestAnimationFrame(frame);
+  });
+}
+function kpiCard(cls, label, value, note, icon, plain){
+  var shown = plain ? String(Math.round(value)) : money(value);
+  return '<div class="kpi ' + cls + '"><div class="k-icon" aria-hidden="true">' + icon + '</div>' +
+    '<div class="k-main"><div class="k-label">' + esc(label) + '</div>' +
+    '<div class="k-value" data-count="' + value + '"' + (plain ? ' data-plain="1"' : '') +
+    ' aria-label="' + esc(shown) + '">' + esc(shown) + '</div>' +
+    (note ? '<div class="k-note">' + note + '</div>' : '') + '</div></div>';
+}
+var ICONS = {
+  star:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9L12 2.6Z"/></svg>',
+  pipeline:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b12a8" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="5" height="14" rx="1.5"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="#12805c" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></svg>',
+  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="#9a6206" stroke-width="2.4" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="3"/></svg>',
+  invoice:'<svg viewBox="0 0 24 24" fill="none" stroke="#c2264f" stroke-width="2.4" stroke-linecap="round"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21V3Z"/><path d="M9 8h6M9 12h6"/></svg>',
+  expense:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d6fb8" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg>',
+  net:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b12a8" stroke-width="2.4" stroke-linecap="round"><path d="m4 16 5-6 4 3 7-8"/><path d="M15 5h5v5"/></svg>',
+  retainer:'<svg viewBox="0 0 24 24" fill="none" stroke="#12805c" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>'
+};
+
+/* ---------- Render: header + dashboard ---------- */
+function creatorDisplay(){ return state.creator.trim() || "Creator"; }
+function renderHeader(){
+  var t = todayRef();
+  $("dateChip").textContent = fmtDate(todayISO());
+  $("creatorNameSide").textContent = creatorDisplay();
+  $("creatorInitial").textContent = creatorDisplay().charAt(0).toUpperCase();
+  $("modeMeta").textContent = state.mode === "sample"
+    ? "Sample data · " + fmtDate(SAMPLE_TODAY)
+    : "Your own data · saved in this browser";
+  var k = kpis();
+  $("navPipelineCount").textContent = k.openCount;
+  $("navInvoiceCount").textContent = k.overdueCount;
+  $("navInvoiceCount").style.display = k.overdueCount ? "" : "none";
+  $("heroPill").textContent = k.openCount + (k.openCount === 1 ? " open deal" : " open deals");
+  $("heroTitle").textContent = "Hello, " + creatorDisplay();
+  $("heroText").textContent = state.mode === "sample"
+    ? fmtLong(SAMPLE_TODAY) + " · Sample records"
+    : fmtLong(todayISO()) + " · Your records";
+  var sideNote = $("sideNoteMain");
+  if(sideNote) sideNote.textContent = state.mode === "sample"
+    ? "Fictional sample records — start fresh"
+    : "Your own records — saved in this browser";
+  $("rateCardName").textContent = creatorDisplay() + " — UGC Creator";
+  $("creatorNameInput").value = state.creator;
+  $("modeStatus").innerHTML = state.mode === "sample"
+    ? "Currently showing <strong>sample data</strong> (today is set to " + fmtDate(SAMPLE_TODAY) + " so countdowns match the examples)."
+    : "Currently showing <strong>your own data</strong>. Countdowns use the real date.";
+  $("calSub").textContent = "Sorted by date · countdowns from " + fmtDate(todayISO()) + (state.mode === "sample" ? " (sample today)" : "");
+  $("expenseSub").textContent = monthLabel();
+}
+function renderDashboard(){
+  var k = kpis();
+  var monthLong = MONTHS_LONG[todayRef().getMonth()];
+  $("kpiGrid").innerHTML =
+    kpiCard("mint","Open pipeline",k.openValue,"",ICONS.star) +
+    kpiCard("cream","Paid in " + monthLong,k.paidMonth,"",ICONS.star) +
+    kpiCard("pink","Unpaid invoices",k.unpaidTotal,"",ICONS.star) +
+    kpiCard("sky","Open deals",k.openCount,"",ICONS.star,true);
+
+  var alertBox = $("overdueAlert");
+  if(k.overdueList.length){
+    alertBox.innerHTML = k.overdueList.map(function(inv){
+      var days = Math.abs(dayDiff(inv.due));
+      return '<div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="#c2264f" stroke-width="2.3" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>' +
+        '<div><b>Overdue invoice — ' + esc(inv.brand) + " " + money(inv.amount) + '</b>' +
+        '<p>' + esc(inv.number) + " was due " + fmtDate(inv.due) + " (" + days + (days===1?" day":" days") + " ago). A polite follow-up usually gets it moving.</p></div>" +
+        '<button class="btn small" data-nav-go="invoices">View invoice</button></div>';
+    }).join("");
+  } else {
+    alertBox.innerHTML = "";
+  }
+
+  $("pipelineOpen").textContent = "Open " + money(k.openValue);
+  var STAGE_COLORS = {"Pitched":"#29a8e0","Negotiating":"#7c1fd6","Booked":"#ef4f9a",
+    "Content Due":"#f5a623","Posted":"#25c2b8","Invoiced":"#e83a3a","Paid":"#35c759"};
+  var stageData = STAGES.map(function(stage){
+    var list = state.deals.filter(function(d){ return d.stage === stage; });
+    return {stage:stage, count:list.length, value:list.reduce(function(a,d){return a+(Number(d.value)||0);},0)};
+  });
+  var maxVal = Math.max.apply(null, stageData.map(function(s){return s.value;}).concat([1]));
+  $("stageBars").innerHTML = state.deals.length ? stageData.map(function(s){
+    return '<div class="stage-row"><div class="s-name">' + esc(s.stage) + '</div>' +
+      '<div class="bar"><i data-w="' + Math.round(s.value/maxVal*100) + '" style="background:' + STAGE_COLORS[s.stage] + '"></i></div>' +
+      '<div class="s-val" title="' + s.count + (s.count===1?" deal":" deals") + '">' + money(s.value) + "</div></div>";
+  }).join("") : '<div class="empty"><b>No deals yet</b>Add your first brand deal to see your pipeline take shape.<br><button class="btn primary" data-open="dealForm">+ Add your first deal</button></div>';
+  requestAnimationFrame(function(){
+    document.querySelectorAll("#stageBars .bar i").forEach(function(bar){
+      bar.style.width = bar.getAttribute("data-w") + "%";
+    });
+  });
+
+  var due = state.deals.filter(function(d){
+    if(d.stage === "Paid" || !d.date) return false;
+    var diff = dayDiff(d.date);
+    return diff >= 0 && diff <= 7;
+  }).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+  $("dueCountPill").textContent = due.length + (due.length === 1 ? " item" : " items");
+  var DUE_COLORS = ["#f5a623","#7c1fd6","#ef4f9a","#29a8e0","#35c759"];
+  $("dueList").innerHTML = due.length ? due.map(function(d, i){
+    var sub = d.dateLabel === "Follow-up"
+      ? (d.stage === "Negotiating" ? "Negotiation follow-up" : "Follow-up")
+      : ((d.deliverables || d.dateLabel || "") + " due");
+    return '<div class="due-item"><span class="due-dot" style="background:' + DUE_COLORS[i % DUE_COLORS.length] + '" aria-hidden="true"></span>' +
+      '<div class="d-main"><div class="d-title">' + esc(d.brand) + '</div>' +
+      '<div class="d-sub">' + esc(sub) + '</div></div>' +
+      '<span class="d-date">' + fmtShort(d.date) + "</span></div>";
+  }).join("") : '<div class="empty"><b>Nothing due this week</b>Deadlines in the next 7 days will appear here.</div>';
+
+  $("febMoneyTitle").textContent = monthLong + " money";
+  $("febMoneyRows").innerHTML =
+    '<div class="money-row"><span>Confirmed value</span><span>' + money(k.confirmedValue) + '</span></div>' +
+    '<div class="money-row"><span>Expenses</span><span>' + money(k.expensesMonth) + '</span></div>' +
+    '<div class="money-row"><span>Net (paid - expenses)</span><span>' + money(k.netMonth) + '</span></div>' +
+    '<div class="money-row"><span>Retainers</span><span>' + money(k.retainerTotal) + '/month</span></div>';
+
+  animateCounts($("kpiGrid"));
+}
+function nextRetainerDate(){
+  var dates = state.retainers.map(function(r){return r.next;}).filter(Boolean).sort();
+  return dates[0] || "";
+}
+</script>
+<script>
+"use strict";
+/* ---------- Render: pipeline ---------- */
+function dealCard(d){
+  var idx = STAGES.indexOf(d.stage);
+  var overdueNote = "";
+  if(d.date && d.stage !== "Paid" && dayDiff(d.date) < 0 && (d.dateLabel === "Invoice due" || d.dateLabel === "Due" || d.dateLabel === "Draft due")){
+    overdueNote = ' <span class="over">· ' + Math.abs(dayDiff(d.date)) + "d overdue</span>";
+  }
+  return '<article class="deal" draggable="true" data-deal="' + d.id + '">' +
+    '<div class="brand-name">' + esc(d.brand) + "</div>" +
+    (d.contact ? '<div class="contact">' + esc(d.contact) + "</div>" : "") +
+    '<div class="value">' + money(d.value) + "</div>" +
+    (d.deliverables ? '<div class="deliv">' + esc(d.deliverables) + "</div>" : "") +
+    (d.date ? '<div class="when"><span class="pill grey">' + esc(d.dateLabel) + "</span> " + fmtDate(d.date) + overdueNote + "</div>" : "") +
+    '<div class="deal-actions">' +
+      '<button class="icon-btn" data-move="-1" data-id="' + d.id + '" ' + (idx===0?"disabled":"") + ' aria-label="Move ' + esc(d.brand) + ' back a stage">← Back</button>' +
+      '<button class="icon-btn" data-move="1" data-id="' + d.id + '" ' + (idx===STAGES.length-1?"disabled":"") + ' aria-label="Move ' + esc(d.brand) + ' forward a stage">Next →</button>' +
+      '<button class="icon-btn" data-edit-deal="' + d.id + '">Edit</button>' +
+      '<button class="icon-btn del" data-delete-deal="' + d.id + '" aria-label="Delete ' + esc(d.brand) + '">✕</button>' +
+    "</div></article>";
+}
+function renderPipeline(){
+  var k = kpis();
+  $("pipelineSummary").textContent = k.openCount + " open deals · " + money(k.openValue) + " open pipeline";
+  $("board").innerHTML = STAGES.map(function(stage){
+    var list = state.deals.filter(function(d){ return d.stage === stage; });
+    var total = list.reduce(function(a,d){ return a + (Number(d.value)||0); }, 0);
+    return '<div class="column" data-stage="' + esc(stage) + '">' +
+      '<div class="col-head"><h3>' + esc(stage) + '</h3><span class="n">' + list.length + "</span></div>" +
+      '<div class="col-total">' + money(total) + "</div>" +
+      (list.length ? list.map(dealCard).join("") : '<div class="col-empty">No deals here yet</div>') +
+      "</div>";
+  }).join("");
+  wireDrag();
+}
+function wireDrag(){
+  var dragId = null;
+  document.querySelectorAll(".deal").forEach(function(card){
+    card.addEventListener("dragstart", function(e){
+      dragId = card.getAttribute("data-deal");
+      card.classList.add("dragging");
+      if(e.dataTransfer){ e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; }
+    });
+    card.addEventListener("dragend", function(){ card.classList.remove("dragging"); });
+  });
+  document.querySelectorAll(".column").forEach(function(col){
+    col.addEventListener("dragover", function(e){ e.preventDefault(); col.classList.add("dragover"); });
+    col.addEventListener("dragleave", function(){ col.classList.remove("dragover"); });
+    col.addEventListener("drop", function(e){
+      e.preventDefault(); col.classList.remove("dragover");
+      var id = dragId || (e.dataTransfer && e.dataTransfer.getData("text/plain"));
+      var deal = state.deals.find(function(d){ return d.id === id; });
+      if(deal && deal.stage !== col.getAttribute("data-stage")){
+        deal.stage = col.getAttribute("data-stage");
+        save(); renderAll();
+        toast(deal.brand + " moved to " + deal.stage);
+      }
+    });
+  });
+}
+
+/* ---------- Render: calendar ---------- */
+function renderCalendar(){
+  var items = state.calendar.slice().sort(function(a,b){ return (a.date||"9999") < (b.date||"9999") ? -1 : 1; });
+  $("calList").innerHTML = items.length ? items.map(function(item){
+    var dt = parseDate(item.date);
+    var diff = dayDiff(item.date);
+    var pillCls = diff !== null && diff < 0 ? "red" : (diff !== null && diff <= 3 ? "amber" : "soft");
+    return '<div class="cal-item">' +
+      (dt ? '<div class="date-badge"><b>' + dt.getDate() + "</b><span>" + MONTHS[dt.getMonth()] + "</span></div>" : "") +
+      '<div class="c-main"><div class="c-title">' + esc(item.title) + "</div>" +
+      '<div class="c-sub"><span>' + fmtDate(item.date) + '</span><span class="pill grey">' + esc(item.tag || "Deliverable") + "</span></div></div>" +
+      '<span class="pill ' + pillCls + '">' + esc(countdown(item.date)) + "</span>" +
+      '<button class="icon-btn del" style="flex:none;padding:7px 13px" data-delete-cal="' + item.id + '" aria-label="Delete calendar item">✕</button>' +
+      "</div>";
+  }).join("") : '<div class="empty"><b>Your calendar is clear</b>Add drafts, follow-ups and posting dates so nothing slips.<br><button class="btn primary" data-open="calForm">+ Add a calendar item</button></div>';
+}
+
+/* ---------- Render: invoices + retainers ---------- */
+function invoicePill(inv){
+  if(inv.status === "Paid") return '<span class="pill green">Paid</span>';
+  if(isOverdue(inv)) return '<span class="pill red">Overdue</span>';
+  return '<span class="pill amber">Sent</span>';
+}
+function renderInvoices(){
+  var k = kpis();
+  $("invoiceKpis").innerHTML =
+    kpiCard("pink","Unpaid invoices",k.unpaidTotal, k.unpaidCount + " awaiting payment", ICONS.invoice) +
+    kpiCard("cream","Overdue",k.overdueList.reduce(function(a,i){return a+(Number(i.amount)||0);},0),
+      k.overdueCount ? k.overdueCount + " invoice needs a follow-up" : "Nothing overdue", ICONS.invoice) +
+    kpiCard("mint","Paid in " + MONTHS[todayRef().getMonth()],k.paidMonth, k.paidMonthCount + " invoices paid", ICONS.cash) +
+    kpiCard("lilac","Retainers",k.retainerTotal, "per month, recurring", ICONS.retainer);
+  animateCounts($("invoiceKpis"));
+
+  var sorted = state.invoices.slice().sort(function(a,b){
+    var rank = function(i){ return isOverdue(i) ? 0 : (i.status !== "Paid" ? 1 : 2); };
+    return rank(a) - rank(b);
+  });
+  $("invoiceList").innerHTML = sorted.length ? sorted.map(function(inv){
+    var dateText = inv.status === "Paid"
+      ? "Paid " + fmtDate(inv.paidDate)
+      : "Due " + fmtDate(inv.due) + (isOverdue(inv) ? " · " + Math.abs(dayDiff(inv.due)) + "d overdue" : " · " + countdown(inv.due).toLowerCase());
+    return '<div class="row-item"><div><div class="r-title">' + esc(inv.brand) + ' <span style="color:var(--ink-soft);font-size:13px">' + esc(inv.number) + "</span></div>" +
+      '<div class="r-sub">' + esc(dateText) + "</div></div>" +
+      '<div class="r-amt">' + money(inv.amount) + "</div>" +
+      "<div>" + invoicePill(inv) + "</div>" +
+      '<div class="r-act" style="display:flex;gap:6px">' +
+        (inv.status !== "Paid" ? '<button class="btn small primary" data-mark-paid="' + inv.id + '">Mark paid</button>' : "") +
+        '<button class="icon-btn del" style="flex:none;padding:7px 13px" data-delete-invoice="' + inv.id + '" aria-label="Delete invoice">✕</button>' +
+      "</div></div>";
+  }).join("") : '<div class="empty"><b>No invoices yet</b>When you invoice a brand, track it here until it is paid.<br><button class="btn primary" data-open="invoiceForm">+ Add an invoice</button></div>';
+
+  $("retainerTotalPill").textContent = money(k.retainerTotal) + " / month";
+  $("retainerList").innerHTML = state.retainers.length ? state.retainers.map(function(r){
+    return '<div class="row-item"><div><div class="r-title">' + esc(r.brand) + "</div>" +
+      '<div class="r-sub">Monthly retainer · next invoice ' + fmtDate(r.next) + "</div></div>" +
+      '<div class="r-amt">' + money(r.amount) + '<span style="font-size:13px;color:var(--ink-soft)">/mo</span></div>' +
+      '<div><span class="pill green">Recurring</span></div>' +
+      '<div class="r-act"><button class="icon-btn del" style="flex:none;padding:7px 13px" data-delete-retainer="' + r.id + '" aria-label="Delete retainer">✕</button></div></div>';
+  }).join("") : '<div class="empty"><b>No retainers yet</b>Monthly brand retainers are the steadiest income in UGC — add yours here.</div>';
+}
+
+/* ---------- Render: money ---------- */
+function renderMoney(){
+  var k = kpis();
+  var monthShort = MONTHS[todayRef().getMonth()];
+  $("moneyKpis").innerHTML =
+    kpiCard("mint","Income in " + monthShort,k.paidMonth, "From paid invoices", ICONS.cash) +
+    kpiCard("sky","Expenses in " + monthShort,k.expensesMonth, monthLabel(), ICONS.expense) +
+    kpiCard("lilac","Net in " + monthShort,k.netMonth, "Income minus expenses", ICONS.net) +
+    kpiCard("cream","Paid all time",k.paidAllTime, "Every paid invoice", ICONS.check);
+  animateCounts($("moneyKpis"));
+
+  var income = state.invoices.filter(function(i){ return i.status === "Paid"; })
+    .sort(function(a,b){ return (a.paidDate||"") < (b.paidDate||"") ? 1 : -1; });
+  $("incomeList").innerHTML = income.length ? income.map(function(inv){
+    return '<div class="row-item"><div><div class="r-title">' + esc(inv.brand) + "</div>" +
+      '<div class="r-sub">' + esc(inv.number) + " · paid " + fmtDate(inv.paidDate) + "</div></div>" +
+      '<div class="r-amt" style="color:var(--green)">+' + money(inv.amount) + "</div><div></div><div></div></div>";
+  }).join("") : '<div class="empty"><b>No paid invoices yet</b>Income appears here when you mark an invoice paid.</div>';
+
+  var expenses = state.expenses.slice().sort(function(a,b){ return (a.date||"") < (b.date||"") ? 1 : -1; });
+  $("expenseList").innerHTML = expenses.length ? expenses.map(function(e){
+    return '<div class="row-item"><div><div class="r-title">' + esc(e.name) + "</div>" +
+      '<div class="r-sub">' + fmtDate(e.date) + "</div></div>" +
+      '<div class="r-amt">−' + money(e.amount) + "</div><div></div>" +
+      '<div class="r-act"><button class="icon-btn del" style="flex:none;padding:7px 13px" data-delete-expense="' + e.id + '" aria-label="Delete expense">✕</button></div></div>';
+  }).join("") : '<div class="empty"><b>No expenses recorded</b>Add props, software and travel so your net number is real.<br><button class="btn primary" data-open="expenseForm">+ Add an expense</button></div>';
+}
+
+function renderAll(){
+  renderHeader();
+  renderDashboard();
+  renderPipeline();
+  renderCalendar();
+  renderInvoices();
+  renderMoney();
+}
+
+/* ---------- Navigation ---------- */
+var VIEW_META = {
+  dashboard:["Dashboard","Your brand-deal business at a glance"],
+  pipeline:["Pipeline","Every deal, from first pitch to paid"],
+  calculator:["Rate Calculator","Quote usage, whitelisting and rush fees with confidence"],
+  calendar:["Calendar","Deliverables, follow-ups and pitch days"],
+  invoices:["Invoices","Get paid on time, every time"],
+  money:["Expenses","Income, expenses and your real net"],
+  settings:["Settings","Profile, backups and sample data"]
+};
+function showView(name){
+  document.body.setAttribute("data-view", name);
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("on"); });
+  $("view-" + name).classList.add("on");
+  document.querySelectorAll(".nav-btn").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-nav") === name);
+  });
+  $("viewTitle").textContent = VIEW_META[name][0];
+  $("viewSub").textContent = VIEW_META[name][1];
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(name === "dashboard") renderDashboard();
+  if(name === "invoices") renderInvoices();
+  if(name === "money") renderMoney();
+}
+document.querySelectorAll(".nav-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){ showView(btn.getAttribute("data-nav")); });
+});
+
+/* ---------- Global click delegation ---------- */
+document.addEventListener("click", function(e){
+  var navGo = e.target.closest("[data-nav-go]");
+  if(navGo){ showView(navGo.getAttribute("data-nav-go")); return; }
+  var opener = e.target.closest("[data-open]");
+  if(opener){
+    var formId = opener.getAttribute("data-open");
+    if(formId === "dealForm") resetDealForm();
+    if(formId === "calForm") $("calDate").value = todayISO();
+    if(formId === "expenseForm") $("expDate").value = todayISO();
+    if(formId === "invoiceForm") $("invDue").value = "";
+    if(formId === "retainerForm") $("retNext").value = "";
+    openModal(formId);
+    return;
+  }
+  if(e.target.closest("[data-close]")){ closeModal(); return; }
+  if(e.target === $("modalBack")){ closeModal(); return; }
+
+  var moveBtn = e.target.closest("[data-move]");
+  if(moveBtn && !moveBtn.disabled){
+    var deal = state.deals.find(function(d){ return d.id === moveBtn.getAttribute("data-id"); });
+    if(deal){
+      var idx = STAGES.indexOf(deal.stage) + Number(moveBtn.getAttribute("data-move"));
+      if(idx >= 0 && idx < STAGES.length){
+        deal.stage = STAGES[idx];
+        save(); renderAll();
+        toast(deal.brand + " moved to " + deal.stage + " · open pipeline " + money(kpis().openValue));
+      }
+    }
+    return;
+  }
+  var editBtn = e.target.closest("[data-edit-deal]");
+  if(editBtn){
+    var d = state.deals.find(function(x){ return x.id === editBtn.getAttribute("data-edit-deal"); });
+    if(d){
+      $("dealFormTitle").textContent = "Edit deal — " + d.brand;
+      $("dealId").value = d.id;
+      $("dealBrand").value = d.brand;
+      $("dealContact").value = d.contact || "";
+      $("dealStage").value = d.stage;
+      $("dealValue").value = d.value || "";
+      $("dealDeliverables").value = d.deliverables || "";
+      $("dealDateLabel").value = d.dateLabel || "Due";
+      $("dealDate").value = d.date || "";
+      openModal("dealForm");
+    }
+    return;
+  }
+  var delDeal = e.target.closest("[data-delete-deal]");
+  if(delDeal){
+    var dd = state.deals.find(function(x){ return x.id === delDeal.getAttribute("data-delete-deal"); });
+    if(dd) askConfirm("Delete this deal?", dd.brand + " (" + money(dd.value) + ") will be removed from your pipeline.", "Delete deal", function(){
+      state.deals = state.deals.filter(function(x){ return x.id !== dd.id; });
+      save(); renderAll(); toast(dd.brand + " deleted");
+    });
+    return;
+  }
+  var markPaid = e.target.closest("[data-mark-paid]");
+  if(markPaid){
+    var inv = state.invoices.find(function(x){ return x.id === markPaid.getAttribute("data-mark-paid"); });
+    if(inv){
+      inv.status = "Paid";
+      inv.paidDate = todayISO();
+      var match = state.deals.find(function(x){ return x.brand === inv.brand && x.stage === "Invoiced"; });
+      if(match){ match.stage = "Paid"; match.dateLabel = "Paid"; match.date = todayISO(); }
+      save(); renderAll();
+      toast(inv.brand + " " + money(inv.amount) + " marked paid");
+    }
+    return;
+  }
+  var delInv = e.target.closest("[data-delete-invoice]");
+  if(delInv){
+    var di = state.invoices.find(function(x){ return x.id === delInv.getAttribute("data-delete-invoice"); });
+    if(di) askConfirm("Delete this invoice?", di.number + " · " + di.brand + " · " + money(di.amount) + " will be removed.", "Delete invoice", function(){
+      state.invoices = state.invoices.filter(function(x){ return x.id !== di.id; });
+      save(); renderAll(); toast("Invoice deleted");
+    });
+    return;
+  }
+  var delCal = e.target.closest("[data-delete-cal]");
+  if(delCal){
+    state.calendar = state.calendar.filter(function(x){ return x.id !== delCal.getAttribute("data-delete-cal"); });
+    save(); renderAll(); toast("Calendar item removed");
+    return;
+  }
+  var delExp = e.target.closest("[data-delete-expense]");
+  if(delExp){
+    state.expenses = state.expenses.filter(function(x){ return x.id !== delExp.getAttribute("data-delete-expense"); });
+    save(); renderAll(); toast("Expense removed");
+    return;
+  }
+  var delRet = e.target.closest("[data-delete-retainer]");
+  if(delRet){
+    state.retainers = state.retainers.filter(function(x){ return x.id !== delRet.getAttribute("data-delete-retainer"); });
+    save(); renderAll(); toast("Retainer removed");
+    return;
+  }
+});
+$("confirmYes").addEventListener("click", function(){
+  closeModal();
+  if(confirmCallback){ var cb = confirmCallback; confirmCallback = null; cb(); }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeModal();
+});
+
+/* ---------- Forms ---------- */
+function resetDealForm(){
+  $("dealFormTitle").textContent = "Add a brand deal";
+  $("dealForm").reset();
+  $("dealId").value = "";
+  $("dealStage").value = "Pitched";
+  $("dealDateLabel").value = "Pitched";
+  $("dealDate").value = todayISO();
+}
+$("dealForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var id = $("dealId").value;
+  var data = {
+    brand: $("dealBrand").value.trim(),
+    contact: $("dealContact").value.trim(),
+    stage: $("dealStage").value,
+    value: Number($("dealValue").value) || 0,
+    deliverables: $("dealDeliverables").value.trim(),
+    dateLabel: $("dealDateLabel").value,
+    date: $("dealDate").value
+  };
+  if(!data.brand) return;
+  if(id){
+    var existing = state.deals.find(function(d){ return d.id === id; });
+    if(existing) Object.assign(existing, data);
+    toast(data.brand + " updated");
+  } else {
+    data.id = uid();
+    state.deals.push(data);
+    toast(data.brand + " added to " + data.stage);
+  }
+  save(); renderAll(); closeModal();
+});
+$("invoiceForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var brand = $("invBrand").value.trim();
+  if(!brand) return;
+  var nums = state.invoices.map(function(i){
+    var m = /(\d+)$/.exec(i.number || ""); return m ? Number(m[1]) : 0;
+  });
+  var next = (nums.length ? Math.max.apply(null, nums) : 0) + 1;
+  var status = $("invStatus").value;
+  state.invoices.push({
+    id: uid(), number: "INV-" + String(next).padStart(3,"0"), brand: brand,
+    amount: Number($("invAmount").value) || 0, status: status,
+    due: status === "Paid" ? "" : $("invDue").value,
+    paidDate: status === "Paid" ? todayISO() : ""
+  });
+  save(); renderAll(); closeModal();
+  toast("Invoice added for " + brand);
+  e.target.reset();
+});
+$("calForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var title = $("calTitle").value.trim();
+  if(!title) return;
+  state.calendar.push({id:uid(), title:title, date:$("calDate").value || todayISO(), tag:$("calTag").value});
+  save(); renderAll(); closeModal();
+  toast("Calendar item added");
+  e.target.reset();
+});
+$("expenseForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("expName").value.trim();
+  if(!name) return;
+  state.expenses.push({id:uid(), name:name, amount:Number($("expAmount").value)||0, date:$("expDate").value || todayISO()});
+  save(); renderAll(); closeModal();
+  toast("Expense added · net " + money(kpis().netMonth));
+  e.target.reset();
+});
+$("retainerForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var brand = $("retBrand").value.trim();
+  if(!brand) return;
+  state.retainers.push({id:uid(), brand:brand, amount:Number($("retAmount").value)||0, next:$("retNext").value});
+  save(); renderAll(); closeModal();
+  toast("Retainer added · " + money(kpis().retainerTotal) + "/month total");
+  e.target.reset();
+});
+
+/* ---------- Rate calculator ---------- */
+function updateCalc(){
+  var videos = Math.max(1, Number($("calcVideos").value) || 1);
+  var base = Math.max(0, Number($("calcBase").value) || 0);
+  var usagePct = Number($("calcUsage").value) || 0;
+  var usageLabel = $("calcUsage").selectedOptions[0].textContent.split(" — ")[0];
+  var baseTotal = videos * base;
+  var lines = [{label: videos + (videos===1?" video":" videos") + " × " + money(base), sub:"Base creation fee", amount: baseTotal}];
+  var pctTotal = 0;
+  if(usagePct > 0){ lines.push({label:"Paid usage — " + usageLabel.replace("Paid usage ","").replace(" paid usage",""), sub:"+" + Math.round(usagePct*100) + "% of base", amount: baseTotal*usagePct}); pctTotal += usagePct; }
+  if($("calcWhitelist").checked){ lines.push({label:"Whitelisting / Spark ads", sub:"+30% of base", amount: baseTotal*0.30}); pctTotal += 0.30; }
+  if($("calcExclusivity").checked){ lines.push({label:"Category exclusivity", sub:"+40% of base", amount: baseTotal*0.40}); pctTotal += 0.40; }
+  if($("calcRush").checked){ lines.push({label:"Rush delivery (48 hours)", sub:"+25% of base", amount: baseTotal*0.25}); pctTotal += 0.25; }
+  var rawTotal = 0;
+  if($("calcRaw").checked){ rawTotal = 75 * videos; lines.push({label:"Raw footage", sub:"$75 × " + videos + (videos===1?" video":" videos"), amount: rawTotal}); }
+  var total = Math.round((baseTotal * (1 + pctTotal) + rawTotal) * 100) / 100;
+
+  $("calcBreakdown").innerHTML = lines.map(function(l){
+    return '<div class="bd-row"><span>' + esc(l.label) + '<span class="bd-sub">' + esc(l.sub) + "</span></span><span>" + money(l.amount) + "</span></div>";
+  }).join("");
+  $("calcTotal").textContent = money(total);
+
+  var parts = [videos + (videos===1?" video":" videos")];
+  if(usagePct > 0) parts.push(usageLabel.toLowerCase());
+  if($("calcWhitelist").checked) parts.push("whitelisting");
+  if($("calcExclusivity").checked) parts.push("exclusivity");
+  if($("calcRaw").checked) parts.push("raw footage");
+  if($("calcRush").checked) parts.push("rush delivery");
+  $("rateQuoteText").textContent = parts.join(" · ");
+  $("rateQuoteTotal").textContent = money(total);
+}
+["calcVideos","calcBase","calcUsage","calcWhitelist","calcExclusivity","calcRaw","calcRush"].forEach(function(id){
+  $(id).addEventListener("input", updateCalc);
+  $(id).addEventListener("change", updateCalc);
+});
+$("printRateBtn").addEventListener("click", function(){
+  var clone = $("rateCard").cloneNode(true);
+  clone.removeAttribute("id");
+  clone.querySelectorAll(".no-print").forEach(function(n){ n.remove(); });
+  clone.querySelectorAll("[id]").forEach(function(n){ n.removeAttribute("id"); });
+  clone.style.boxShadow = "none"; clone.style.border = "0"; clone.style.padding = "0";
+  $("ratePreviewBody").innerHTML = "";
+  $("ratePreviewBody").appendChild(clone);
+  openModal("ratePreview");
+});
+
+/* ---------- Settings / data ---------- */
+$("saveCreatorBtn").addEventListener("click", function(){
+  state.creator = $("creatorNameInput").value.trim();
+  save(); renderAll();
+  toast("Creator name saved");
+});
+$("loadSampleBtn").addEventListener("click", function(){
+  askConfirm("Load sample data?", "Maya Lane's example deals will replace everything currently in the app.", "Load sample data", function(){
+    state = sampleState(); save(); renderAll(); showView("dashboard");
+    toast("Sample data loaded");
+  });
+});
+$("startFreshBtn").addEventListener("click", function(){
+  askConfirm("Start fresh?", "All deals, invoices, calendar items, expenses and retainers will be cleared so you can add your own. Export a backup first if you want to keep them.", "Start fresh", function(){
+    state = blankState(state.creator === "Maya Lane" ? "" : state.creator);
+    save(); renderAll(); showView("dashboard");
+    toast("Fresh start — add your first brand deal");
+  });
+});
+$("exportBtn").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "ugc-creator-crm-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  toast("Backup downloaded — keep it somewhere safe");
+});
+$("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var parsed = JSON.parse(reader.result);
+      if(!parsed || !Array.isArray(parsed.deals)) throw new Error("bad file");
+      askConfirm("Import this backup?", "It will replace everything currently in the app.", "Import backup", function(){
+        state = normalize(parsed);
+        save(); renderAll(); showView("dashboard");
+        toast("Backup imported");
+      });
+    }catch(err){
+      toast("That file does not look like a CRM backup");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- Init ---------- */
+$("dealStage").innerHTML = STAGES.map(function(s){ return "<option>" + esc(s) + "</option>"; }).join("");
+save();
+renderAll();
+updateCalc();
+</script>
+</body>
+</html>
