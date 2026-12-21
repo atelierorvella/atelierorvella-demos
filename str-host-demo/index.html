@@ -5,60 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rental Host Toolkit — Demo — Atelier Orvella</title>
 <style>
-:root{--navy:#14213d;--purple:#7c1fd6;--purple2:#9b4dff;--lav:#efe9fb;--ink:#232946;--muted:#5b6285;--line:#e2dcf5;--green:#1d9e57;--blue:#1f7ae0;--radius:18px}
+:root{--navy:#101d42;--purple:#7b1fe0;--purple2:#9b30ff;--lav:#efe9fb;--ink:#1c2650;--muted:#5b6285;--line:#e3def2;--green:#1d9e57;--blue:#1f7ae0;--radius:18px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:linear-gradient(160deg,#f3ecfd,#e9e2fb 55%,#f7eefb);color:var(--ink);min-height:100vh}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:linear-gradient(160deg,#f6e8f7,#ece2fb 55%,#f9eefb);color:var(--ink);min-height:100vh}
 button{font:inherit;cursor:pointer}
-input,select,textarea{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--purple2);border-color:var(--purple2)}
-label{font-size:13px;font-weight:700;color:var(--navy);display:block;margin-bottom:5px}
+label{font-size:13.5px;font-weight:800;color:var(--navy);display:block;margin-bottom:5px}
 .demo-banner{background:var(--navy);color:#fff;text-align:center;padding:10px 16px;font-weight:800;letter-spacing:.4px;font-size:14px}
 .demo-banner span{color:#d9b8ff}
-.layout{display:flex;gap:18px;max-width:1280px;margin:0 auto;padding:18px;align-items:flex-start}
-.sidebar{background:#fff;border-radius:22px;padding:22px 16px;width:218px;flex:0 0 218px;box-shadow:0 8px 28px rgba(20,33,61,.08);position:sticky;top:18px}
-.brand{text-align:center;margin-bottom:18px}
-.brand .house{font-size:52px;line-height:1}
-.brand h1{font-size:21px;color:var(--navy);margin-top:6px}
-.brand p{font-size:11px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase;margin-top:3px}
-.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;padding:11px 14px;border-radius:999px;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px}
+.layout{display:flex;gap:0;max-width:1780px;margin:0 auto;background:#fff;box-shadow:0 18px 60px rgba(80,40,140,.16);align-items:stretch;min-height:100vh}
+.sidebar{background:linear-gradient(180deg,#fdfcff,#f4efff);border-right:1.5px solid var(--line);padding:30px 26px 22px;width:322px;flex:0 0 322px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.brand{text-align:center;margin-bottom:26px}
+.brand .house-svg{width:188px;height:auto;filter:drop-shadow(0 10px 14px rgba(120,60,20,.22))}
+.brand h1{font-size:36px;font-weight:900;color:var(--navy);margin-top:8px;letter-spacing:-.5px}
+.nav-btn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:none;border:none;padding:15px 20px;border-radius:16px;font-weight:800;color:var(--navy);font-size:21px;margin-bottom:8px}
+.nav-btn svg{width:38px;height:38px;flex:0 0 38px;filter:drop-shadow(0 3px 4px rgba(20,33,61,.25))}
 .nav-btn:hover{background:var(--lav)}
-.nav-btn.active{background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 6px 16px rgba(124,31,214,.35)}
-.side-note{margin-top:16px;background:var(--lav);border-radius:14px;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
-main{flex:1;min-width:0}
-.hero{background:linear-gradient(100deg,#e4d7fd,#f3e4fd);border-radius:22px;padding:24px 28px;margin-bottom:16px;box-shadow:0 8px 28px rgba(20,33,61,.07);display:flex;justify-content:space-between;align-items:center;gap:16px}
-.hero h2{font-size:30px;color:var(--navy)}
-.hero p{color:var(--muted);margin-top:5px;font-size:15px}
-.hero .suit{font-size:58px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-.kpi{border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px 20px rgba(20,33,61,.07)}
-.kpi .icon{font-size:40px}
-.kpi .label{font-weight:700;color:var(--navy);margin-top:6px;font-size:15px}
-.kpi .value{font-size:32px;font-weight:900;color:var(--navy);margin-top:2px}
-.kpi .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-.kpi.green{background:#d9f2df}.kpi.yellow{background:#fff0bf}.kpi.blue{background:#d6ecff}.kpi.pink{background:#ffd9e8}
-.grid2{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
-.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(20,33,61,.07);margin-bottom:16px}
-.card h3{color:var(--navy);font-size:20px;margin-bottom:14px}
-.card h3 .hint{font-size:13px;color:var(--muted);font-weight:600}
-.prop-row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.nav-btn[data-view="properties"] svg{color:#2f8fe8}
+.nav-btn.active svg{color:#fff}
+.nav-btn{color:var(--navy)}
+.nav-btn.active{color:#fff;background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 8px 20px rgba(123,31,224,.38),inset 0 2px 3px rgba(255,255,255,.45)}
+.side-books{margin-top:auto;padding-top:18px;text-align:center}
+.side-books svg{width:224px;height:auto;filter:drop-shadow(0 10px 14px rgba(80,40,140,.20))}
+.side-note{margin-top:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.5;text-align:center}
+.side-note strong{color:var(--purple)}
+main{flex:1;min-width:0;padding:26px 30px 10px}
+.hero{background:linear-gradient(100deg,#e7dcfc,#f1e3fc 70%,#f6e7fb);border-radius:18px;padding:32px 42px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:162px}
+.hero h2{font-size:48px;font-weight:900;color:var(--navy);letter-spacing:-.8px;line-height:1.12}
+.hero p{color:#3d4670;margin-top:8px;font-size:21px;font-weight:600}
+.hero .suit-svg{width:196px;height:auto;flex:0 0 auto;filter:drop-shadow(0 12px 16px rgba(120,50,80,.25))}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.kpi{border-radius:20px;padding:20px 14px 24px;text-align:center;box-shadow:inset 0 2px 4px rgba(255,255,255,.8),0 6px 18px rgba(20,33,61,.06);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:318px}
+.kpi .icon{height:152px;display:flex;align-items:center;justify-content:center}
+.kpi .icon svg{height:152px;width:auto;filter:drop-shadow(0 10px 12px rgba(20,33,61,.20))}
+.kpi .label{font-weight:800;color:var(--navy);margin-top:8px;font-size:21px;line-height:1.2}
+.kpi .value{font-size:50px;font-weight:900;color:var(--navy);margin-top:4px;letter-spacing:-1px;line-height:1.1}
+.kpi .sub{font-size:14px;color:var(--muted);margin-top:4px;font-weight:700}
+.kpi.green{background:linear-gradient(165deg,#e2f7e4,#cdf0d2)}.kpi.yellow{background:linear-gradient(165deg,#fff6c9,#ffedb0)}.kpi.blue{background:linear-gradient(165deg,#dcf0ff,#c6e4ff)}.kpi.pink{background:linear-gradient(165deg,#ffe3ee,#ffd3e4)}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:26px 30px;box-shadow:0 6px 20px rgba(20,33,61,.05);margin-bottom:18px}
+.card h3{color:var(--navy);font-size:30px;font-weight:900;letter-spacing:-.5px;margin-bottom:16px}
+.card h3 .hint{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:0}
+.prop-row{display:flex;align-items:center;gap:18px;padding:20px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .prop-row:last-child{border-bottom:none}
-.prop-row .ph{font-size:34px}
+.prop-row .mini-house{width:74px;height:auto;flex:0 0 74px;filter:drop-shadow(0 5px 6px rgba(20,33,61,.20))}
 .prop-row .grow{flex:1;min-width:0}
-.prop-row .name{font-weight:800;color:var(--navy);font-size:16.5px}
-.prop-row .rate{color:var(--muted);font-size:13.5px}
-.bar{height:11px;background:#e9e6f5;border-radius:99px;margin-top:7px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px}
-.booked-pct{font-weight:900;font-size:16px;white-space:nowrap}
-.donut-wrap{text-align:center}
-.donut-wrap .cap{color:var(--muted);margin-top:8px;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px;padding:8px 8px;border-bottom:2px solid var(--line)}
-td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.prop-row .name{font-weight:900;color:var(--navy);font-size:23px;letter-spacing:-.3px}
+.prop-row .rate-line{display:flex;align-items:center;gap:16px;margin-top:5px}
+.prop-row .rate{color:#3d4670;font-size:18px;font-weight:600;white-space:nowrap}
+.bar{flex:1;height:15px;background:#eae7f4;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(20,33,61,.12)}
+.bar i{display:block;height:100%;border-radius:99px;box-shadow:inset 0 3px 4px rgba(255,255,255,.55)}
+.booked-pct{font-weight:900;font-size:20px;white-space:nowrap}
+.donut-wrap{text-align:center;position:relative}
+.donut-wrap h3{text-align:center}
+.donut-box{position:relative;width:262px;margin:2px auto 0}
+.donut-box .spark{position:absolute;color:var(--purple2);font-size:32px;font-weight:900}
+.donut-wrap .cap{color:#3d4670;margin-top:10px;font-size:18px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:last-child td{border-bottom:none}
-.money{font-weight:800;color:var(--navy);white-space:nowrap}
+.money{font-weight:900;color:var(--navy);white-space:nowrap}
 .pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800}
 .pill.done{background:#d9f2df;color:#146c3a}.pill.todo{background:#fff0bf;color:#8a6d00}
-.btn{background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;border:none;border-radius:999px;padding:11px 22px;font-weight:800;box-shadow:0 6px 16px rgba(124,31,214,.3)}
+.btn{background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;border:none;border-radius:999px;padding:11px 22px;font-weight:800;box-shadow:0 6px 16px rgba(123,31,224,.3),inset 0 2px 3px rgba(255,255,255,.4)}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple);box-shadow:none}
 .btn.small{padding:7px 16px;font-size:13.5px}
@@ -82,46 +93,167 @@ tr.is-done .job-prop{text-decoration:line-through}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 26px;line-height:1.6}
 .empty{color:var(--muted);padding:16px;text-align:center}
 #print-area{display:none}
-@media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;flex:none;position:static}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero h2{font-size:23px}.hero .suit{display:none}}
+@media(max-width:1100px){.sidebar{width:262px;flex-basis:262px}.hero h2{font-size:34px}.kpi .value{font-size:36px}.kpi{min-height:250px}.kpi .icon,.kpi .icon svg{height:104px}}
+@media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;flex:none;position:static;height:auto}.side-books{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero h2{font-size:26px}.hero .suit-svg{display:none}main{padding:18px}}
 @media print{body{background:#fff}.layout,footer,.demo-banner{display:none!important}#print-area{display:block;padding:24px;color:#14213d}#print-area h1{font-size:24px;margin-bottom:4px}#print-area h2{font-size:17px;margin:18px 0 8px}#print-area table{font-size:13px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#e05e14"/></linearGradient>
+<linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#f3e2cc"/></linearGradient>
+<linearGradient id="g-door-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa8a0"/><stop offset="1" stop-color="#0d6e6e"/></linearGradient>
+<linearGradient id="g-door-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35d465"/><stop offset="1" stop-color="#129a44"/></linearGradient>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2a81c"/></linearGradient>
+<linearGradient id="g-purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45cff"/><stop offset="1" stop-color="#7b1fe0"/></linearGradient>
+<linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4db2ff"/><stop offset="1" stop-color="#1663d9"/></linearGradient>
+<linearGradient id="g-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d8a"/><stop offset="1" stop-color="#f2664f"/></linearGradient>
+<linearGradient id="g-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd66e"/><stop offset="1" stop-color="#1d9e57"/></linearGradient>
+
+<symbol id="i-house-brand" viewBox="0 0 200 150">
+<ellipse cx="100" cy="136" rx="82" ry="12" fill="#f0d9bd"/><ellipse cx="100" cy="132" rx="82" ry="12" fill="#fbeed9"/>
+<path d="M48 128 V72 L100 34 L152 72 V128 Z" fill="url(#g-wall)"/>
+<path d="M34 78 L100 26 L166 78 L152 84 L100 42 L48 84 Z" fill="url(#g-roof)"/>
+<path d="M34 78 L100 26 L166 78 L158 82 L100 36 L42 82 Z" fill="#ffb066" opacity=".65"/>
+<rect x="132" y="38" width="15" height="26" rx="3" fill="#d96a35"/>
+<rect x="88" y="84" width="25" height="44" rx="4" fill="url(#g-door-teal)"/><circle cx="107" cy="107" r="3" fill="#ffd94d"/>
+<rect x="122" y="82" width="20" height="24" rx="3" fill="#fff" stroke="#c9a877" stroke-width="3"/><path d="M132 82v24M122 94h20" stroke="#c9a877" stroke-width="3"/>
+<rect x="58" y="82" width="18" height="22" rx="3" fill="#fff" stroke="#c9a877" stroke-width="3"/><path d="M67 82v22M58 93h18" stroke="#c9a877" stroke-width="3"/>
+<circle cx="100" cy="62" r="7" fill="#ffe9b8" stroke="#c9a877" stroke-width="3"/>
+<path d="M30 128h18l-3-16H33Z" fill="#d96a35"/><path d="M39 112c-8-2-11-12-7-19 6 3 8 9 7 19Zm0 0c0-10 5-16 12-18 1 8-4 15-12 18Z" fill="url(#g-leaf)"/>
+<path d="M152 128h18l-3-16h-12Z" fill="#d96a35"/><path d="M161 112c-8-2-11-12-7-19 6 3 8 9 7 19Zm0 0c0-10 5-16 12-18 1 8-4 15-12 18Z" fill="url(#g-leaf)"/>
+<ellipse cx="74" cy="52" rx="26" ry="7" fill="#fff" opacity=".35" transform="rotate(-24 74 52)"/>
+</symbol>
+
+<symbol id="i-house-kpi" viewBox="0 0 200 160">
+<ellipse cx="96" cy="146" rx="76" ry="11" fill="#bfe6c6"/>
+<path d="M42 140 V78 L98 38 L154 78 V140 Z" fill="url(#g-wall)"/>
+<path d="M24 84 L98 26 L172 84 L156 92 L98 46 L40 92 Z" fill="url(#g-roof)"/>
+<path d="M24 84 L98 26 L172 84 L162 89 L98 38 L34 89 Z" fill="#ffb066" opacity=".7"/>
+<rect x="140" y="42" width="16" height="28" rx="3" fill="#e8762c"/>
+<rect x="66" y="88" width="30" height="52" rx="5" fill="url(#g-door-green)"/><circle cx="89" cy="115" r="3.5" fill="#ffd94d"/>
+<path d="M148 140h26l-4-22h-18Z" fill="#e8762c"/><path d="M161 118c-11-2-15-15-10-25 8 4 11 12 10 25Zm0 0c0-13 7-21 16-24 1 11-6 20-16 24Zm-2-2c-4-9-13-13-21-11 3 8 11 12 21 11Z" fill="url(#g-leaf)"/>
+<ellipse cx="70" cy="54" rx="28" ry="7" fill="#fff" opacity=".4" transform="rotate(-26 70 54)"/>
+</symbol>
+
+<symbol id="i-mini-house" viewBox="0 0 120 100">
+<ellipse cx="60" cy="90" rx="50" ry="8" fill="#efe3d2"/>
+<path d="M26 86 V50 L60 26 L94 50 V86 Z" fill="url(#g-wall)"/>
+<path d="M14 54 L60 18 L106 54 L94 60 L60 34 L26 60 Z" fill="var(--roof,#e8762c)"/>
+<path d="M14 54 L60 18 L106 54 L99 57 L60 27 L21 57 Z" fill="#fff" opacity=".35"/>
+<rect x="52" y="58" width="17" height="28" rx="3" fill="url(#g-door-teal)"/><circle cx="65" cy="73" r="2.2" fill="#ffd94d"/>
+<rect x="76" y="54" width="13" height="16" rx="2" fill="#fff" stroke="#c9a877" stroke-width="2.5"/><path d="M82.5 54v16M76 62h13" stroke="#c9a877" stroke-width="2.5"/>
+</symbol>
+
+<symbol id="i-jar" viewBox="0 0 200 160">
+<ellipse cx="96" cy="146" rx="68" ry="10" fill="#f2dd9a"/>
+<path d="M52 34h84l8 18v78a16 16 0 0 1-16 16H60a16 16 0 0 1-16-16V52Z" fill="#dff3f7" opacity=".75"/>
+<path d="M52 34h84l8 18v78a16 16 0 0 1-16 16H60a16 16 0 0 1-16-16V52Z" fill="none" stroke="#9fc6cf" stroke-width="4"/>
+<rect x="48" y="20" width="92" height="17" rx="8" fill="#c8a06a"/><rect x="48" y="20" width="92" height="7" rx="3.5" fill="#e8c98f"/>
+<circle cx="72" cy="118" r="21" fill="url(#g-gold)" stroke="#d98a10" stroke-width="3"/>
+<circle cx="102" cy="126" r="19" fill="url(#g-gold)" stroke="#d98a10" stroke-width="3"/>
+<circle cx="86" cy="94" r="17" fill="url(#g-gold)" stroke="#d98a10" stroke-width="3"/>
+<path d="M112 78c14-12 30-10 38 2-12 10-28 9-38-2Zm-6 4c-2-15 7-27 20-30 3 14-6 26-20 30Z" fill="url(#g-leaf)"/>
+<circle cx="140" cy="112" r="30" fill="url(#g-gold)" stroke="#d98a10" stroke-width="4"/>
+<circle cx="140" cy="112" r="23" fill="none" stroke="#fff3c4" stroke-width="3"/>
+<text x="140" y="124" text-anchor="middle" font-size="34" font-weight="900" fill="#a85f00" font-family="Arial,sans-serif">$</text>
+<path d="M58 52v72" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".65"/>
+</symbol>
+
+<symbol id="i-cal-kpi" viewBox="0 0 200 160">
+<ellipse cx="100" cy="146" rx="70" ry="10" fill="#b9dcf7"/>
+<rect x="38" y="34" width="124" height="108" rx="16" fill="#fffdf6"/>
+<rect x="38" y="34" width="124" height="108" rx="16" fill="none" stroke="#d8cdb8" stroke-width="3"/>
+<path d="M38 50a16 16 0 0 1 16-16h92a16 16 0 0 1 16 16v22H38Z" fill="url(#g-blue)"/>
+<rect x="62" y="20" width="13" height="30" rx="6.5" fill="url(#g-blue)"/><rect x="125" y="20" width="13" height="30" rx="6.5" fill="url(#g-blue)"/>
+<ellipse cx="76" cy="47" rx="30" ry="6" fill="#fff" opacity=".45"/>
+<path d="M62 102l18 18 34-38" fill="none" stroke="#22b84f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M116 122l10 10 20-22" fill="none" stroke="#2f8fe8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<symbol id="i-chart" viewBox="0 0 200 160">
+<ellipse cx="100" cy="146" rx="72" ry="10" fill="#f6c3d8"/>
+<rect x="34" y="104" width="26" height="36" rx="6" fill="url(#g-purple)"/>
+<rect x="72" y="84" width="26" height="56" rx="6" fill="#a64dff"/>
+<rect x="110" y="66" width="26" height="74" rx="6" fill="url(#g-blue)"/>
+<rect x="148" y="46" width="26" height="94" rx="6" fill="#6a2fd9"/>
+<path d="M40 48h8v84h-8Z" fill="#fff" opacity=".35"/><path d="M116 58h8v74h-8Z" fill="#fff" opacity=".35"/>
+<path d="M36 84 L82 52 L112 66 L158 22" fill="none" stroke="#8b2fe8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 16h38v38l-14-14-12 4 6-12Z" fill="#8b2fe8"/>
+</symbol>
+
+<symbol id="i-suitcase" viewBox="0 0 252 170">
+<ellipse cx="104" cy="156" rx="86" ry="10" fill="#e3d2f2"/>
+<g stroke="#2fa8d8" stroke-width="7" fill="none" stroke-linecap="round"><path d="M204 58 C196 34 182 22 164 18"/><path d="M204 58 C204 32 214 16 230 8"/><path d="M204 58 C190 40 172 36 156 42"/><path d="M204 58 C216 42 228 38 240 42"/></g><path d="M204 58 C202 78 200 96 196 112" stroke="#b97a3f" stroke-width="7" fill="none" stroke-linecap="round"/>
+<rect x="66" y="14" width="62" height="30" rx="13" fill="none" stroke="#b97a3f" stroke-width="10"/>
+<rect x="34" y="40" width="132" height="112" rx="20" fill="url(#g-coral)"/>
+<rect x="66" y="40" width="26" height="112" fill="#fff3e2"/><rect x="118" y="40" width="26" height="112" fill="#fff3e2"/>
+<rect x="52" y="40" width="13" height="112" fill="#c98a4b"/><rect x="135" y="40" width="13" height="112" fill="#c98a4b"/>
+<rect x="48" y="86" width="21" height="24" rx="5" fill="url(#g-gold)" stroke="#b97a3f" stroke-width="3"/>
+<rect x="131" y="86" width="21" height="24" rx="5" fill="url(#g-gold)" stroke="#b97a3f" stroke-width="3"/>
+<ellipse cx="76" cy="58" rx="34" ry="8" fill="#fff" opacity=".5"/>
+<path d="M182 152h34l-4-26h-26Z" fill="#fff" stroke="#e0d4c2" stroke-width="3"/>
+<path d="M199 126c-13-3-18-18-12-30 9 5 13 15 12 30Zm0 0c0-15 8-25 19-28 1 13-7 24-19 28Zm-3-3c-5-11-16-16-25-13 4 10 14 15 25 13Z" fill="url(#g-leaf)"/>
+</symbol>
+
+<symbol id="i-books" viewBox="0 0 230 150">
+<ellipse cx="104" cy="138" rx="92" ry="10" fill="#e9ddf7"/>
+<path d="M18 30l-8-16M34 22l-2-18M196 26l8-15M182 18l2-17" stroke="#2f8fe8" stroke-width="6" stroke-linecap="round"/>
+<g transform="rotate(-3 104 118)"><rect x="26" y="102" width="156" height="34" rx="9" fill="url(#g-gold)"/><rect x="162" y="107" width="16" height="24" rx="4" fill="#fff8ea"/><ellipse cx="70" cy="110" rx="34" ry="5" fill="#fff" opacity=".55"/></g>
+<g transform="rotate(2 104 88)"><rect x="34" y="72" width="148" height="34" rx="9" fill="#12a5a0"/><rect x="162" y="77" width="16" height="24" rx="4" fill="#fff8ea"/><ellipse cx="76" cy="80" rx="32" ry="5" fill="#fff" opacity=".5"/></g>
+<g transform="rotate(-2 104 56)"><rect x="42" y="40" width="140" height="36" rx="9" fill="url(#g-purple)"/><rect x="162" y="45" width="16" height="26" rx="4" fill="#fff8ea"/><ellipse cx="84" cy="48" rx="32" ry="5" fill="#fff" opacity=".55"/></g>
+<path d="M192 136h30l-4-24h-22Z" fill="#fff" stroke="#e0d4c2" stroke-width="3"/>
+<path d="M207 112c-11-3-15-15-10-25 8 4 11 12 10 25Zm0 0c0-13 7-21 16-23 1 11-6 19-16 23Z" fill="url(#g-leaf)"/>
+</symbol>
+
+<symbol id="i-nav-home" viewBox="0 0 48 48"><path d="M6 24 L24 7 L42 24 L37 24 V41 H29 V31 H19 V41 H11 V24 Z" fill="currentColor"/><ellipse cx="18" cy="17" rx="8" ry="3" fill="#fff" opacity=".45" transform="rotate(-32 18 17)"/></symbol>
+<symbol id="i-nav-cal" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="33" rx="7" fill="#f5821f"/><rect x="6" y="10" width="36" height="11" rx="5.5" fill="#ff9a3d"/><rect x="13" y="5" width="6" height="12" rx="3" fill="#c85f0d"/><rect x="29" y="5" width="6" height="12" rx="3" fill="#c85f0d"/><g fill="#fff"><circle cx="15" cy="29" r="3"/><circle cx="24" cy="29" r="3"/><circle cx="33" cy="29" r="3"/><circle cx="15" cy="37" r="3"/><circle cx="24" cy="37" r="3"/></g><ellipse cx="18" cy="15" rx="9" ry="3" fill="#fff" opacity=".55"/></symbol>
+<symbol id="i-nav-spray" viewBox="0 0 48 48"><path d="M18 20h13l3 23a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4Z" fill="#12a5a0"/><rect x="21" y="13" width="8" height="8" rx="2" fill="#0d7d7d"/><path d="M21 13h18l-4 6H25Z" fill="#12a5a0"/><g fill="#38b6e8"><circle cx="42" cy="8" r="2.6"/><circle cx="37" cy="4" r="2"/><circle cx="45" cy="15" r="2"/></g><ellipse cx="22" cy="30" rx="4" ry="10" fill="#fff" opacity=".5"/></symbol>
+<symbol id="i-nav-tag" viewBox="0 0 48 48"><path d="M8 8h19l13 13-19 19L8 27Z" fill="#22b84f"/><circle cx="17" cy="17" r="4" fill="#eaffef"/><text x="25" y="36" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="Arial,sans-serif" transform="rotate(0 25 30)">$</text><ellipse cx="16" cy="12" rx="8" ry="3" fill="#fff" opacity=".5" transform="rotate(-30 16 12)"/></symbol>
+<symbol id="i-nav-gear" viewBox="0 0 48 48"><path d="M24 5l3.4 6.2 6.9-1.8 1 7 6.6 2.6-3 6.4 3 6.4-6.6 2.6-1 7-6.9-1.8L24 46l-3.4-6.2-6.9 1.8-1-7L6.1 31.8l3-6.4-3-6.4 6.6-2.6 1-7 6.9 1.8Z" fill="#9b30ff" transform="translate(0,-2) scale(.96)"/><circle cx="24" cy="23" r="8" fill="#e9d5ff"/><circle cx="24" cy="23" r="4.5" fill="#7b1fe0"/><ellipse cx="17" cy="11" rx="7" ry="3" fill="#fff" opacity=".5" transform="rotate(-30 17 11)"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 200 160"><ellipse cx="100" cy="146" rx="62" ry="10" fill="#b9dcf7"/><path d="M56 18h88v124l-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8Z" fill="#fffdf6" stroke="#d8cdb8" stroke-width="3"/><rect x="72" y="40" width="56" height="11" rx="5.5" fill="#2f8fe8"/><rect x="72" y="64" width="56" height="9" rx="4.5" fill="#c9d6ea"/><rect x="72" y="84" width="40" height="9" rx="4.5" fill="#c9d6ea"/><text x="100" y="128" text-anchor="middle" font-size="30" font-weight="900" fill="#1663d9" font-family="Arial,sans-serif">$</text></symbol>
+<symbol id="i-leaf-kpi" viewBox="0 0 200 160"><ellipse cx="100" cy="146" rx="66" ry="10" fill="#bfe6c6"/><path d="M100 140c0-46 4-78 16-108" stroke="#129a44" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M104 96C74 98 50 78 44 44c36-2 60 18 60 52Zm6-22c-2-34 20-58 54-62 2 36-20 60-54 62Z" fill="url(#g-leaf)"/><ellipse cx="72" cy="62" rx="18" ry="6" fill="#fff" opacity=".5" transform="rotate(-32 72 62)"/><circle cx="142" cy="112" r="27" fill="url(#g-gold)" stroke="#d98a10" stroke-width="4"/><text x="142" y="123" text-anchor="middle" font-size="30" font-weight="900" fill="#a85f00" font-family="Arial,sans-serif">$</text></symbol>
+</defs></svg>
 <div class="demo-banner">DEMO — sample records, <span>full version saves your data</span></div>
 <div class="layout">
   <aside class="sidebar">
-    <div class="brand"><div class="house">🏠</div><h1>Host Toolkit</h1><p>Atelier Orvella</p></div>
+    <div class="brand"><svg class="house-svg" viewBox="0 0 200 150" aria-hidden="true"><use href="#i-house-brand"/></svg><h1>Host Toolkit</h1></div>
     <nav id="nav">
-      <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
-      <button class="nav-btn" data-view="properties">🏡 Properties</button>
-      <button class="nav-btn" data-view="bookings">📅 Bookings</button>
-      <button class="nav-btn" data-view="cleaning">🧹 Cleaning</button>
-      <button class="nav-btn" data-view="income">💲 Income</button>
-      <button class="nav-btn" data-view="settings">⚙️ Settings</button>
+      <button class="nav-btn active" data-view="dashboard"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nav-home"/></svg>Dashboard</button>
+      <button class="nav-btn" data-view="properties"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nav-home"/></svg>Properties</button>
+      <button class="nav-btn" data-view="bookings"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nav-cal"/></svg>Bookings</button>
+      <button class="nav-btn" data-view="cleaning"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nav-spray"/></svg>Cleaning</button>
+      <button class="nav-btn" data-view="income"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nav-tag"/></svg>Income</button>
+      <button class="nav-btn" data-view="settings"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-nav-gear"/></svg>Settings</button>
     </nav>
+    <div class="side-books"><svg viewBox="0 0 230 150" aria-hidden="true"><use href="#i-books"/></svg></div>
     <div class="side-note" id="side-note"></div>
   </aside>
   <main>
     <section class="hero">
       <div><h2 id="hero-title"></h2><p id="hero-sub"></p></div>
-      <div class="suit">🧳</div>
+      <svg class="suit-svg" viewBox="0 0 252 170" aria-hidden="true"><use href="#i-suitcase"/></svg>
     </section>
 
     <section class="view active" id="view-dashboard">
       <div class="kpis">
-        <div class="kpi green"><div class="icon">🏠</div><div class="label">Properties</div><div class="value" id="kpi-properties">–</div><div class="sub">short-term rentals</div></div>
-        <div class="kpi yellow"><div class="icon">💰</div><div class="label">Revenue Feb</div><div class="value" id="kpi-revenue">–</div><div class="sub" id="kpi-revenue-sub"></div></div>
-        <div class="kpi blue"><div class="icon">📅</div><div class="label">Turnovers this week</div><div class="value" id="kpi-turnovers">–</div><div class="sub" id="kpi-turnovers-sub"></div></div>
-        <div class="kpi pink"><div class="icon">📈</div><div class="label">Occupancy</div><div class="value" id="kpi-occupancy">–</div><div class="sub" id="kpi-occupancy-sub"></div></div>
+        <div class="kpi green"><div class="icon"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#i-house-kpi"/></svg></div><div class="label">Properties</div><div class="value" id="kpi-properties">–</div></div>
+        <div class="kpi yellow"><div class="icon"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#i-jar"/></svg></div><div class="label">Revenue Feb</div><div class="value" id="kpi-revenue">–</div></div>
+        <div class="kpi blue"><div class="icon"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#i-cal-kpi"/></svg></div><div class="label">Turnovers this week</div><div class="value" id="kpi-turnovers">–</div></div>
+        <div class="kpi pink"><div class="icon"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#i-chart"/></svg></div><div class="label">Occupancy</div><div class="value" id="kpi-occupancy">–</div></div>
       </div>
       <div class="grid2">
-        <div class="card"><h3>Your properties <span class="hint">— click a property for detail</span></h3><div id="dash-properties"></div></div>
+        <div class="card"><h3>Your properties</h3><div id="dash-properties"></div></div>
         <div class="card donut-wrap"><h3>Occupancy</h3>
-          <svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Occupancy donut">
-            <circle cx="95" cy="95" r="78" fill="none" stroke="#e4d7fd" stroke-width="26"/>
-            <circle id="donut-arc" cx="95" cy="95" r="78" fill="none" stroke="#7c1fd6" stroke-width="26" stroke-linecap="round" transform="rotate(-90 95 95)"/>
-            <text id="donut-text" x="95" y="108" text-anchor="middle" font-size="40" font-weight="900" fill="#14213d">–</text>
+          <div class="donut-box">
+          <svg width="262" height="262" viewBox="0 0 248 248" role="img" aria-label="Occupancy donut">
+            <defs><linearGradient id="g-donut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45cff"/><stop offset="1" stop-color="#7b1fe0"/></linearGradient></defs>
+            <circle cx="124" cy="124" r="96" fill="none" stroke="#dcc6fb" stroke-width="40"/>
+            <circle id="donut-arc" cx="124" cy="124" r="96" fill="none" stroke="url(#g-donut)" stroke-width="40" stroke-linecap="butt" transform="rotate(-90 124 124)"/>
+            <text id="donut-text" x="124" y="141" text-anchor="middle" font-size="52" font-weight="900" fill="#101d42">–</text>
           </svg>
+          <span class="spark" style="right:-4px;top:34px">✦</span><span class="spark" style="right:6px;bottom:26px;font-size:20px">✦</span>
+          </div>
           <div class="cap" id="donut-cap">February booked</div>
         </div>
       </div>
@@ -184,9 +316,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 26px
 
     <section class="view" id="view-income">
       <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
-        <div class="kpi yellow"><div class="icon">💰</div><div class="label">Revenue Feb</div><div class="value" id="inc-revenue">–</div></div>
-        <div class="kpi blue"><div class="icon">🧾</div><div class="label">Expenses Feb</div><div class="value" id="inc-expenses">–</div></div>
-        <div class="kpi green"><div class="icon">🌿</div><div class="label">Profit Feb</div><div class="value" id="inc-profit">–</div><div class="sub" id="inc-margin"></div></div>
+        <div class="kpi yellow"><div class="icon"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#i-jar"/></svg></div><div class="label">Revenue Feb</div><div class="value" id="inc-revenue">–</div></div>
+        <div class="kpi blue"><div class="icon"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#i-receipt"/></svg></div><div class="label">Expenses Feb</div><div class="value" id="inc-expenses">–</div></div>
+        <div class="kpi green"><div class="icon"><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#i-leaf-kpi"/></svg></div><div class="label">Profit Feb</div><div class="value" id="inc-profit">–</div><div class="sub" id="inc-margin"></div></div>
       </div>
       <div class="card"><h3>Income &amp; profit by property</h3><div id="income-table"></div></div>
       <div class="card"><h3>Expenses — February 2027</h3><div id="expense-list"></div></div>
@@ -317,14 +449,16 @@ function fmtDate(d){ var dt=new Date(d+"T12:00:00"); return dt.toLocaleDateStrin
 function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*999); }
 function $(id){ return document.getElementById(id); }
 
+var ROOF_COLORS = {seaside:"#e8762c", loft:"#7a93b8", cabin:"#b06a2c"};
 function propRowHTML(p){
   var booked = bookedNights(p.id), pct = p.available>0 ? Math.round(booked/p.available*100) : 0;
-  return '<div class="prop-row" data-prop="'+esc(p.id)+'" role="button" tabindex="0">'
-    + '<div class="ph">'+esc(p.icon||"🏠")+'</div><div class="grow">'
+  var roof = ROOF_COLORS[p.id] || p.color || "#e8762c";
+  return '<div class="prop-row" data-prop="'+esc(p.id)+'" role="button" tabindex="0" title="'+esc(p.name)+' — '+booked+' of '+p.available+' nights booked · '+money(revenue(p.id))+' revenue">'
+    + '<svg class="mini-house" viewBox="0 0 120 100" style="--roof:'+esc(roof)+'" aria-hidden="true"><use href="#i-mini-house"/></svg><div class="grow">'
     + '<div class="name">'+esc(p.name)+'</div>'
-    + '<div class="rate">'+money(p.rate)+'/night · '+booked+' of '+p.available+' nights booked · '+money(revenue(p.id))+' revenue</div>'
-    + '<div class="bar"><i style="width:'+Math.min(pct,100)+'%;background:'+esc(p.color||"#7c1fd6")+'"></i></div></div>'
-    + '<div class="booked-pct" style="color:'+esc(p.color||"#7c1fd6")+'">'+pct+'% booked</div></div>';
+    + '<div class="rate-line"><span class="rate">'+money(p.rate)+'/night</span>'
+    + '<span class="bar"><i style="width:'+Math.min(pct,100)+'%;background:'+esc(p.color||"#7b1fe0")+'"></i></span>'
+    + '<span class="booked-pct" style="color:'+esc(p.color||"#7b1fe0")+'">'+pct+'% booked</span></div></div></div>';
 }
 function cleaningTableHTML(jobs, interactive){
   if(!jobs.length) return '<p class="empty">No cleaning jobs scheduled this week.</p>';
@@ -334,7 +468,7 @@ function cleaningTableHTML(jobs, interactive){
       + (interactive ? '<td><input type="checkbox" class="clean-done" data-id="'+esc(c.id)+'" '+(c.done?"checked":"")+' aria-label="Mark cleaning done"></td>' : '')
       + '<td><strong>'+fmtDate(c.date)+'</strong></td>'
       + '<td class="job-prop"><strong>'+esc(p?p.name:"—")+'</strong></td>'
-      + '<td>Out '+esc(c.checkout)+'</td><td>🧹 '+esc(c.clean)+'</td>'
+      + '<td>Out '+esc(c.checkout)+'</td><td>'+esc(c.clean)+'</td>'
       + '<td>'+esc(c.checkin)+'</td><td>'+esc(c.cleaner)+'</td>'
       + '<td><span class="pill '+(c.done?"done":"todo")+'">'+(c.done?"Done ✓":"To do")+'</span></td></tr>';
   }).join("");
@@ -345,22 +479,19 @@ function render(){
   var rev = revenue(null), occ = occupancyPct(), jobs = weekJobs();
   var doneCount = jobs.filter(function(c){return c.done;}).length;
   $("hero-title").textContent = (state.host||"Your name") + (state.business ? " · " + state.business : "");
-  $("hero-sub").textContent = "Sample records · Host dashboard · 15 Feb 2027";
+  $("hero-sub").textContent = (state.host==="Sofia Bennett" ? "Sample records · Host dashboard" : "Host dashboard · February 2027");
   $("side-note").innerHTML = DEMO
-    ? "🧪 <strong>Demo mode.</strong> Try everything — changes reset when you reload. The full version saves your data on your computer."
-    : "💾 Your data is saved automatically in this browser on this computer. Export a JSON backup from Settings.";
+    ? "<strong>Demo mode.</strong> Try everything — changes reset when you reload. The full version saves your data on your computer."
+    : "Fictional sample records<br><strong>start fresh</strong> in Settings when ready";
   $("kpi-properties").textContent = state.properties.length;
   $("kpi-revenue").textContent = money(rev);
-  $("kpi-revenue-sub").textContent = febBookings(null).length + " bookings in February";
   $("kpi-turnovers").textContent = jobs.length;
-  $("kpi-turnovers-sub").textContent = doneCount + " of " + jobs.length + " done · 15–21 Feb";
   $("kpi-occupancy").textContent = occ + "%";
-  $("kpi-occupancy-sub").textContent = bookedNights(null) + " of " + availableTotal() + " nights booked";
   $("dash-properties").innerHTML = state.properties.length ? state.properties.map(propRowHTML).join("") : '<p class="empty">No properties yet — add one in Properties, or load the sample in Settings.</p>';
-  var circ = 2*Math.PI*78;
+  var circ = 2*Math.PI*96;
   $("donut-arc").setAttribute("stroke-dasharray", (circ*Math.min(occ,100)/100) + " " + circ);
   $("donut-text").textContent = occ + "%";
-  $("donut-cap").textContent = "February booked · " + bookedNights(null) + " / " + availableTotal() + " nights";
+  $("donut-cap").textContent = "February booked · " + bookedNights(null) + "/" + availableTotal() + " nights";
   $("dash-cleaning").innerHTML = cleaningTableHTML(jobs, false);
 
   $("prop-list").innerHTML = state.properties.length ? state.properties.map(propRowHTML).join("") : '<p class="empty">No properties yet.</p>';
@@ -384,7 +515,7 @@ function renderPropDetail(){
   selectedProperty = p.id;
   var booked=bookedNights(p.id), rev=revenue(p.id), exp=expensesTotal(p.id);
   var pct = p.available>0 ? Math.round(booked/p.available*100) : 0;
-  $("prop-detail-title").textContent = (p.icon||"🏠") + " " + p.name;
+  $("prop-detail-title").textContent = p.name;
   var bks = febBookings(p.id).slice().sort(function(a,b){return a.checkin<b.checkin?-1:1;});
   $("prop-detail").innerHTML =
     '<div class="detail-grid">'
@@ -394,7 +525,7 @@ function renderPropDetail(){
     + '<div class="stat"><div class="v">'+bks.length+'</div><div class="l">stays in Feb</div></div>'
     + '<div class="stat"><div class="v">'+money(rev)+'</div><div class="l">revenue Feb</div></div>'
     + '<div class="stat"><div class="v">'+money(rev-exp)+'</div><div class="l">profit Feb (after '+money(exp)+' expenses)</div></div></div>'
-    + (p.note ? '<p style="color:var(--muted);margin-bottom:10px">📌 '+esc(p.note)+'</p>' : '')
+    + (p.note ? '<p style="color:var(--muted);margin-bottom:10px">'+esc(p.note)+'</p>' : '')
     + (bks.length ? '<table><thead><tr><th>Guest</th><th>Check-in</th><th>Check-out</th><th>Nights</th><th>Payout</th></tr></thead><tbody>'
         + bks.map(function(b){ return '<tr><td><strong>'+esc(b.guest)+'</strong></td><td>'+fmtDate(b.checkin)+'</td><td>'+fmtDate(b.checkout)+'</td><td>'+nights(b)+'</td><td class="money">'+money(b.payout)+'</td></tr>'; }).join("")
         + '</tbody></table>' : '<p class="empty">No February bookings yet.</p>');
@@ -432,7 +563,7 @@ function renderIncome(){
   $("income-table").innerHTML = state.properties.length
     ? '<table><thead><tr><th>Property</th><th>Revenue</th><th>Expenses</th><th>Profit</th><th>Occupancy</th></tr></thead><tbody>'
       + state.properties.map(function(p){ var r=revenue(p.id), e=expensesTotal(p.id), b=bookedNights(p.id);
-          return '<tr><td><strong>'+esc(p.icon||"🏠")+' '+esc(p.name)+'</strong></td><td class="money">'+money(r)+'</td><td>'+money(e)+'</td><td class="money">'+money(r-e)+'</td><td>'+(p.available>0?Math.round(b/p.available*100):0)+'% ('+b+'/'+p.available+' nights)</td></tr>'; }).join("")
+          return '<tr><td><strong>'+esc(p.name)+'</strong></td><td class="money">'+money(r)+'</td><td>'+money(e)+'</td><td class="money">'+money(r-e)+'</td><td>'+(p.available>0?Math.round(b/p.available*100):0)+'% ('+b+'/'+p.available+' nights)</td></tr>'; }).join("")
       + '<tr><td><strong>Total</strong></td><td class="money">'+money(rev)+'</td><td><strong>'+money(exp)+'</strong></td><td class="money">'+money(profit)+'</td><td><strong>'+occupancyPct()+'%</strong></td></tr>'
       + '</tbody></table>'
     : '<p class="empty">No properties yet.</p>';

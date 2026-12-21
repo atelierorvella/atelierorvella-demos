@@ -2,41 +2,63 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Real Estate Agent CRM — Rachel Nguyen · Harbor Realty</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3eefc;color:#14213d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fbf9ff;color:#14213d}
 a{color:#7c1fd6}button,input,select,textarea{font:inherit}
 #demoBanner{display:none;background:linear-gradient(90deg,#7c1fd6,#e75480);color:#fff;text-align:center;font-weight:800;padding:10px;letter-spacing:.02em}
 .app{display:flex;min-height:100vh}
 /* Sidebar */
-aside{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#14213d 0%,#1d2c52 55%,#3b1470 130%);color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh}
-.logo{display:flex;gap:12px;align-items:center;margin-bottom:8px}
-.house{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#b388ff,#7c1fd6 45%,#e75480);display:grid;place-items:center;font-size:30px;box-shadow:inset 0 2px 6px #ffffffaa,inset 0 -6px 12px #00000033,0 10px 22px #0006}
-.logo b{font-size:22px;display:block}.logo span{opacity:.75;font-size:12px}
-nav{margin-top:26px;display:grid;gap:6px}
-nav button{background:transparent;border:0;color:#dbe4ff;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:700;transition:.2s}
-nav button:hover{background:#ffffff1c;transform:translateX(3px)}nav button.on{background:linear-gradient(90deg,#7c1fd6,#9b4dff);color:#fff;box-shadow:0 8px 18px #0005}
-.sidefoot{margin-top:28px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:14px;font-size:13px;line-height:1.5}
-main{flex:1;padding:26px 30px 50px;max-width:1280px;margin:0 auto;width:100%}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-h1{margin:0;font-size:30px}h2{margin:0 0 14px;font-size:20px}h3{margin:0 0 8px}
-.sub{color:#5a6480;margin-top:4px}.pill{background:#fff;border:1px solid #e2d8ff;padding:9px 14px;border-radius:999px;font-weight:800;box-shadow:0 4px 14px #7c1fd61a}
+aside{width:272px;flex:0 0 272px;background:linear-gradient(180deg,#ffffff,#f6f0ff);color:#14213d;padding:26px 20px;position:sticky;top:0;height:100vh;border-right:1px solid #e7defc;display:flex;flex-direction:column}
+.logo{text-align:center;margin-bottom:6px}
+.logo .house{width:92px;height:80px;margin:0 auto;filter:drop-shadow(0 10px 14px #7c1fd633)}
+.logo b{font-size:27px;display:block;margin-top:2px;color:#14213d}
+nav{margin-top:24px;display:grid;gap:7px}
+nav button{display:flex;align-items:center;gap:13px;background:transparent;border:0;color:#14213d;text-align:left;padding:12px 16px;border-radius:14px;cursor:pointer;font-weight:600;font-size:18px;transition:.2s}
+nav button svg{width:27px;height:27px;flex:0 0 27px;filter:drop-shadow(0 3px 4px #14213d33)}
+nav button:hover{background:#efe7ff;transform:translateX(3px)}
+nav button.on{background:linear-gradient(90deg,#8b1fe0,#a855f7);color:#fff;box-shadow:0 10px 20px #7c1fd655;font-weight:800}
+nav button.on svg{filter:brightness(0) invert(1) drop-shadow(0 2px 3px #0004)}
+.sidebooks{flex:0 0 auto;margin-top:auto;text-align:center;padding-top:18px}
+.sidebooks svg{width:168px;height:97px;filter:drop-shadow(0 10px 14px #14213d26)}
+main{flex:1;padding:24px 28px 50px;max-width:1400px;margin:0 auto;width:100%}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(100deg,#e3d7ff 0%,#efe4ff 55%,#f7ecff 100%);border-radius:18px;padding:24px 30px;box-shadow:inset 0 2px 0 #ffffffcc,0 10px 26px #7c1fd61f}
+header .decor{flex:0 0 auto}
+h1{margin:0;font-size:36px;color:#14213d;letter-spacing:-.01em}h2{margin:0 0 14px;font-size:21px}h3{margin:0 0 8px}
+.sub{color:#2c3a5e;margin-top:5px;font-size:17px}
 .view{display:none;animation:fade .45s ease}.view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
-.kpi{border-radius:20px;padding:18px;box-shadow:0 12px 26px #14213d1c;animation:pop .5s ease both}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:20px 0}
+.kpi{border-radius:18px;padding:16px 14px 18px;text-align:center;box-shadow:inset 0 2px 0 #ffffffb3,0 12px 26px #14213d1c;animation:pop .5s ease both}
 .kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.18s}
-.kpi .ic{font-size:24px}.kpi .v{font-size:30px;font-weight:900;margin:6px 0 2px}.kpi .l{font-weight:700;opacity:.75;font-size:13px}
-.green{background:linear-gradient(145deg,#d9f7e3,#a8e6bf)}.yellow{background:linear-gradient(145deg,#fff3c4,#ffe08a)}
-.blue{background:linear-gradient(145deg,#d6ecff,#a9d3ff)}.pink{background:linear-gradient(145deg,#ffe0ec,#ffb3cd)}
-.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 28px #14213d14;margin-bottom:16px}
+.kpi .ic{height:96px;display:grid;place-items:center}.kpi .ic svg{height:96px;width:118px;filter:drop-shadow(0 10px 12px #14213d2e)}
+.kpi .l{font-weight:600;font-size:16.5px;color:#14213d;margin-top:2px}
+.kpi .v{font-size:38px;font-weight:900;margin:1px 0 0;color:#14213d;letter-spacing:-.01em}
+.green{background:linear-gradient(160deg,#d8f6df,#b9edc6)}.yellow{background:linear-gradient(160deg,#fff6c9,#ffecab)}
+.blue{background:linear-gradient(160deg,#d8efff,#b7ddff)}.pink{background:linear-gradient(160deg,#ffe3ee,#ffc9dd)}
+.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:18px}.card{background:#fff;border:1px solid #e7defc;border-radius:18px;padding:20px 24px;box-shadow:0 10px 28px #14213d10;margin-bottom:16px}
+.card h2.dash{font-size:27px;margin-bottom:8px}
+.lrow{display:flex;align-items:center;gap:16px;padding:13px 2px;border-bottom:1px solid #f0eafd}
+.lrow:last-child{border-bottom:0}
+.lrow svg{width:50px;height:44px;flex:0 0 50px;filter:drop-shadow(0 5px 6px #14213d26)}
+.lrow .addr{font-size:19px;font-weight:800;color:#14213d}
+.lrow .price{color:#3d4a6b;font-size:16px;margin-top:1px}
+.lrow .meta{margin-left:auto;text-align:right}
+.lrow .days{color:#3d4a6b;font-size:15.5px;margin-bottom:5px}
+.closings{text-align:center}
+.closings h2{font-size:27px;margin-bottom:4px}
+.donutbox{position:relative;width:196px;height:196px;margin:6px auto 2px}
+.donutbox .donut{width:196px;height:196px}
+.donutbox .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:47px;font-weight:900;color:#14213d}
+.closings .ofgoal{font-size:16.5px;color:#2c3a5e}
+.closings .goaldetail{font-size:13.5px;color:#6b7390;margin-top:3px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee7ff;font-size:14px}th{color:#6b7390;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.Active{background:#d9f7e3}.New{background:#d6ecff}.Pending{background:#fff3c4}.Closed{background:#ffe0ec}
+.Active{background:#22b45e;color:#fff}.New{background:#1e9bf0;color:#fff}.Pending{background:#ffe08a;color:#14213d}.Closed{background:#ffb3cd;color:#7a1030}
+.lrow .badge{padding:4px 16px;font-size:14px;border-radius:9px}
 .btn{background:linear-gradient(90deg,#7c1fd6,#9b4dff);color:#fff;border:0;padding:10px 16px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #7c1fd633;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn.ghost{background:#fff;color:#14213d;border:1px solid #ddd2ff;box-shadow:none}.btn.small{padding:6px 10px;font-size:13px}.btn.danger{background:#ffe0ec;color:#a4133c;box-shadow:none}
 form.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}input,select,textarea{padding:10px 12px;border:1px solid #ddd2ff;border-radius:10px;background:#fbfaff}
-.donutwrap{display:flex;align-items:center;gap:18px}.donut{transform:rotate(-90deg)}.donut .bgc{stroke:#eee7ff}.donut .fgc{stroke:url(#grad);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
-.bigpct{font-size:38px;font-weight:900;color:#7c1fd6}
+.donut{transform:rotate(-52deg)}.donut .bgc{stroke:#e9defc}.donut .fgc{stroke:url(#grad);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
 .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.col{background:#f7f3ff;border-radius:16px;padding:12px;min-height:180px}
 .col h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5a3d99}
 .buyer{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 6px 16px #14213d12;font-size:13px;line-height:1.5;animation:pop .4s ease}
@@ -46,46 +68,122 @@ form.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}input,select,tex
 .bar{height:14px;background:#eee7ff;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c1fd6,#e75480);border-radius:999px;transition:width 1s ease}
 .toast{position:fixed;bottom:22px;right:22px;background:#14213d;color:#fff;padding:13px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 14px 30px #0005;z-index:9}
 .toast.show{opacity:1;transform:translateY(-4px)}
-@media(max-width:900px){aside{width:76px;flex-basis:76px;padding:16px 10px}.logo div:last-child,.sidefoot,nav button span{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid,.calc{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}main{padding:18px}}
+@media(max-width:900px){aside{width:76px;flex-basis:76px;padding:16px 10px}.logo b,.sidebooks,nav button span,header .decor{display:none}.logo .house{width:48px;height:42px}.kpis{grid-template-columns:repeat(2,1fr)}.grid,.calc{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}main{padding:18px}}
 @media print{aside,#demoBanner,.no-print{display:none!important}main{padding:0}.view{display:none!important}#view-dashboard{display:block!important}body{background:#fff}}
 </style></head><body>
 <div id="demoBanner">DEMO — sample records, full version saves your data</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gRoofP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c1fd6"/></linearGradient>
+<linearGradient id="gRoofO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb25e"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+<linearGradient id="gRoofB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec2ff"/><stop offset="1" stop-color="#1478d4"/></linearGradient>
+<linearGradient id="gRoofR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d6b"/><stop offset="1" stop-color="#e0521f"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f3e2cb"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".55" stop-color="#ffc61a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#d9c8a8" stop-opacity=".45"/></linearGradient>
+<linearGradient id="gCal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec2ff"/><stop offset="1" stop-color="#1478d4"/></linearGradient>
+<symbol id="i-house-key" viewBox="0 0 100 88">
+<rect x="66" y="10" width="11" height="20" rx="3" fill="url(#gRoofP)"/>
+<path d="M50 4 L96 44 L84 44 L84 82 Q84 86 80 86 L20 86 Q16 86 16 82 L16 44 L4 44 Z" fill="url(#gWall)"/>
+<path d="M50 2 L98 44 L86 46 L50 15 L14 46 L2 44 Z" fill="url(#gRoofP)"/>
+<ellipse cx="38" cy="20" rx="16" ry="5" fill="#fff" opacity=".45" transform="rotate(-24 38 20)"/>
+<circle cx="50" cy="52" r="9" fill="#b8860b"/><circle cx="50" cy="52" r="9" fill="url(#gGold)"/>
+<path d="M45 57 L55 57 L58 76 L42 76 Z" fill="url(#gGold)"/>
+<circle cx="47" cy="49" r="3" fill="#fff8dc"/></symbol>
+<symbol id="i-house-o" viewBox="0 0 100 88">
+<path d="M50 8 L92 46 L80 46 L80 82 Q80 86 76 86 L24 86 Q20 86 20 82 L20 46 L8 46 Z" fill="url(#gWall)"/>
+<path d="M50 4 L96 46 L84 48 L50 17 L16 48 L4 46 Z" fill="url(#gRoofO)"/>
+<ellipse cx="38" cy="22" rx="15" ry="5" fill="#fff" opacity=".5" transform="rotate(-24 38 22)"/>
+<rect x="42" y="56" width="17" height="30" rx="3" fill="#22b45e"/><circle cx="55" cy="71" r="2.2" fill="#ffe98a"/>
+<rect x="66" y="56" width="11" height="11" rx="2" fill="#bfe3ff" stroke="#8a6a45" stroke-width="2"/>
+<circle cx="86" cy="72" r="8" fill="#34c759"/><path d="M80 86 L92 86 L90 76 L82 76 Z" fill="#e07b39"/></symbol>
+<symbol id="i-house-b" viewBox="0 0 100 88">
+<path d="M50 8 L92 46 L80 46 L80 82 Q80 86 76 86 L24 86 Q20 86 20 82 L20 46 L8 46 Z" fill="url(#gWall)"/>
+<path d="M50 4 L96 46 L84 48 L50 17 L16 48 L4 46 Z" fill="url(#gRoofB)"/>
+<ellipse cx="38" cy="22" rx="15" ry="5" fill="#fff" opacity=".5" transform="rotate(-24 38 22)"/>
+<rect x="42" y="56" width="17" height="30" rx="3" fill="#14213d"/><circle cx="55" cy="71" r="2.2" fill="#ffe98a"/>
+<rect x="66" y="56" width="11" height="11" rx="2" fill="#ffe9a8" stroke="#8a6a45" stroke-width="2"/></symbol>
+<symbol id="i-house-r" viewBox="0 0 100 88">
+<path d="M50 8 L92 46 L80 46 L80 82 Q80 86 76 86 L24 86 Q20 86 20 82 L20 46 L8 46 Z" fill="url(#gWall)"/>
+<path d="M50 4 L96 46 L84 48 L50 17 L16 48 L4 46 Z" fill="url(#gRoofR)"/>
+<ellipse cx="38" cy="22" rx="15" ry="5" fill="#fff" opacity=".5" transform="rotate(-24 38 22)"/>
+<rect x="42" y="56" width="17" height="30" rx="3" fill="#7a3b1e"/><circle cx="55" cy="71" r="2.2" fill="#ffe98a"/>
+<rect x="66" y="56" width="11" height="11" rx="2" fill="#bfe3ff" stroke="#8a6a45" stroke-width="2"/></symbol>
+<symbol id="i-jar" viewBox="0 0 100 92">
+<ellipse cx="50" cy="88" rx="30" ry="4" fill="#14213d" opacity=".14"/>
+<path d="M22 22 Q22 12 36 11 L64 11 Q78 12 78 22 L80 74 Q80 86 66 86 L34 86 Q20 86 20 74 Z" fill="url(#gGlass)"/>
+<path d="M22 22 Q22 12 36 11 L64 11 Q78 12 78 22 L80 74 Q80 86 66 86 L34 86 Q20 86 20 74 Z" fill="none" stroke="#d8c9a8" stroke-width="2.5"/>
+<ellipse cx="50" cy="12" rx="21" ry="4.5" fill="#e8dcc0" stroke="#c9b586" stroke-width="2"/>
+<circle cx="36" cy="70" r="14" fill="url(#gGold)" stroke="#d97706" stroke-width="2"/>
+<circle cx="58" cy="75" r="13" fill="url(#gGold)" stroke="#d97706" stroke-width="2"/>
+<circle cx="50" cy="56" r="12" fill="url(#gGold)" stroke="#d97706" stroke-width="2"/>
+<circle cx="68" cy="58" r="19" fill="url(#gGold)" stroke="#d97706" stroke-width="2.5"/>
+<text x="68" y="66" font-size="21" font-weight="900" fill="#92400e" text-anchor="middle" font-family="Arial">$</text>
+<text x="50" y="62" font-size="14" font-weight="900" fill="#92400e" text-anchor="middle" font-family="Arial">$</text>
+<path d="M34 24 Q32 50 34 74" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".65"/>
+<path d="M58 30 q10-10 18-8 q-2 10-12 12 q-6 1-6-4Z" fill="#34c759"/><path d="M52 34 q2-12 12-16 q3 10-5 16 q-6 4-7 0Z" fill="#22b45e"/></symbol>
+<symbol id="i-cal" viewBox="0 0 100 92">
+<ellipse cx="50" cy="88" rx="32" ry="4" fill="#14213d" opacity=".14"/>
+<rect x="14" y="16" width="72" height="68" rx="10" fill="#ffffff"/>
+<rect x="14" y="16" width="72" height="68" rx="10" fill="none" stroke="#c9d9ee" stroke-width="2"/>
+<path d="M14 26 Q14 16 24 16 L76 16 Q86 16 86 26 L86 38 L14 38 Z" fill="url(#gCal)"/>
+<ellipse cx="36" cy="24" rx="16" ry="4" fill="#fff" opacity=".55"/>
+<rect x="28" y="7" width="8" height="20" rx="4" fill="#0f5fa8"/><rect x="64" y="7" width="8" height="20" rx="4" fill="#0f5fa8"/>
+<path d="M30 60 L44 72 L72 44" fill="none" stroke="#22b45e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 74 L64 79 L76 66" fill="none" stroke="#1e9bf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-nav-home" viewBox="0 0 24 24"><path d="M12 3 L22 12 L19 12 L19 21 L14.5 21 L14.5 15 L9.5 15 L9.5 21 L5 21 L5 12 L2 12 Z" fill="#1e9bf0"/></symbol>
+<symbol id="i-nav-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="#1e9bf0"/><path d="M1.5 21 Q1.5 14 9 14 Q16.5 14 16.5 21 Z" fill="#1e9bf0"/><circle cx="17.5" cy="9" r="3.2" fill="#5ec2ff"/><path d="M16 14.6 Q22.5 14.8 22.5 21 L17.8 21 Q17.8 17 16 14.6Z" fill="#5ec2ff"/></symbol>
+<symbol id="i-nav-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff" stroke="#f97316" stroke-width="1.6"/><path d="M3 8 Q3 5 6 5 L18 5 Q21 5 21 8 L21 10.5 L3 10.5 Z" fill="#f97316"/><rect x="7" y="2.5" width="2.6" height="5" rx="1.3" fill="#c2410c"/><rect x="14.4" y="2.5" width="2.6" height="5" rx="1.3" fill="#c2410c"/><circle cx="8" cy="14.5" r="1.5" fill="#f97316"/><circle cx="12" cy="14.5" r="1.5" fill="#fbbf24"/><circle cx="16" cy="14.5" r="1.5" fill="#f97316"/><circle cx="8" cy="18" r="1.5" fill="#fbbf24"/><circle cx="12" cy="18" r="1.5" fill="#f97316"/></symbol>
+<symbol id="i-nav-tag" viewBox="0 0 24 24"><path d="M3 3 L12 3 L21 12 L12 21 L3 12 Z" fill="#22b45e"/><circle cx="7.5" cy="7.5" r="2" fill="#d8f6df"/><text x="12.5" y="16.5" font-size="10" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial">$</text></symbol>
+<symbol id="i-nav-gear" viewBox="0 0 24 24"><path d="M12 2.5 L14 2.5 L15 6.2 L18.4 4.8 L20 6.4 L18.6 9.8 L22 10.8 L22 13.2 L18.6 14.2 L20 17.6 L18.4 19.2 L15 17.8 L14 21.5 L10 21.5 L9 17.8 L5.6 19.2 L4 17.6 L5.4 14.2 L2 13.2 L2 10.8 L5.4 9.8 L4 6.4 L5.6 4.8 L9 6.2 L10 2.5 Z" fill="#9333ea"/><circle cx="12" cy="12" r="3.6" fill="#f3e8ff"/></symbol>
+</defs></svg>
 <div class="app">
 <aside>
-  <div class="logo"><div class="house">🏠</div><div><b>Agent CRM</b><span>Harbor Realty</span></div></div>
+  <div class="logo"><svg class="house"><use href="#i-house-key"/></svg><b>Agent CRM</b></div>
   <nav id="nav">
-    <button data-v="dashboard" class="on">▦ <span>Dashboard</span></button>
-    <button data-v="listings">🏡 <span>Listings</span></button>
-    <button data-v="buyers">👥 <span>Buyers</span></button>
-    <button data-v="showings">📅 <span>Showings</span></button>
-    <button data-v="commission">💰 <span>Commission</span></button>
-    <button data-v="settings">⚙️ <span>Settings</span></button>
+    <button data-v="dashboard" class="on"><svg><use href="#i-nav-home"/></svg><span>Dashboard</span></button>
+    <button data-v="listings"><svg><use href="#i-nav-home"/></svg><span>Listings</span></button>
+    <button data-v="buyers"><svg><use href="#i-nav-people"/></svg><span>Buyers</span></button>
+    <button data-v="showings"><svg><use href="#i-nav-cal"/></svg><span>Showings</span></button>
+    <button data-v="commission"><svg><use href="#i-nav-tag"/></svg><span>Commission</span></button>
+    <button data-v="settings"><svg><use href="#i-nav-gear"/></svg><span>Settings</span></button>
   </nav>
-  <div class="sidefoot"><b>Quarterly goal</b><br><span id="sideGoal"></span><div class="bar" style="margin-top:8px"><i id="sideBar"></i></div></div>
+  <div class="sidebooks" aria-hidden="true"><svg viewBox="0 0 180 104">
+    <path d="M18 22 l-7-9 M14 34 l-11-3 M162 22 l7-9 M166 34 l11-3" stroke="#1e9bf0" stroke-width="4" stroke-linecap="round"/>
+    <rect x="30" y="78" width="112" height="20" rx="6" fill="#f5b301"/><rect x="30" y="78" width="112" height="7" rx="3.5" fill="#ffd34d"/>
+    <rect x="38" y="57" width="104" height="20" rx="6" fill="#0ea5a4"/><rect x="38" y="57" width="104" height="7" rx="3.5" fill="#2dd4bf"/>
+    <rect x="47" y="35" width="96" height="21" rx="6" fill="#8b1fe0"/><rect x="47" y="35" width="96" height="7" rx="3.5" fill="#c084fc"/>
+    <path d="M143 78 q16-4 18-22 q-14 1-18 12 q14-14 24-13 q-3 16-16 20" fill="#34c759"/>
+    <path d="M146 98 L166 98 L163 80 L149 80 Z" fill="#f3e2cb"/></svg></div>
 </aside>
 <main>
-<header><div><h1 id="pageTitle">Dashboard</h1><div class="sub">Rachel Nguyen · Harbor Realty · Sample date 15 Feb 2027</div></div>
-<div class="pill">👋 Rachel Nguyen · Harbor Realty</div></header>
+<header><div><h1 id="pageTitle">Rachel Nguyen · Harbor Realty</h1><div class="sub">Sample records · Agent dashboard</div></div>
+<svg class="decor" width="170" height="86" viewBox="0 0 170 86" aria-hidden="true">
+  <path d="M34 62 q-20-6-22-30 q18 3 24 18 q-2-22 12-32 q8 18-4 30 q14-14 28-12 q-6 20-26 24" fill="#34c759"/>
+  <path d="M22 84 L54 84 L50 62 L26 62 Z" fill="#fff7ec" stroke="#e3d3b8" stroke-width="2"/>
+  <g transform="rotate(14 118 46)"><rect x="92" y="8" width="52" height="72" rx="5" fill="#fff" stroke="#d9cbe8" stroke-width="2"/>
+  <rect x="97" y="13" width="19" height="19" fill="#f3e2cb"/><rect x="120" y="13" width="19" height="19" fill="#e8b07d"/>
+  <rect x="97" y="36" width="19" height="19" fill="#d99a5b"/><rect x="120" y="36" width="19" height="19" fill="#b9c9d6"/>
+  <rect x="97" y="59" width="19" height="16" fill="#8fa8bf"/><rect x="120" y="59" width="19" height="16" fill="#c084fc"/></g></svg></header>
 
 <section class="view on" id="view-dashboard">
   <div class="kpis">
-    <div class="kpi green"><div class="ic">🏡</div><div class="v" id="kListings">6</div><div class="l">Active listings</div></div>
-    <div class="kpi yellow"><div class="ic">📈</div><div class="v" id="kPipeline">$2.4M</div><div class="l">Pipeline</div></div>
-    <div class="kpi blue"><div class="ic">📅</div><div class="v" id="kShowings">9</div><div class="l">Showings this week</div></div>
-    <div class="kpi pink"><div class="ic">💰</div><div class="v" id="kCommission">$48,600</div><div class="l">Commission YTD</div></div>
+    <div class="kpi green"><div class="ic"><svg viewBox="0 0 100 88"><use href="#i-house-o"/></svg></div><div class="l">Active listings</div><div class="v" id="kListings">6</div></div>
+    <div class="kpi yellow"><div class="ic"><svg viewBox="0 0 100 92"><use href="#i-jar"/></svg></div><div class="l">Pipeline</div><div class="v" id="kPipeline">$2.4M</div></div>
+    <div class="kpi blue"><div class="ic"><svg viewBox="0 0 100 92"><use href="#i-cal"/></svg></div><div class="l">Showings this week</div><div class="v" id="kShowings">9</div></div>
+    <div class="kpi pink"><div class="ic"><svg viewBox="0 0 100 92"><use href="#i-jar"/></svg></div><div class="l">Commission YTD</div><div class="v" id="kCommission">$48,600</div></div>
   </div>
   <div class="grid">
-    <div class="card"><h2>Active listings</h2><div id="dashListings"></div></div>
-    <div>
-      <div class="card"><h2>Quarterly commission goal</h2>
-        <div class="donutwrap">
-          <svg class="donut" width="130" height="130" viewBox="0 0 130 130"><defs><linearGradient id="grad"><stop offset="0%" stop-color="#7c1fd6"/><stop offset="100%" stop-color="#e75480"/></linearGradient></defs>
-          <circle class="bgc" cx="65" cy="65" r="54" fill="none" stroke-width="15"/><circle class="fgc" id="donutFg" cx="65" cy="65" r="54" fill="none" stroke-width="15"/></svg>
-          <div><div class="bigpct" id="goalPct">75%</div><div id="goalText" class="muted"></div></div>
-        </div></div>
-      <div class="card"><h2>🔔 Follow-up reminders</h2><div id="followups"></div></div>
+    <div class="card"><h2 class="dash">Active listings</h2><div id="dashListings"></div></div>
+    <div class="card closings"><h2>Closings</h2>
+      <div class="donutbox">
+        <svg class="donut" viewBox="0 0 130 130"><defs><linearGradient id="grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#c084fc"/><stop offset="55%" stop-color="#9333ea"/><stop offset="100%" stop-color="#7c1fd6"/></linearGradient></defs>
+        <circle class="bgc" cx="65" cy="65" r="54" fill="none" stroke-width="17"/><circle class="fgc" id="donutFg" cx="65" cy="65" r="54" fill="none" stroke-width="17"/></svg>
+        <div class="pct" id="goalPct">75%</div>
+      </div>
+      <div class="ofgoal">of quarterly goal</div><div class="goaldetail" id="goalText"></div>
     </div>
   </div>
+  <div class="card"><h2>🔔 Follow-up reminders</h2><div id="followups"></div></div>
 </section>
 
 <section class="view" id="view-listings"><div class="card"><h2>Listings tracker</h2>
@@ -182,7 +280,6 @@ if(DEMO){$("demoBanner").style.display="block";$("saveNote").textContent="Demo m
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+b.dataset.v));
- $("pageTitle").textContent=b.textContent.trim().replace(/^\S+\s/,"");
 });
 $("bStage").innerHTML=STAGES.map(s=>`<option>${s}</option>`).join("");
 
@@ -196,14 +293,14 @@ function render(){
  $("kShowings").textContent=state.showings.length;
  $("kCommission").textContent=money(comm);
  $("goalPct").textContent=Math.round(pct)+"%";
- $("goalText").innerHTML=`${money(comm)} earned of ${money(state.goal)} quarterly goal`;
- $("sideGoal").textContent=`${money(comm)} of ${money(state.goal)} (${Math.round(pct)}%)`;
- $("sideBar").style.width=pct+"%"; $("goalBar").style.width=pct+"%";
+ $("goalText").textContent=`${money(comm)} of ${money(state.goal)}`;
+ $("goalBar").style.width=pct+"%";
  $("goalLine").textContent=`${money(comm)} earned of ${money(state.goal)} quarterly commission goal — ${Math.round(pct)}% there.`;
  const C=2*Math.PI*54, fg=$("donutFg"); fg.style.strokeDasharray=C; fg.style.strokeDashoffset=C*(1-pct/100);
  $("goalInput").value=state.goal;
  // dashboard listings
- $("dashListings").innerHTML=active.length?`<table><tr><th>Property</th><th>Price</th><th>Days</th><th>Status</th></tr>${active.map(l=>`<tr><td><b>${esc(l.addr)}</b></td><td>${money(l.price)}</td><td>${l.days} days</td><td><span class="badge ${esc(l.status)}">${esc(l.status)}</span></td></tr>`).join("")}</table>`:`<p class="muted">No listings yet — add one in Listings.</p>`;
+ const roofIcons=["#i-house-o","#i-house-b","#i-house-r"];
+ $("dashListings").innerHTML=active.length?active.slice(0,3).map((l,i)=>`<div class="lrow"><svg viewBox="0 0 100 88"><use href="${roofIcons[i%3]}"/></svg><div><div class="addr">${esc(l.addr)}</div><div class="price">${money(l.price)}</div></div><div class="meta"><div class="days">${l.days} days</div><span class="badge ${esc(l.status)}">${esc(l.status)}</span></div></div>`).join(""):`<p class="muted">No listings yet — add one in Listings.</p>`;
  // follow-ups derived from buyers + pending listings
  const fu=[...state.buyers.filter(b=>b.stage!=="Closed").map(b=>({d:b.next,t:`Follow up ${b.name} (${b.stage})`})),
    ...state.listings.filter(l=>l.status==="Pending").map(l=>({d:"2027-02-18",t:`Check pending: ${l.addr}`}))]
